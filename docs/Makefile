@@ -126,7 +126,14 @@ diff:
 	    $(DIFF_TMP_DIR)/$(TEX).tex > $(DIFF_TMP_DIR)/base-for-diff.tex
 	@# --type=CFONT marks changes with color + font rather than ulem
 	@# underlining, which breaks around line-breakable citations.
-	latexdiff --flatten --type=CFONT $(DIFF_TMP_DIR)/base-for-diff.tex main-for-diff.tex > review-diff.tex.tmp
+	@# --exclude-textcmd=texttt: latexdiff splits deleted \texttt{-{}-opt}
+	@# arguments into unbalanced braces, so \texttt is marked as a whole.
+	@# PICTUREENV includes tabular: diff markup before \midrule or
+	@# \startshading (both \noalign) breaks the table, so changed tables
+	@# are shown as whole old and new blocks.
+	latexdiff --flatten --type=CFONT --exclude-textcmd="texttt" \
+	    --config="PICTUREENV=(?:picture|DIFnomarkup|tabular)[\w\d*@]*" \
+	    $(DIFF_TMP_DIR)/base-for-diff.tex main-for-diff.tex > review-diff.tex.tmp
 	grep -v '^WARNING:' review-diff.tex.tmp > review-diff.tex
 	rm -f main-for-diff.tex review-diff.tex.tmp
 	rm -rf $(DIFF_TMP_DIR)
