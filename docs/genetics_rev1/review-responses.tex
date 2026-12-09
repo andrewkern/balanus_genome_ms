@@ -47,6 +47,43 @@ TODO
 \pagebreak
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Summary of major changes, ahead of the point-by-point responses.
+\section*{Summary of major changes}
+
+\comment{[PLACEHOLDER -- notes for summary, not summary text]
+\begin{itemize}
+  \item Corrected diversity estimates (disclose):
+    \begin{itemize}
+      \item original $\pi$ and $\theta_\text{W}$ from \textsc{pixy}, which dropped
+        invariant sites with QUAL $<30$; inflated $\approx2\times$
+      \item all recomputed with \textsc{pg\_gpu}, incl.\ derived \Ne{}
+      \item genome-wide $\pi$ 0.0245 (was $>5\%$); neutral $\pi_4 = 0.0431$
+      \item $\pi_4$ now the headline measure \revreffull{E}{4}
+      \item conclusion of extreme diversity unchanged
+    \end{itemize}
+  \item Literature context: Introduction on marine invertebrates and comparative studies
+    \revreffull{2}{2}, \revreffull{2}{1}; new Discussion subsection ``Barnacles among
+    highly fecund marine invertebrates'' \llname{marine_sweepstakes}
+  \item Comparative placement on Romiguier/Galtier datasets, new
+    Figure~\ref{fig:sup_comparative} \revreffull{E}{6}
+  \item Purifying vs.\ background/linked selection terminology \revreffull{E}{2}
+  \item New LD and recombination analyses; diversity rises with $4N_er$, divergence does
+    not (new Figures~\ref{fig:sup_ld_decay}, \ref{fig:sup_div_rho}) \revreffull{1}{1}
+  \item New changepoint segmentation: low-diversity regions (24\% of chromosomes),
+    lower recombination, weaker purifying selection (new Figures~\ref{fig:sup_hmm_pelt},
+    \ref{fig:sup_chp_comp}, \ref{fig:sup_chp_genes}) \revreffull{E}{10}
+  \item Codon usage reworked: ENC regression removed; Nc$'$ and GC3s vs.\ intron GC
+    \revreffull{1}{3}; expression-based preferred codons and Fop \revreffull{2}{3}
+    (new Figures~\ref{fig:sup_enc_metazoa}, \ref{fig:sup_gc3s_intron}, \ref{fig:sup_fop})
+  \item TEs: divergence landscape (new Figure~\ref{fig:sup_te_div}); adaptive role toned
+    down \revreffull{E}{3}, \revreffull{1}{2}
+  \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
+    $\mu$ \revreffull{E}{11}
+  \item Add once done: decision on the \dnds{} vs.\ MK subsection (E.1); revised
+    interpretation of $\alpha$ (R2.4)
+\end{itemize}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Editors' comments. Set up by hand rather than with \reviewersection so
 % the heading doesn't read "Reviewer E"; points are tagged \revpoint{E}{P}.
 \renewcommand{\thereviewer}{E}
@@ -536,8 +573,8 @@ We also followed the reviewer's advice and examined recombination. Our sample of
 unphased individuals is too small for a recombination map, so we measured the decay of
 linkage disequilibrium with the unbiased estimators of
 \citet{ragsdale_unbiased_2020}. LD falls to half of its short-distance value within
-161\,bp \llname{ld_decay_results}. Nucleotide diversity increases with the fitted
-population recombination rate (Spearman's $\rho = 0.54$ in normal-diversity windows)
+162\,bp \llname{ld_decay_results}. Nucleotide diversity increases with the fitted
+population recombination rate (Spearman's $\rho = 0.53$ in normal-diversity windows)
 \llname{pi_rho_results}, but divergence from \textit{B. crenatus} does not
 \llname{div_rho_results}. Thus, the correlation comes from variation in \Ne{} along the
 genome, not from variation in the mutation rate, which is the signature of linked
@@ -830,7 +867,7 @@ satou_chromosomal_2021,dorant_copy_2020} in relation to the complexity of the \b
 genome \llname{marine_sv}.
 (4) The subsection ends with the direct germline mutation rate of the crown-of-thorns
 sea star \citep{popovic_high_2024}, which gives a long-term \Ne{} of about
-\num{6e5} to \num{1.2e6} for \bgla{}, and with the indirect estimates
+\num{6.6e5} to \num{1.2e6} for \bgla{}, and with the indirect estimates
 available for tunicates \citep{tsagkogeorga_population_2012}
 \llname{marine_mutation_rate}.}
 
