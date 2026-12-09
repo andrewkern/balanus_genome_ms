@@ -234,7 +234,7 @@ an initial consensus masking library. We provided this initial consensus library
 \textsc{RepeatMasker} version \texttt{4.1.2} \citep{smit_repeatmasker_2013}. In addition,
 we clustered the final TE library to reduce redundancy (\texttt{-c yes}) and generated a
 soft-masked genome (\texttt{-d yes}).
-Repeat landscapes were generated using \textsc{EarlGrey}'s default approach, which uses
+\llabel{te_landscape_methods}Repeat landscapes were generated using \textsc{EarlGrey}'s default approach, which uses
 \textsc{RepeatMasker}'s \texttt{calcDivergenceFromAlign.pl} script to estimate the CpG-adjusted
 Kimura two-parameter divergence for each repeat against its family consensus.
 
@@ -525,7 +525,7 @@ multiple substitutions using the Jukes-Cantor correction \citep{JC69}.
 
 \subsection*{McDonald-Kreitman test}\label{sec:methods_mkt}
 
-We calculated the deviation from synonymous to non-synonymous polymorphism and
+\revpoint{E}{9}We calculated the deviation from synonymous to non-synonymous polymorphism and
 divergence using the McDonald-Kreitman (MK) test \citep{mcdonald_adaptive_1991},
 using the single-copy orthologs between \bgla{} and \textit{B. crenatus} described
 above.
@@ -709,7 +709,7 @@ and indels into single multiallelic sites.
 After calling genotypes, we filtered the resulting variants using \textsc{bcftools}
 \texttt{filter}.
 Genotypes with depth $<10$ or genotype quality (GQ) $<30$ were set to missing.
-A site was retained if its genotype was called, if it was outside annotated repeats,
+\llabel{ref_geno_mask}A site was retained if its genotype was called, if it was outside annotated repeats,
 it was not an indel, and lay more than 3\,bp from any indel.
 Variant sites with a quality (QUAL) $<30$ were also removed.
 These filters resulted in 320.0\,Mbp of accessible sequence containing 8.86 million
@@ -764,7 +764,7 @@ Individual genotypes with read depth $<10$ or genotype quality $<30$ were set to
 genotype quality is defined only at variant records, so invariant genotypes were filtered
 on depth alone.
 Indels and MNPs, sites with half or more of the genotypes missing (\texttt{F\_MISSING >= 0.5}),
-and sites overlapping annotated repeats (\texttt{-{}-mask-file}) were also labelled.
+\revpoint{E}{5}and sites overlapping annotated repeats (\texttt{-{}-mask-file}) were also labelled.
 Records with no called genotype were removed (\texttt{-{}-exclude-uncalled}), and unused
 alternate alleles were trimmed (\texttt{-{}-trim-alt-alleles}).
 
@@ -940,7 +940,7 @@ estimates of $\theta_\text{W}$ along 10\,kbp windows (both spanning and excludin
 genic sites) using \textsc{pg\_gpu}.
 We calculated effective population size using the known relationship of
 $N_{e} = \theta_\text{W}/4\mu$.
-We used a per-base per-generation mutation rate ($\mu$) of \num{3e-9}, the
+\llabel{ne_mu_methods}We used a per-base per-generation mutation rate ($\mu$) of \num{3e-9}, the
 arthropod-wide estimate used by~\citet{nunez_footprints_2020} for the northern acorn
 barnacle \textit{Semibalanus balanoides}.
 Using this relationship, we calculated \Ne{} along these 10\,kbp windows, obtaining a

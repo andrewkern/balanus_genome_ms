@@ -33,7 +33,7 @@ McDonald-Kreitman test (Figure~\ref{fig:mkTest}), where we observe a relative de
 in the proportion of non-synonymous polymorphism in a central Oregon \bgla{} population,
 suggesting that weakly deleterious variants are more efficiently purged by selection
 \citep{li_reverse_2008}.
-Positive selection is also expected to increase in efficacy in large populations,
+\llabel{disc_alpha_efficacy}Positive selection is also expected to increase in efficacy in large populations,
 resulting in the fixation of a larger fraction of beneficial non-synonymous mutations.
 We observe this pattern as well: in this central Oregon population, the majority
 (54 to 61\%, depending on the metric of $\alpha$ used) of non-synonymous substitutions
@@ -76,13 +76,12 @@ Given the increased efficacy of selection we observed in the rest of the genome,
 our expectation was to find a relatively small proportion of repeats.
 However, the high repeat content observed in the genome does not necessarily
 reflect the low efficacy of selection in these populations.
-First, the repeat landscape in the genome is skewed towards low divergence copies,
+\revpoint{1}{2}First, the repeat landscape in the genome is skewed towards low divergence copies,
 suggesting recent bursts of transposable element activity (Figure~\ref{fig:sup_te_div}).
 These recent insertions could represent low-frequency, slightly deleterious variants in
 the process of being purged from the population;
 older deleterious variants would have already been removed by selection.
-\comment{add rev point about TE activity.}
-In contrast, other repeats might instead represent beneficial genetic variation, as
+\llabel{disc_te_speculative}In contrast, other repeats might instead represent beneficial genetic variation, as
 transposable elements are known to play roles in adaptive evolution
 \citep{schrader_impact_2019}.
 For example, repeat elements can act as regulators of gene expression
@@ -90,9 +89,7 @@ For example, repeat elements can act as regulators of gene expression
 the regulatory plasticity required for survival in rapidly changing
 intertidal environments;
 however, these effects are speculative and the mechanisms driving the high repeat
-content in \bgla{} remain unknown \comment{Add revpoint. One reviewer asked about TEs.
-We can't really tell with the current data so I am adding this to tone down the
-language a little}.
+content in \bgla{} remain unknown.
 Regardless of their role, disentangling the population-wide repeat landscape and its
 fitness effects is likely impossible with a single haploid reference assembly.
 Thus, this observation drives the need for larger comparative genomic studies across
@@ -104,7 +101,7 @@ McDonald-Kreitman test}\label{sec:discussion_dnds_mkt}
 
 \comment{One reviewer/the editor asked about reducing or removing this section.
 Should we? I think it is good.}
-One of the more striking patterns in our results is the apparent discordance between
+\llabel{disc_dnds_mk_section}One of the more striking patterns in our results is the apparent discordance between
 our two measures of selection on protein-coding genes.
 The average pairwise \dnds{} between \bgla{} and \textit{B. crenatus} is 0.206,
 indicating that the majority of coding sites are under purifying selection.
@@ -142,7 +139,7 @@ suggests that the statistical power of the McDonald-Kreitman test is greatest in
 high-polymorphism species, making it particularly well suited for systems like
 barnacles where segregating variation is abundant.
 
-The pattern we observe in \bgla{} is thus consistent with theoretical expectations
+\revpoint{2}{4}The pattern we observe in \bgla{} is thus consistent with theoretical expectations
 for large populations: strong purifying selection efficiently removes the majority
 of deleterious non-synonymous mutations, keeping \dnds{} low, while at the same time
 the increased efficacy of positive selection drives a disproportionate fraction of
@@ -150,14 +147,14 @@ the remaining non-synonymous substitutions to fixation, producing a high
 $\alpha$. This coupling of strong purifying and positive selection is a hallmark
 of evolution in large populations and has been observed in \textit{Drosophila}, where
 $\alpha_\text{asym}$ is approximately 0.57 \citep{messer_frequent_2013}.
-Our estimate of $\alpha_\text{asym}$ of 0.610 in \bgla{} is comparable to
+\llabel{disc_alpha_drosophila}Our estimate of $\alpha_\text{asym}$ of 0.610 in \bgla{} is comparable to
 or slightly higher than that in \textit{Drosophila}, consistent with the expectation
 that the even larger effective population size in barnacles further increases the
 efficacy of both modes of selection.
 
 \subsection*{Barnacles as models for evolution at biological extremes}
 
-Our work shows that a Pacific acorn barnacle population from central Oregon exhibits
+\revpoint{E}{4}Our work shows that a Pacific acorn barnacle population from central Oregon exhibits
 genome-wide genetic diversity of nearly 2.5\% (pooled genome-wide $\pi$ of 0.0245),
 with neutral diversity exceeding 4\% ($\pi_4$ = 0.0431).
 These levels of genetic diversity are higher than those observed for other model
@@ -185,7 +182,7 @@ sizes, small propagule size, large brood size, long larval dispersal, and broad 
 distribution have been positively correlated with high genetic diversity in these
 organisms \citep{leffler_revisiting_2012,romiguier_comparative_2014,toczydlowski_2025_diversity}.
 
-The magnitude of neutral diversity \comment{add rev point} observed in \bgla{} places
+\llabel{disc_hyperpoly}The magnitude of neutral diversity observed in \bgla{} places
 them near the cutoff of hyperpolymorphism, i.e., populations exhibiting neutral diversity
 greater or equal to 5\% \citep{cutter_molecular_2013}.
 These emerging hyperpolymorphic model systems are key to studying the limits of biological
@@ -198,7 +195,7 @@ for the definition of species.
 Barnacles and other hyper-diverse natural systems put these putative cutoffs into question.
 We observe levels of neutral diversity of over four times this diversity cutoff in
 just a very small portion of the biological range of the Pacific acorn barnacle.
-Given the species' broader geographical and ecological distribution, neutral genetic
+\llabel{disc_future_range}Given the species' broader geographical and ecological distribution, neutral genetic
 diversity is likely to increase when looking across a larger spatial sampling.
 This observation reiterates the importance of future studies of genetic diversity
 of this species over its whole geographic range, providing some insights on
@@ -245,8 +242,8 @@ below one and genetic differences among cohorts and sites at small spatial scale
 (chaotic genetic patchiness) \citep{hedgecock_does_1994}, and, when the variance is
 extreme, genealogies with multiple mergers rather than the Kingman coalescent
 \citep{eldon_coalescent_2006}.
-Multiple-merger genealogies give an excess of rare variants and can bias estimates of
-effective size and demographic history made under the Kingman coalescent \comment{add rev point}.
+\llabel{disc_mmc_bias}Multiple-merger genealogies give an excess of rare variants and can bias estimates of
+effective size and demographic history made under the Kingman coalescent.
 The negative genome-wide Tajima's $D$ we observe is consistent with population growth,
 with linked selection, and with sweepstakes reproduction.
 \llabel{disc_tajima_linked}The correlation between diversity and recombination shows
@@ -267,7 +264,7 @@ load to sweepstakes reproduction.
 \bgla{} does not follow this pattern.
 Its synonymous diversity is about seven times higher ($\pi_S = 0.042$) and its
 $\pi_N/\pi_S$ (0.11) is less than a third of the oyster's non-synonymous to silent ratio.
-This value is inside the range predicted from the synonymous diversity of 86 animal
+\revpoint{E}{6}This value is inside the range predicted from the synonymous diversity of 86 animal
 species, and within the range of the 33 marine invertebrates among them
 \citep{romiguier_comparative_2014,galtier_adaptive_2016} (Figure~\ref{fig:sup_comparative}).
 We note that in the same dataset, transcriptome-wide estimates for \textit{O.~edulis} itself
