@@ -15,7 +15,7 @@
 \hfill
 \begin{minipage}[b]{3.0in}
   \raggedleft
-  Angel G.\ Rivera-Col\'on (on behalf of all authors) \\
+  Angel G.\ Rivera-Col\'{o}n (on behalf of all authors) \\
   \today
 \end{minipage}
 
@@ -206,7 +206,23 @@ regarding the `moderate evidence' of non-compositional bias in the ENC
 reduction.
 \end{point}
 
-\reply{TODO}
+\reply{\comment{[PLACEHOLDER RESPONSE -- needs review]}
+We thank the editor for this comment. On re-examination, the evidence behind
+``moderate evidence'' was weak. It came from a small deviation of observed ENC from
+Wright's expectation given GC3s, and from a linear fit of observed on expected ENC.
+Neither separates selection from composition well in a GC-rich genome: because the
+expected ENC is itself computed from GC3s, selection for GC-ending codons also raises
+GC3s and moves ENC along the expected curve. We now report the small deviation of
+barnacle genomes from this expectation, explain this limitation, and have removed the
+linear fit \llname{enc_deviation_results}. The Discussion no longer claims moderate
+evidence; it now states that the codon usage bias of \bgla{} is partly explained by its
+GC content \revref. In its place, we added three analyses that test explicitly for
+non-compositional bias: (1) Nc$'$, which measures codon bias against each gene's own
+intronic composition, and the comparison of GC3s with intronic GC across genomes
+\llname{gc3s_isochore}; (2) the identification of preferred codons from gene
+expression \revreffull{2}{3}; and (3) the frequency of optimal codons (Fop) along
+expression levels \llname{fop_results}. These analyses are described in our replies to Reviewer 1, point 3,
+and Reviewer 2, point 3.}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -284,7 +300,19 @@ high GC-rich nature of the genome, could GC-biased gene conversion (gBGC)
 also have contributed to the observed patterns of codon usage??
 \end{point}
 
-\reply{TODO}
+\reply{\comment{[PLACEHOLDER RESPONSE -- needs review]}
+We thank the reviewer for this suggestion. We agree that gBGC could contribute to the
+high GC content of \bgla{} coding sequences, and we now discuss it explicitly as an
+alternative to translational selection \revref. To separate the two, we compared each
+gene's GC at third codon positions (GC3s) with the GC of its own introns, which
+gives a per-gene background composition. Under gBGC, intronic and synonymous sites
+are expected to co-vary, as in the isochore structure of human and other vertebrate
+genomes. In \bgla{}, intronic GC is a poor predictor of GC3s, and GC3s sits well above
+intronic GC in most genes, a pattern closer to \textit{Drosophila}, where selection on
+codon usage is well supported \llname{gc3s_isochore}. We note, however, that the high
+recombination rate of \bgla{} could also decouple exons from introns, so gBGC cannot be
+excluded. The Discussion now states that the high synonymous GC content could partly
+be the product of gBGC \llname{disc_gbgc}.}
 
 % Reviewer 1 point #4
 \begin{point}{The balancing selection outlier}
@@ -473,7 +501,26 @@ earlier work in Pacific oyster by Sauvage et al. (2007), would provide
 useful context here.
 \end{point}
 
-\reply{TODO}
+\reply{\comment{[PLACEHOLDER RESPONSE -- needs review]}
+We thank the reviewer for this suggestion, and we have followed it. We now identify
+preferred codons directly from gene expression \revref. For each codon, we fitted a
+binomial model of its usage relative to its synonymous codons as a function of
+expression, and classified codons as favored or avoided when their usage increased or
+decreased significantly with expression \llname{fop_methods}. The preferred codons are
+GC-ending: A- and T-ending codons tend to be avoided, while C- and G-ending codons tend
+to be favored. However, a purely compositional process would favor all GC-ending codons
+equally, and this is not what we observe. C-ending codons are more often favored than
+G-ending ones (9 favored and 1 avoided, against 6 favored and 4 avoided), and within the
+eight subfamilies that contain both, the C-ending codon is favored in five and the
+G-ending codon in one. Using these favored codons, we calculated Fop for each gene.
+Fop is above the no-preference baseline at all expression levels and increases in
+highly expressed genes \llname{fop_results}. Together with the comparison of GC3s and
+intronic GC described in our reply to Reviewer 1, point 3, these results point to
+translational selection acting on codon usage in addition to compositional processes,
+which we now state in the Discussion \llname{disc_codon_selection}.
+\comment{TODO: the codon section does not yet discuss Galtier and colleagues or
+\citet{sauvage_single_2007} in the context of codon usage; add this to the manuscript
+or remove this point from the reply.}}
 
 % Reviewer 2 point #4
 \begin{point}{} % interpreting high alpha; Galtier 2016
