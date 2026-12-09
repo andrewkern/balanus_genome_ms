@@ -241,6 +241,9 @@ an initial consensus masking library. We provided this initial consensus library
 \textsc{RepeatMasker} version \texttt{4.1.2} \citep{smit_repeatmasker_2013}. In addition,
 we clustered the final TE library to reduce redundancy (\texttt{-c yes}) and generated a
 soft-masked genome (\texttt{-d yes}).
+Repeat landscapes were generated using \textsc{EarlGrey}'s default approach, which uses
+\textsc{RepeatMasker}'s \texttt{calcDivergenceFromAlign.pl} script to estimate the CpG-adjusted
+Kimura two-parameter divergence for each repeat against its family consensus.
 \vspace{0.1cm}
 
 Since the homology-based repeat classification from \textsc{EarlGrey} produces a large
