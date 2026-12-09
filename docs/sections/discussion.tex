@@ -12,7 +12,6 @@ In accordance, we observe a barnacle genome with extreme levels of genetic diver
 both at the individual and population level (Figure~\ref{fig:sup_kmers};
 Table~\ref{tab:sup_popgen_stats}), a substantial proportion of which is located in
 coding sequences.
-\vspace{0.1cm}
 
 Similarly, large populations are expected to experience an increase in the efficacy of
 purifying selection, which is expected to reduce diversity at functional sites relative
@@ -34,13 +33,12 @@ McDonald-Kreitman test (Figure~\ref{fig:mkTest}), where we observe a relative de
 in the proportion of non-synonymous polymorphism in a central Oregon \bgla{} population,
 suggesting that weakly deleterious variants are more efficiently purged by selection
 \citep{li_reverse_2008}.
-Positive selection is also expected to increase in efficacy in large populations,
+\llabel{disc_alpha_efficacy}Positive selection is also expected to increase in efficacy in large populations,
 resulting in the fixation of a larger fraction of beneficial non-synonymous mutations.
 We observe this pattern as well: in this central Oregon population, the majority
 (54 to 61\%, depending on the metric of $\alpha$ used) of non-synonymous substitutions
 reached fixation due to positive selection, a proportion higher than that observed in
 diverse \textit{Drosophila} populations \citep{haller_asymptoticmk_2017}.
-\vspace{0.1cm}
 
 In large enough populations, selection should be efficacious enough that its effects
 extend to synonymous sites, where substitutions are normally considered neutral.
@@ -52,11 +50,11 @@ effective number of codons seen across protein-coding genes.
 On average, \bgla{} protein-coding genes use $\approx$ 36 out of 61 available codons, a
 larger reduction in effective number of codons than that observed in other metazoan
 genomes (Figure~\ref{fig:sup_enc_metazoa}).
-Given \bgla{}'s high coding GC content, these biases can be partly explained by
+\revpoint{E}{13}Given \bgla{}'s high coding GC content, these biases can be partly explained by
 non-adaptive compositional processes.
-For example, given the extent of recombination in this system, the increase in synonymous
+\llabel{disc_gbgc}For example, given the extent of recombination in this system, the increase in synonymous
 GC content could be the product of GC-biased gene conversion.
-Yet, we do find evidence for non-uniform codon preferences, and thus further reductions in
+\llabel{disc_codon_selection}Yet, we do find evidence for non-uniform codon preferences, and thus further reductions in
 the effective number of codons, in highly expressed sequences, indicative of the impacts of
 translational selection acting on synonymous codon usage in the large Pacific acorn
 barnacle populations.
@@ -65,7 +63,6 @@ substitutions in this system, which could have important ramifications for the s
 molecular evolution.
 The extent of these effects, however, remains presently unknown and should be the subject
 of future study.
-\vspace{0.1cm}
 
 In contrast, the distribution of transposable and repeat elements in the
 \bgla{} assembly was unexpected, as we find a highly repetitive genome
@@ -79,18 +76,20 @@ Given the increased efficacy of selection we observed in the rest of the genome,
 our expectation was to find a relatively small proportion of repeats.
 However, the high repeat content observed in the genome does not necessarily
 reflect the low efficacy of selection in these populations.
-Some could be low-frequency, slightly deleterious variants in the process of being purged
-from the population.
-Other repeats might represent beneficial genetic variation, as transposable elements are
-known to play roles in adaptive evolution \citep{schrader_impact_2019}.
+\revpoint{1}{2}First, the repeat landscape in the genome is skewed towards low divergence copies,
+suggesting recent bursts of transposable element activity (Figure~\ref{fig:sup_te_div}).
+These recent insertions could represent low-frequency, slightly deleterious variants in
+the process of being purged from the population;
+older deleterious variants would have already been removed by selection.
+\llabel{disc_te_speculative}In contrast, other repeats might instead represent beneficial genetic variation, as
+transposable elements are known to play roles in adaptive evolution
+\citep{schrader_impact_2019}.
 For example, repeat elements can act as regulators of gene expression
 \citep{trizzino_transposable_2017,rech_population-scale_2022}, and as such may provide
 the regulatory plasticity required for survival in rapidly changing
 intertidal environments;
 however, these effects are speculative and the mechanisms driving the high repeat
-content in \bgla{} remain unknown \comment{Add revpoint. One reviewer asked about TEs.
-We can't really tell with the current data so I am adding this to tone down the
-language a little}.
+content in \bgla{} remain unknown.
 Regardless of their role, disentangling the population-wide repeat landscape and its
 fitness effects is likely impossible with a single haploid reference assembly.
 Thus, this observation drives the need for larger comparative genomic studies across
@@ -102,7 +101,7 @@ McDonald-Kreitman test}\label{sec:discussion_dnds_mkt}
 
 \comment{One reviewer/the editor asked about reducing or removing this section.
 Should we? I think it is good.}
-One of the more striking patterns in our results is the apparent discordance between
+\llabel{disc_dnds_mk_section}One of the more striking patterns in our results is the apparent discordance between
 our two measures of selection on protein-coding genes.
 The average pairwise \dnds{} between \bgla{} and \textit{B. crenatus} is 0.206,
 indicating that the majority of coding sites are under purifying selection.
@@ -112,7 +111,6 @@ positive selection ($\alpha_\text{asym}$ = 0.610).
 At first glance, these results appear contradictory: how can coding sequences be
 under strong purifying selection while simultaneously showing pervasive adaptive
 evolution?
-\vspace{0.1cm}
 
 The resolution lies in the fact that \dnds{} and the McDonald-Kreitman test measure
 fundamentally different quantities. The \dnds{} ratio averages across all
@@ -129,7 +127,6 @@ species with many weakly deleterious non-synonymous variants segregating at
 appreciable frequencies, this can inflate the non-synonymous divergence and distort
 estimates of selection \citep{li_reverse_2008}. By explicitly separating
 polymorphism from fixation, the McDonald-Kreitman test avoids this conflation.
-\vspace{0.1cm}
 
 \citet{li_reverse_2008} compared the performance of \dnds{} and the McDonald-Kreitman
 test across human, \textit{Drosophila}, and yeast genomes and found that the two
@@ -141,9 +138,8 @@ lower-diversity human and yeast datasets, the pattern was reversed. This finding
 suggests that the statistical power of the McDonald-Kreitman test is greatest in
 high-polymorphism species, making it particularly well suited for systems like
 barnacles where segregating variation is abundant.
-\vspace{0.1cm}
 
-The pattern we observe in \bgla{} is thus consistent with theoretical expectations
+\revpoint{2}{4}The pattern we observe in \bgla{} is thus consistent with theoretical expectations
 for large populations: strong purifying selection efficiently removes the majority
 of deleterious non-synonymous mutations, keeping \dnds{} low, while at the same time
 the increased efficacy of positive selection drives a disproportionate fraction of
@@ -151,15 +147,14 @@ the remaining non-synonymous substitutions to fixation, producing a high
 $\alpha$. This coupling of strong purifying and positive selection is a hallmark
 of evolution in large populations and has been observed in \textit{Drosophila}, where
 $\alpha_\text{asym}$ is approximately 0.57 \citep{messer_frequent_2013}.
-Our estimate of $\alpha_\text{asym}$ of 0.610 in \bgla{} is comparable to
+\llabel{disc_alpha_drosophila}Our estimate of $\alpha_\text{asym}$ of 0.610 in \bgla{} is comparable to
 or slightly higher than that in \textit{Drosophila}, consistent with the expectation
 that the even larger effective population size in barnacles further increases the
 efficacy of both modes of selection.
-\vspace{0.1cm}
 
 \subsection*{Barnacles as models for evolution at biological extremes}
 
-Our work shows that a Pacific acorn barnacle population from central Oregon exhibits
+\revpoint{E}{4}Our work shows that a Pacific acorn barnacle population from central Oregon exhibits
 genome-wide genetic diversity of nearly 2.5\% (pooled genome-wide $\pi$ of 0.0245),
 with neutral diversity exceeding 4\% ($\pi_4$ = 0.0431).
 These levels of genetic diversity are higher than those observed for other model
@@ -186,9 +181,8 @@ direct drivers of the elevated polymorphism observed, as factors such as large c
 sizes, small propagule size, large brood size, long larval dispersal, and broad geographic
 distribution have been positively correlated with high genetic diversity in these
 organisms \citep{leffler_revisiting_2012,romiguier_comparative_2014,toczydlowski_2025_diversity}.
-\vspace{0.1cm}
 
-The magnitude of neutral diversity \comment{add rev point} observed in \bgla{} places
+\llabel{disc_hyperpoly}The magnitude of neutral diversity observed in \bgla{} places
 them near the cutoff of hyperpolymorphism, i.e., populations exhibiting neutral diversity
 greater or equal to 5\% \citep{cutter_molecular_2013}.
 These emerging hyperpolymorphic model systems are key to studying the limits of biological
@@ -201,13 +195,12 @@ for the definition of species.
 Barnacles and other hyper-diverse natural systems put these putative cutoffs into question.
 We observe levels of neutral diversity of over four times this diversity cutoff in
 just a very small portion of the biological range of the Pacific acorn barnacle.
-Given the species' broader geographical and ecological distribution, neutral genetic
+\llabel{disc_future_range}Given the species' broader geographical and ecological distribution, neutral genetic
 diversity is likely to increase when looking across a larger spatial sampling.
 This observation reiterates the importance of future studies of genetic diversity
 of this species over its whole geographic range, providing some insights on
 the mechanisms that maintain population and species boundaries in the presence
 of extreme genetic diversity.
-\vspace{0.1cm}
 
 Beyond species boundaries, the extreme diversity observed in barnacles also speaks to
 a long-standing question in population genetics: the relationship between effective
@@ -235,7 +228,6 @@ sweeps, and a detailed analysis of the relative contributions of these processes
 be the subject of future work.
 Linked selection thus contributes to the difference between the long-term \Ne{} and
 the census size of this population, although our data cannot yet measure how much.
-\vspace{0.1cm}
 
 \subsection*{Barnacles among highly fecund marine invertebrates}
 
@@ -250,8 +242,8 @@ below one and genetic differences among cohorts and sites at small spatial scale
 (chaotic genetic patchiness) \citep{hedgecock_does_1994}, and, when the variance is
 extreme, genealogies with multiple mergers rather than the Kingman coalescent
 \citep{eldon_coalescent_2006}.
-Multiple-merger genealogies give an excess of rare variants and can bias estimates of
-effective size and demographic history made under the Kingman coalescent \comment{add rev point}.
+\llabel{disc_mmc_bias}Multiple-merger genealogies give an excess of rare variants and can bias estimates of
+effective size and demographic history made under the Kingman coalescent.
 The negative genome-wide Tajima's $D$ we observe is consistent with population growth,
 with linked selection, and with sweepstakes reproduction.
 \llabel{disc_tajima_linked}The correlation between diversity and recombination shows
@@ -259,7 +251,6 @@ that linked selection acts in this genome (see \nameref{sec:results_pi_rho}), bu
 sample of six individuals cannot exclude the other two processes.
 Our estimates of \Ne{} should therefore be read as the effective size of an equivalent
 Kingman population.
-\vspace{0.1cm}
 
 \llabel{marine_oysters}Bivalves provide the closest precedent for the patterns in coding
 sequences that we report.
@@ -273,7 +264,7 @@ load to sweepstakes reproduction.
 \bgla{} does not follow this pattern.
 Its synonymous diversity is about seven times higher ($\pi_S = 0.042$) and its
 $\pi_N/\pi_S$ (0.11) is less than a third of the oyster's non-synonymous to silent ratio.
-This value is inside the range predicted from the synonymous diversity of 86 animal
+\revpoint{E}{6}This value is inside the range predicted from the synonymous diversity of 86 animal
 species, and within the range of the 33 marine invertebrates among them
 \citep{romiguier_comparative_2014,galtier_adaptive_2016} (Figure~\ref{fig:sup_comparative}).
 We note that in the same dataset, transcriptome-wide estimates for \textit{O.~edulis} itself
@@ -281,7 +272,6 @@ fall close to the prediction for its diversity ($\pi_S = 0.005$, $\pi_N/\pi_S = 
 A high load of amino-acid polymorphism is thus not a general property of highly fecund
 marine invertebrates, and in \bgla{} purifying selection on amino-acid variation is as
 efficient as its synonymous diversity predicts.
-\vspace{0.1cm}
 
 \llabel{marine_sv}Marine invertebrate genomes also carry extensive structural variation.
 Gene presence-absence variation is widespread in the Mediterranean mussel \textit{Mytilus
@@ -300,7 +290,6 @@ Our SNP-based analyses do not capture this variation.
 Population samples sequenced with long reads will be necessary to measure the total
 genetic variation in \bgla{} and to test whether, as in the lobster, structural
 variants carry a large part of its adaptive variation.
-\vspace{0.1cm}
 
 \llabel{marine_mutation_rate}Direct estimates of the germline mutation rate now exist
 for highly fecund marine invertebrates.

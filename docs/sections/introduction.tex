@@ -13,12 +13,11 @@ diverse groups in sub-Saharan Africa \citep{henn_distance_2016} and the increase
 genetic load and inbreeding depression in small populations of conservation concern
 \citep{lande_genetics_1988,westemeier_prairiechicken_1998,frankham_genetics_2005,
 kardos_inbreeding_2023}, empirically supporting the theoretical expectations.
-\vspace{0.1cm}
 
 In contrast, evolution in large populations is thought to be primarily mediated by
 deterministic processes due to an increase in the efficacy of selection
 \citep{charlesworth_effective_2009,gravel_when_2016,lanfear_population_2014}.
-The dynamics of selection in large populations are expected to produce patterns
+\revpoint{E}{8}The dynamics of selection in large populations are expected to produce patterns
 \comment{Hill Robertson?}
 such as clonal-interference effects driven by soft sweeps and recurrent mutation
 \citep{park_clonal_2007,weissman_rate_2014}, as well as the loss of genetic
@@ -35,7 +34,7 @@ diversity most where recombination is low \citep{begun_levels_1992}.
 Since the allozyme era they have been among the most polymorphic animals known,
 and the links between their diversity and their
 reproductive biology have been studied for decades \citep{hedgecock_does_1994}.
-Hyperdiverse species are also part of broad comparative studies of diversity and
+\revpoint{2}{1}Hyperdiverse species are also part of broad comparative studies of diversity and
 molecular evolution \citep{romiguier_comparative_2014,galtier_adaptive_2016,
 galtier_codon_2018}, and several have been studied in detail, including the sea squirt
 \textit{Ciona savignyi} \citep{small_extreme_2007}, the nematodes
@@ -44,7 +43,7 @@ galtier_codon_2018}, and several have been studied in detail, including the sea 
 \citep{baranova_extraordinary_2015}; other studies of genetic diversity and the
 mechanisms of evolution in large populations include
 \citet{ag1000g,teterina_pervasive_2025,anderson_population_2017,braso-vives_highly_2026}.
-However, most of this work, particularly that focused on marine organisms,
+\llabel{intro_scope_gap}However, most of this work, particularly that focused on marine organisms,
  used tens of loci, transcriptomes, or a single genome, and
 chromosome-level analyses of population samples in highly fecund marine invertebrates
 remain few.
@@ -54,7 +53,6 @@ leffler_revisiting_2012,buffalo_quantifying_2021}, limiting our capacity to obse
 these evolutionary dynamics at demographic extremes.
 This gap highlights the need for empirical studies in systems with historically large
 population sizes and elevated levels of genetic polymorphism.
-\vspace{0.1cm}
 
 The Pacific acorn barnacle (\balgla{}; Balanidae) presents an exceptional model for
 studying the dynamics and mechanisms of evolution in large populations.
@@ -78,13 +76,12 @@ This combination of high fecundity, outcrossing, and long-lived planktonic larva
 capable of long-distance dispersal, together with these enormous census sizes, is
 consistent with very large effective population sizes, making \bgla{} an ideal system
 for testing theoretical predictions about selection and drift in large populations.
-\vspace{0.1cm}
 
 This species has been the focus of extensive ecological and genetic research. Prior work
 has linked environmental factors to variation in development, recruitment, dispersal,
 and reproduction \citep{berger_spatial_2006,berger_reproduction_2009,
 barshis_coastal_2011,pfeiffer-hoyt_modeling_2005,schubart_recruitment_1995}, and
-substantial effort has characterized the spatial population structure of \bgla{}
+\revpoint{2}{6}substantial effort has characterized the spatial population structure of \bgla{}
 along the Pacific coast, particularly a steep genetic cline on the coast of
 California that separates northern and southern populations
 \citep{sotka_strong_2004,wares_diversification_2005,wares_maintenance_2019,
@@ -96,7 +93,6 @@ absence of a reference genome \citep{wares_diversity_2021}.
 Moreover, while two reference assemblies for \bgla{} exist in public databases, both are
 highly fragmented and likely incomplete, which limits their use when studying genome-wide
 patterns of diversity and selection in this system.
-\vspace{0.1cm}
 
 Most publicly available barnacle assemblies suffer from similar limitations, presumably
 due to the difficulty of assembling highly polymorphic genomes from short reads
@@ -111,13 +107,12 @@ This drives the need for high-quality assemblies of both evolutionarily
 closely related species, which could serve as outgroups for recent evolutionary
 comparisons, and co-localized species, which enable the study of ecological factors
 maintaining diversity in this system.
-\vspace{0.1cm}
 
 Work in other barnacle species has revealed substantial levels of genetic diversity
 \citep{alm_rosenblad_genomic_2021}, in accordance with the expectation of very large
 effective populations, and complex patterns of selection at remarkably small spatial
 scales.
-The best-characterized example is the balanced polymorphism at the mannose-6-phosphate
+\llabel{intro_mpi}The best-characterized example is the balanced polymorphism at the mannose-6-phosphate
 isomerase (\textit{Mpi}) locus in the northern acorn barnacle \textit{Semibalanus
 balanoides}, which segregates across intertidal environments
 \citep{schmidt_environmental_2000,nunez_footprints_2020}.
@@ -129,7 +124,6 @@ These studies demonstrate that selection can structure barnacle genetic variatio
 just meters of tidal height; however, such genome-wide inference has so far relied on
 a fragmented draft assembly in a single species, and the landscape of diversity and
 selection remains uncharacterized across most of the barnacle tree, including \bgla{}.
-\vspace{0.1cm}
 
 In this work we start addressing the need for empirical systems to study evolution in
 large populations by generating a high-quality, chromosome-level assembly for the Pacific
@@ -139,12 +133,12 @@ We additionally generate a draft assembly for its congener, the wrinkled barnacl
 We use these assemblies to perform whole-genome comparative analyses, revealing conservation
 in genome architecture across 165 million years of barnacle evolution.
 We further conduct the first genome-wide assessment of genetic variation in this system,
-uncovering extreme levels of nucleotide diversity (neutral $\pi > 4\%$; genome-wide
+\llabel{intro_neutral_pi}uncovering extreme levels of nucleotide diversity (neutral $\pi > 4\%$; genome-wide
 $\pi > 2.4\%$) and with over 20 million SNPs observed in just six individuals.
 Consistent with theoretical expectations, we observe reduced diversity in protein-coding
 sequences, reflecting strong \revpoint{E}{2}\revpoint{1}{1}purifying selection and functional
 constraints.
-McDonald-Kreitman tests further reveal that the majority of non-synonymous substitutions
+\llabel{intro_alpha}McDonald-Kreitman tests further reveal that the majority of non-synonymous substitutions
 between species were driven by positive selection, as expected when selection is highly
 efficacious in large populations.
 \comment{I wanted to bring this in the introduction as well, but not sure if this is the best way to do so.}
@@ -154,5 +148,4 @@ highlighting a common trend observed across highly-fecund marine invertebrates.
 Overall, our work provides high-quality genomic resources for a genomically understudied
 group, laying the groundwork for future work in \bgla{} and other barnacles as models for
 the study of evolution in large, hyperpolymorphic populations.
-\vspace{0.1cm}
 

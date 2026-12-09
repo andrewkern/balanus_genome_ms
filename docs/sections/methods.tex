@@ -92,7 +92,6 @@ a new \textsc{blobtools} database, using the \texttt{create} command, specifying
 contig-level assembly as our reference sequence (\texttt{-{}-fasta}), the NCBI
 taxonomic identifier for \bgla{} (\texttt{-{}-taxid 110520}), and the NCBI reference
 taxonomy files (\texttt{-{}-taxdump}, downloaded on 2023/12/13).
-\vspace{0.1cm}
 
 To add depth of coverage to this database, we aligned our PacBio HiFi sequencing
 reads to our base, contig-level reference assembly using \textsc{minimap2} version
@@ -102,7 +101,6 @@ configuration (\texttt{-x map-hifi}) and exporting alignments in SAM format
 \textsc{samtools} version \texttt{1.18} \citep{li_sequence_2009}. The processed
 alignments were then added to the \textsc{blobtools} database using the \texttt{add}
 command.
-\vspace{0.1cm}
 
 We performed taxonomic assignment of each sequence in the assembly by first aligning
 our contigs against NCBI's non-redundant (\texttt{nr}) database (downloaded on
@@ -115,7 +113,6 @@ were then added to the \textsc{blobtools} database using the \texttt{add} comman
 specifying the rule for taxonomic assignment (\texttt{-{}-taxrule bestsumorder}).
 Using this approach, the \textsc{blobtools} database provides a single taxonomic
 assignment to each contig.
-\vspace{0.1cm}
 
 Following taxonomic assignment of the assembled contigs, we used
 \textsc{blobtools}'s \texttt{filter} command to obtain the IDs of sequencing
@@ -127,7 +124,6 @@ using a given taxonomic assignment rule (\texttt{-{}-param bestsumorder\_class})
 then used the (\texttt{-{}-invert}) option to specify that we wished to export the
 IDs of reads matching this assignment (i.e., keeping only reads specific to the
 barnacle class Thecostraca).
-\vspace{0.1cm}
 
 Lastly, we used the IDs of the Thecostraca-assigned reads to filter our raw
 PacBio HiFi FASTQ file using the \texttt{subseq} command from the \textsc{seqtk}
@@ -156,7 +152,6 @@ duplicates (\texttt{-{}-purge-max 68}) at 68x, along with setting the similarity
 between duplicate haplotigs to 25\% (\texttt{-s 0.25}).
 This assembly was composed of \num{2218} contigs, with a total length of 1.29\,Gbp, and a contig
 N50 of 1.16\,Mbp.
-\vspace{0.1cm}
 
 Following the initial assembly of contigs, we purged haplotig sequences using the
 \textsc{purge\_dups} software version \texttt{1.2.5} \citep{guan_identifying_2020}.
@@ -183,7 +178,6 @@ setting the minimum alignment score to output to zero (\texttt{-T 0}), skipping 
 rescue (\texttt{-S}), mate pairing (\texttt{-P}), and setting the smallest query
 coordinate as primary for split alignments (\texttt{-5}). Alignments were converted
 to BAM format using \textsc{samtools} version \texttt{1.18}.
-\vspace{0.1cm}
 
 We processed the aligned Hi-C data using \textsc{pairtools} version \texttt{1.0.2}
 \citep{open2c_pairtools_2023}, following the Dovetail analysis pipeline
@@ -197,7 +191,6 @@ duplicate reads using \textsc{pairtools} \texttt{dedup -{}-mark-dups}. Finally, 
 \textsc{pairtools} \texttt{split} to process the data into a BAM file of valid
 alignments and a ``pairs'' file with the read pairs forming the contact map. The
 resulting alignment BAM was sorted and indexed using \textsc{samtools}.
-\vspace{0.1cm}
 
 The processed Hi-C alignments were used to scaffold the genome using the \textsc{YaHS}
 software version \texttt{1.2a.1} \citep{zhou_yahs_2023}. Since our assembly consisted of
@@ -241,7 +234,9 @@ an initial consensus masking library. We provided this initial consensus library
 \textsc{RepeatMasker} version \texttt{4.1.2} \citep{smit_repeatmasker_2013}. In addition,
 we clustered the final TE library to reduce redundancy (\texttt{-c yes}) and generated a
 soft-masked genome (\texttt{-d yes}).
-\vspace{0.1cm}
+\llabel{te_landscape_methods}Repeat landscapes were generated using \textsc{EarlGrey}'s default approach, which uses
+\textsc{RepeatMasker}'s \texttt{calcDivergenceFromAlign.pl} script to estimate the CpG-adjusted
+Kimura two-parameter divergence for each repeat against its family consensus.
 
 Since the homology-based repeat classification from \textsc{EarlGrey} produces a large
 fraction of unknown elements ($>$35\% of the assembly), we ran additional classification
@@ -270,7 +265,6 @@ annotate protein-coding genes, combining evidence from short-read RNAseq data, P
 IsoSeq long reads, and protein sequences. For protein-level evidence, we downloaded the
 Arthropoda and Crustacea partitions of \textsc{OrthoDB} version \texttt{11}
 \citep{kriventseva_orthodb_2019,zdobnov_orthodb_2021}.
-\vspace{0.1cm}
 
 When processing the short-read data, we first filtered and processed the raw RNAseq
 Illumina reads using \textsc{fastp} version \texttt{0.23.4} \citep{chen_fastp_2018,
@@ -281,7 +275,6 @@ reads to the \bgla{} assembly using \textsc{hisat2} version \texttt{2.2.1}
 \citep{kim_graph-based_2019}, exporting alignments tailored for \textit{de novo}
 transcriptome assemblers (\texttt{-{}-dta}). The alignments were further processed and
 sorted using \textsc{samtools}.
-\vspace{0.1cm}
 
 Using this aligned RNAseq data, we annotated protein-coding genes using \textsc{BRAKER}
 version \texttt{3.0.8} \citep{gabriel_braker3_2024}. We ran \textsc{BRAKER} in
@@ -294,7 +287,6 @@ and reduce the number of missing single-copy orthologs in the final annotation
 the quality of the generated annotation using \textsc{compleasm} version \texttt{0.2.5}
 \citep{huang_compleasm_2023} in \texttt{protein} mode, using the Arthropod ortholog set
 as reference (\texttt{-{}-lineage arthropoda\_odb10}).
-\vspace{0.1cm}
 
 In parallel, we annotated protein-coding genes using the PacBio IsoSeq data, aligning it
 to the assembly using \textsc{minimap2} version \texttt{2.26-r1175} (\texttt{-x splice:hq})
@@ -305,7 +297,6 @@ IsoSeq data (\texttt{-{}-bam}) and Arthropod protein sequences (\texttt{-{}-prot
 evidence, and enforcing the \textsc{BUSCO} Arthropod reference set in the annotation
 (\texttt{-{}-busco\_lineage arthropoda\_odb10}). Lastly, we used \textsc{compleasm}
 \texttt{protein} to assess the completeness of the annotation.
-\vspace{0.1cm}
 
 Once the RNAseq- and IsoSeq-based \textsc{BRAKER} annotations were completed, we merged
 the two using \textsc{TSEBRA} \citep{gabriel_tsebra_2021}. As recommended by published
@@ -332,7 +323,6 @@ Isoforms were then filtered using \texttt{sqanti3\_filter} using the default rul
 except that we retained mono-exonic transcripts.
 Lastly, we rescued filtered transcripts and isoforms using \texttt{sqanti3\_rescue},
 rescuing all isoform types (\texttt{-{}-mode "full"}) and using default parameters.
-\vspace{0.1cm}
 
 The rescued isoforms from \textsc{sqanti3} were processed using \textsc{TransDecoder}
 version \texttt{5.7.1} \citep{hass_transdecoder} to identify protein-coding sequences
@@ -348,7 +338,6 @@ results using \texttt{TransDecoder.Predict}.
 Predicted transcripts were mapped back to the genome and to the isoform annotation
 using the \textsc{TransDecoder} auxiliary scripts, filtering whole transcripts and
 isoforms lacking homology and coding predictions.
-\vspace{0.1cm}
 
 Lastly, we merged this curated isoform annotation with our \textsc{BRAKER} annotation
 using the \textsc{tacoRNA} software version \texttt{0.7.3} \citep{niknafs_taco_2017}.
@@ -411,7 +400,6 @@ annotated using the \textsc{tRNAscan-SE} software version \texttt{2.0.12}
 \citep{chan_trnascan-se_2021}. We specified the annotation of eukaryotic tRNA motifs
 (\texttt{-E}) and reporting the source of all sequence hits in the outputs
 (\texttt{-{}-hitsrc}). We removed pseudogenized tRNA copies from downstream analyses.
-\vspace{0.1cm}
 
 For annotating lncRNAs, we first re-aligned our PacBio IsoSeq transcripts to the
 assembly using \textsc{minimap2} (using the \texttt{-ax splice:hq} option). Then, we
@@ -427,7 +415,6 @@ present in the reference protein-coding gene annotation. We then used
 modeling the coding potential against a non-coding fraction of the genome
 (\texttt{-{}-mode=intergenic}). Lastly, we classified candidate non-coding transcripts
 according to their location relative to nearby genes using \texttt{FEELnc\_classifier}.
-\vspace{0.1cm}
 
 After their annotation, all three non-coding RNA classes were separately processed
 using \textsc{agat} in order to sort features by chromosomal coordinates, add
@@ -447,7 +434,6 @@ and the gooseneck barnacle (\textit{Pollicipes pollicipes};
 See \nameref{sec:sup_methods_barnacle_rna} for additional details.
 For all species, we used the longest isoform as representative for each gene for
 all downstream analyses.
-\vspace{0.1cm}
 
 We identified orthologs across the protein-coding genes of these five genomes using
 \textsc{OrthoFinder} version \texttt{3.1.0} \citep{emms_orthofinder_2015,
@@ -498,7 +484,6 @@ Lastly, we calculated conservation scores on the aligned sequences using
 \texttt{phastCons}.
 We exported the coordinates (\texttt{-{}-most-conserved}) and assigned
 log-odd scores (\texttt{-{}-scores}) to the HCEs.
-\vspace{0.1cm}
 
 We used a custom Python script (\texttt{tally\_phastcon\_elements.py}) to
 annotate and calculate the enrichment of known annotated features present in
@@ -522,7 +507,6 @@ iterations of re-alignments (\texttt{-iterate=3}).
 The MSAs were then processed using \textsc{ClipKIT} version \texttt{2.7.0}
 \citep{steenwyk2020_clipkit}, trimming the alignment by codons (\texttt{-{}-codon}).
 Lastly, we filtered all alignments shorter than 100\,bp.
-\vspace{0.1cm}
 
 After generating and processing alignments for the resulting \num{9082} single-copy
 orthologs, we calculated \dnds{} rates using a custom Python script
@@ -541,7 +525,7 @@ multiple substitutions using the Jukes-Cantor correction \citep{JC69}.
 
 \subsection*{McDonald-Kreitman test}\label{sec:methods_mkt}
 
-We calculated the deviation from synonymous to non-synonymous polymorphism and
+\revpoint{E}{9}We calculated the deviation from synonymous to non-synonymous polymorphism and
 divergence using the McDonald-Kreitman (MK) test \citep{mcdonald_adaptive_1991},
 using the single-copy orthologs between \bgla{} and \textit{B. crenatus} described
 above.
@@ -562,7 +546,6 @@ alignment by codons (\texttt{-{}-codon}), and trimming sites above a gap thresho
 of 25\% (\texttt{-{}-mode gappy}; \texttt{-{}-gaps 0.25}).
 Alignments smaller than 100\,bp were also discarded, retaining sequences for \num{7374}
 orthologs.
-\vspace{0.1cm}
 
 The MK test and associated statistics were calculated using the \textsc{MKado}
 version \texttt{0.2.0} software \citep{mkado_2026}.
@@ -643,7 +626,6 @@ At each gene, we calculated its deviation from this expected ENC distribution us
 $\text{ENC}_{dev} = (\text{ENC}_{exp} - \text{ENC}_{obs}) / \text{ENC}_{exp}$.
 We compared these results in \bgla{} by calculating empirical and expected ENC
 distributions for 11 other metazoan genomes, as specified in Table~\ref{tab:sup_enc_summary}.
-\vspace{0.1cm}
 
 In addition to ENC with \textsc{cubar}, we used a custom R script (\texttt{run\_ncprime.R})
 to calculate the effective number of codons prime (Nc$'$) statistic \citep{novembre_2002_encprime}.
@@ -669,9 +651,8 @@ sum to 1.
 Amino acids with five or fewer codons in a gene were excluded from that gene's calculation.
 Like for ENC, we compared observed and expected Nc$'$ in \bgla{} and 11 other metazoan
 genomes (see list in Table~\ref{tab:sup_enc_summary}).
-\vspace{0.1cm}
 
-For \bgla{} specifically, we used our measures of gene expression to find signatures of
+\llabel{fop_methods}For \bgla{} specifically, we used our measures of gene expression to find signatures of
 translational selection.
 First, we calculated codon preference relative to expression using \textsc{cubar}'s
 \texttt{est\_optimal\_codons} function.
@@ -710,7 +691,6 @@ Lastly, we used the \textsc{mosdepth} software version \texttt{0.3.10}
 covered at specified coverage thresholds (\texttt{-{}-thresholds "1,3,5,10,20"}).
 After filtering and processing alignments, the reference individual retained a mean
 depth of coverage of 50.88x (median: 47.94x, standard deviation: 100.32x).
-\vspace{0.1cm}
 
 Genotypes were called from these processed alignments using the standard \textsc{bcftools} version
 \texttt{1.21} \citep{danecek_bcftools_2021} genotyping pipeline, consisting of the
@@ -729,12 +709,11 @@ and indels into single multiallelic sites.
 After calling genotypes, we filtered the resulting variants using \textsc{bcftools}
 \texttt{filter}.
 Genotypes with depth $<10$ or genotype quality (GQ) $<30$ were set to missing.
-A site was retained if its genotype was called, if it was outside annotated repeats,
+\llabel{ref_geno_mask}A site was retained if its genotype was called, if it was outside annotated repeats,
 it was not an indel, and lay more than 3\,bp from any indel.
 Variant sites with a quality (QUAL) $<30$ were also removed.
 These filters resulted in 320.0\,Mbp of accessible sequence containing 8.86 million
 heterozygous SNPs (Table~\ref{tab:sup_popgen_stats}). 
-\vspace{0.1cm}
 
 We classified the effects of heterozygous variants present in the reference genome using
 \textsc{snpEff} version \texttt{5.2} \citep{cingolani_program_2012}.
@@ -785,10 +764,9 @@ Individual genotypes with read depth $<10$ or genotype quality $<30$ were set to
 genotype quality is defined only at variant records, so invariant genotypes were filtered
 on depth alone.
 Indels and MNPs, sites with half or more of the genotypes missing (\texttt{F\_MISSING >= 0.5}),
-and sites overlapping annotated repeats (\texttt{-{}-mask-file}) were also labelled.
+\revpoint{E}{5}and sites overlapping annotated repeats (\texttt{-{}-mask-file}) were also labelled.
 Records with no called genotype were removed (\texttt{-{}-exclude-uncalled}), and unused
 alternate alleles were trimmed (\texttt{-{}-trim-alt-alleles}).
-\vspace{0.1cm}
 
 We then built an accessible-site mask from these soft-filtered calls.
 A position was accessible if it met four conditions:
@@ -820,7 +798,6 @@ To obtain pooled statistics that account for invariant sites, we ran using the
 kept SNPs in a window.
 This summed statistic is then divided by the number of accessible sites in a window
 times the number of pairwise comparisons (66 for 12 haplotypes without missing data).
-\vspace{0.1cm}
 
 We performed additional diversity calculations with \textsc{pg\_gpu} on different genomic
 regions of interest.
@@ -832,7 +809,6 @@ of interest according to a coordinates BED file.
 These BED coordinates were passed as the \texttt{\_win\_starts} and \texttt{\_win\_stops}
 options of \textsc{pg\_gpu}'s \texttt{windowed\_statistics\_fused} function, exporting
 pooled statistics as described above.
-\vspace{0.1cm}
 
 We also calculated diversity metrics at 0-fold and 4-fold degenerate sites.
 For this, we first determined the degeneracy at each coding site in the genome using the
@@ -861,7 +837,6 @@ The penalty for segmentation was $3\log(n)$ per changepoint, where $n$
 is the number of windows in a chromosome.
 This approach is the modified Bayes information criterion penalty of
 \citet{zhang_modified_2007} without its term for segment length.
-\vspace{0.1cm}
 
 The Normal cost assumes independent observations with unit variance, but adjacent
 windows are correlated (lag-1 autocorrelation = 0.48).
@@ -875,7 +850,6 @@ each chromosome and pooled across chromosomes.
 This gave $\sigma_\text{LR} = 0.0175$ against a marginal residual standard deviation of
 0.0098, a 3.2-fold inflation of the noise variance.
 This PELT approach placed 78 changepoints, resulting in 93 genomic segments.
-\vspace{0.1cm}
 
 For each defined segment, we calculated its average pooled $\pi$ as the sum of pairwise
 differences divided by the sum of pairwise comparisons over its corresponding 10\,kbp
@@ -921,7 +895,6 @@ $\sigma_{D}^{2} = (10 + \rho_{d}) / (22 + 13\rho_{d} + \rho_{d}^{2})$
 \citep{ohta_linkage_1971}, with $\rho_{d} = 4N_{e}r\,d$ for SNPs $d$\,bp apart
 and $d$ the geometric midpoint of each distance class.
 We estimated $4N_{e}r$ per bp by least squares on \sdsq{} over all distance classes.
-\vspace{0.1cm}
 
 To ask whether the higher LD in low-diversity segments comes only from their lower
 $N_{e}$, we compared the low-diversity curve with a scaled normal-diversity curve.
@@ -934,7 +907,6 @@ class divided by its median segment $\pi$, with confidence intervals from the sa
 bootstrap samples.
 For single segments, we divided the fitted $4N_{e}r$ by the segment $\pi$ and compared
 the two classes with a Mann-Whitney $U$ test.
-\vspace{0.1cm}
 
 To compare $4N_{e}r$ with diversity, we divided each segment into 1\,Mbp windows
 and joined any last window shorter than 500\,kbp to the window before it, so
@@ -968,12 +940,11 @@ estimates of $\theta_\text{W}$ along 10\,kbp windows (both spanning and excludin
 genic sites) using \textsc{pg\_gpu}.
 We calculated effective population size using the known relationship of
 $N_{e} = \theta_\text{W}/4\mu$.
-We used a per-base per-generation mutation rate ($\mu$) of \num{3e-9}, the
+\llabel{ne_mu_methods}We used a per-base per-generation mutation rate ($\mu$) of \num{3e-9}, the
 arthropod-wide estimate used by~\citet{nunez_footprints_2020} for the northern acorn
 barnacle \textit{Semibalanus balanoides}.
 Using this relationship, we calculated \Ne{} along these 10\,kbp windows, obtaining a
 distribution of effective size along the genome.
-\vspace{0.1cm}
 
 Using the same set of filtered genotypes, we additionally estimated the coalescent-based
 effective size of the population using the \textsc{msmc2} software version \texttt{2.1.4}
