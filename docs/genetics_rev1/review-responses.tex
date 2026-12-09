@@ -79,8 +79,12 @@ TODO
     down \revreffull{E}{3}, \revreffull{1}{2}
   \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
     $\mu$ \revreffull{E}{11}
-  \item Add once done: decision on the \dnds{} vs.\ MK subsection (E.1); revised
-    interpretation of $\alpha$ (R2.4)
+  \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
+    subsection \revreffull{E}{1}
+  \item $\alpha$ reinterpreted with the method of \citet{galtier_adaptive_2016}: \dnds{}
+    divided into $\omega_{a}$ and $\omega_{na}$; the $\alpha$ of \bgla{} is the value
+    its diversity predicts \revreffull{2}{4}; new analysis of $\alpha$ against
+    $4N_{e}r$ (new Table~\ref{tab:sup_dfe_rho})
 \end{itemize}}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -141,28 +145,14 @@ you explain in the discussion that genes can experience both purifying
 and positive selection.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: not addressed yet. The Discussion subsection ``Molecular evolution in
-    large populations: reconciling \dnds{} and the McDonald-Kreitman test'' is unchanged
-    since the original submission, and your \texttt{\textbackslash comment} at its top
-    asks whether to keep it. Decision needed first.
-  \item Places that frame the two tests as in tension, to cut or reword:
-    Results ``\ldots stands in apparent tension with the low genome-wide \dnds{}\ldots''
-    \texttt{\textbackslash revref} \revref;
-    Results ``\ldots further highlighting the discrepancy between the two tests''
-    \texttt{mk\_dnds\_overlap} \llname{mk_dnds_overlap};
-    the Discussion subsection itself
-    \texttt{disc\_dnds\_mk\_section} \llname{disc_dnds_mk_section}.
-  \item Options: (a) remove the subsection and the two Results sentences, keeping one
-    sentence that genes can be under both purifying and positive selection; (b) shorten
-    it to a paragraph without the ``discordance'' framing; (c) keep it and justify (e.g.,
-    the point about MK being more powerful in high-polymorphism species).
-  \item Interaction with R2.4: the subsection's last paragraph (tagged
-    \texttt{\textbackslash revreffull\{2\}\{4\}} \revreffull{2}{4}) makes the
-    ``larger \Ne{} increases the efficacy of positive selection'' claim the reviewer
-    questions. Cutting or rewriting the subsection addresses both.
-\end{itemize}}}
+\reply{We agree. We removed the sentence in the Results that described a tension
+between \dnds{} and the McDonald-Kreitman test, and we removed the Discussion
+subsection that tried to reconcile the two results. The Results now state in one
+sentence that a low \dnds{} and a high $\alpha$ are compatible \revref. In place of
+the old subsection, we now divide \dnds{} into a rate of adaptive substitution
+($\omega_{a}$) and a rate of non-adaptive substitution ($\omega_{na}$), and compare
+both with published values for other animals \llname{dfe_comparative_results},
+\llname{disc_alpha}. This analysis also answers Reviewer 2, point 4.}
 
 % Editor point #2
 \begin{point}{} % purifying vs background selection language
@@ -308,8 +298,8 @@ and MK tests.
     \texttt{marine\_oysters} \llname{marine_oysters}
   \item MK context in text: $\alpha_\text{asym} = 0.610$ vs.\ \textit{Drosophila} (0.57)
     and humans (0.13). Results \texttt{alpha\_comparison\_results}
-    \llname{alpha_comparison_results}; Discussion \texttt{disc\_alpha\_drosophila}
-    \llname{disc_alpha_drosophila}
+    \llname{alpha_comparison_results}; Discussion \texttt{disc\_alpha}
+    \llname{disc_alpha}
   \item \Ne{} context: long-term \Ne{} $\approx2.5\times10^{6}$ ($\mu=3\times10^{-9}$),
     or $\approx1.2\times10^{6}$ from 4-fold sites with the sea star $\mu$.
     \texttt{\textbackslash revreffull\{E\}\{11\}} \revreffull{E}{11};
@@ -930,35 +920,40 @@ higher rate of adaptive substitution per se. This distinction seems
 particularly relevant here.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: the analysis is done, but the text has not changed yet. The tags mark
-    the sentences that need rewriting.
-  \item Available evidence: new Figure~\ref{fig:sup_comparative} panels C--D and H--I
-    plot $\omega_{na}$ and $\omega_a$ against $\pi_S$, with \bgla{} estimated as in
-    Galtier (2016) (gamma-exponential DFE on the unfolded SFS). This separates a higher
-    adaptive rate ($\omega_a$) from fewer slightly deleterious substitutions
-    ($\omega_{na}$), which is the distinction the reviewer asks for.
-  \item Needed in the text: where \bgla{} falls on the $\omega_a$ and $\omega_{na}$ panels
-    (values and position relative to the fit), and whether its high $\alpha$ comes from
-    low $\omega_{na}$, high $\omega_a$, or both. These values are not in the manuscript.
-  \item Sentences that claim larger \Ne{} increases the efficacy of positive selection,
-    to revise in light of the above:
-    Discussion paragraph ending ``\ldots further increases the efficacy of both modes of
-    selection'' \texttt{\textbackslash revref} \revref
-    (and \texttt{disc\_alpha\_drosophila} \llname{disc_alpha_drosophila});
-    Discussion opening ``Positive selection is also expected to increase in efficacy\ldots''
-    \texttt{disc\_alpha\_efficacy} \llname{disc_alpha_efficacy};
-    Abstract ``\ldots consistent with the expected increase in the efficacy of selection''
-    \texttt{abstract\_alpha} \llname{abstract_alpha};
-    Introduction ``\ldots as expected when selection is highly efficacious''
-    \texttt{intro\_alpha} \llname{intro_alpha}.
-  \item Related: Results compare $\alpha_\text{asym}$ with \textit{Drosophila} and humans
-    \texttt{alpha\_comparison\_results} \llname{alpha_comparison_results}.
-  \item Cross-reference: E.6 (same figure; describing the $\alpha$/$\omega$ panels answers
-    both) and E.1 (whether to keep the \dnds{} vs.\ MK section, where the paragraph
-    tagged here sits).
-\end{itemize}}}
+\reply{We thank the reviewer for this point. We agree, and our new analyses support it.
+We estimated $\alpha$ with the method of \citet{galtier_adaptive_2016} (a
+gamma-exponential distribution of fitness effects fitted to the unfolded site
+frequency spectrum) and divided \dnds{} into $\omega_{a}$ and $\omega_{na}$
+\llname{dfe_alpha_results}, \llname{dfe_methods}. We then compared \bgla{} with the
+relationships between these quantities and synonymous diversity in his 44 species
+\revref (Figure~\ref{fig:sup_comparative}).
+
+The $\alpha$ of \bgla{} (0.66) is close to the value that its synonymous diversity
+predicts (0.74; the 95\% prediction interval is from 0.37 to the maximum value of 1). Thus, $\alpha$ is high because
+diversity is high, and it is not higher than in other animals with similar diversity.
+With all genes and our counts of sites, \dnds{} and $\omega_{a}$ were above their
+prediction intervals. With genes and counts of sites similar to those of
+\citet{galtier_adaptive_2016} (expressed genes with an ortholog in
+\textit{Pollicipes pollicipes}, and his ratio of non-synonymous to synonymous sites),
+\dnds{} (0.160), $\omega_{a}$ (0.111) and $\omega_{na}$ (0.048) were all inside their
+intervals, with \dnds{} and $\omega_{a}$ in the upper part (11th and 6th highest of 45
+species). We give both sets of values in the text and in the figure.
+
+We changed the text accordingly. The manuscript no longer presents the high $\alpha$ as
+evidence that the large population size of \bgla{} causes unusually strong adaptive
+evolution, in the Abstract, the Introduction, the Discussion \llname{disc_alpha} and
+the Conclusion. The Discussion now states the distinction that the reviewer
+describes.
+
+We also added a test of this question within the genome
+\llname{alpha_rho_results} (new Table~\ref{tab:sup_dfe_rho}). From the lowest to the
+highest fifth of genes by population recombination rate, $\alpha$ increases from 0.60
+to 0.69, and most of this change is in $\omega_{a}$ (0.122 to 0.155). In the
+low-diversity segments, $\alpha$ is 0.49, compared with 0.68 in the rest of the genome.
+GC-biased gene conversion can explain up to half of the increase of $\omega_{a}$, and
+we say so in the text \llname{disc_alpha_rho}. Thus, among species the high $\alpha$ of
+\bgla{} is the expected value, but within its genome the rate of adaptive substitution
+is higher where the local \Ne{} is higher.}
 
 % Reviewer 2 point #5
 \begin{point}{} % sweepstakes reproduction / multiple-merger coalescents

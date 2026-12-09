@@ -33,12 +33,11 @@ McDonald-Kreitman test (Figure~\ref{fig:mkTest}), where we observe a relative de
 in the proportion of non-synonymous polymorphism in a central Oregon \bgla{} population,
 suggesting that weakly deleterious variants are more efficiently purged by selection
 \citep{li_reverse_2008}.
-\llabel{disc_alpha_efficacy}Positive selection is also expected to increase in efficacy in large populations,
-resulting in the fixation of a larger fraction of beneficial non-synonymous mutations.
-We observe this pattern as well: in this central Oregon population, the majority
-(54 to 61\%, depending on the metric of $\alpha$ used) of non-synonymous substitutions
-reached fixation due to positive selection, a proportion higher than that observed in
-diverse \textit{Drosophila} populations \citep{haller_asymptoticmk_2017}.
+\llabel{disc_alpha_efficacy}In this central Oregon population, the majority (54 to 66\%, depending on the estimator
+of $\alpha$) of non-synonymous substitutions were adaptive.
+This proportion is the one expected from the synonymous diversity of \bgla{}, and it
+does not show a rate of adaptation higher than in other animals (see
+\nameref{sec:discussion_alpha}).
 
 In large enough populations, selection should be efficacious enough that its effects
 extend to synonymous sites, where substitutions are normally considered neutral.
@@ -96,61 +95,48 @@ Thus, this observation drives the need for larger comparative genomic studies ac
 barnacle populations before we can fully understand the dynamics of genomic repeats
 and transposable elements in this and other large populations.
 
-\subsection*{Molecular evolution in large populations: reconciling \dnds{} and the
-McDonald-Kreitman test}\label{sec:discussion_dnds_mkt}
+\subsection*{Adaptive protein evolution in a large population}\label{sec:discussion_alpha}
 
-\comment{One reviewer/the editor asked about reducing or removing this section.
-Should we? I think it is good.}
-\llabel{disc_dnds_mk_section}One of the more striking patterns in our results is the apparent discordance between
-our two measures of selection on protein-coding genes.
-The average pairwise \dnds{} between \bgla{} and \textit{B. crenatus} is 0.206,
-indicating that the majority of coding sites are under purifying selection.
-Yet the McDonald-Kreitman test reveals a seemingly opposite pattern: $\approx61\%$
-of non-synonymous substitutions fixed between these species were driven by
-positive selection ($\alpha_\text{asym}$ = 0.610).
-At first glance, these results appear contradictory: how can coding sequences be
-under strong purifying selection while simultaneously showing pervasive adaptive
-evolution?
+\llabel{disc_alpha}Purifying and positive selection act on the same genes.
+Most new amino-acid mutations are deleterious and are removed, which keeps \dnds{} far
+below one, and many of the amino-acid substitutions that do occur are adaptive, which
+gives a high $\alpha$.
+Our estimates of $\alpha$ in \bgla{} (0.54 to 0.66, depending on the method) are similar
+to those of \textit{Drosophila} \citep{messer_frequent_2013,haller_asymptoticmk_2017}.
+However, a high $\alpha$ alone does not show that adaptation is faster in large
+populations.
+$\alpha$ is a proportion, and it also increases when the number of non-adaptive
+substitutions decreases.
+Across animals, \citet{galtier_adaptive_2016} found that $\alpha$ increases with
+genetic diversity mainly because the rate of non-adaptive substitution ($\omega_{na}$)
+decreases: purifying selection removes more of the slightly deleterious mutations in
+large populations.
+The rate of adaptive substitution ($\omega_{a}$) has no clear relationship with
+diversity in his data.
+\bgla{} agrees with this pattern.
+Its $\alpha$ is the value that its synonymous diversity predicts, and when we use
+genes and counts of sites similar to those of \citet{galtier_adaptive_2016}, its
+\dnds{}, $\omega_{a}$ and $\omega_{na}$ are all inside the ranges of other animals
+with similar diversity (Figure~\ref{fig:sup_comparative}).
+Its $\omega_{a}$ is in the upper part of this range, and its $\omega_{na}$ is lower
+than in most species with low diversity.
+Thus, the high $\alpha$ of \bgla{} is the result expected for a species at the high
+end of animal diversity, and it is not evidence of an unusually high rate of adaptive
+protein evolution.
 
-The resolution lies in the fact that \dnds{} and the McDonald-Kreitman test measure
-fundamentally different quantities. The \dnds{} ratio averages across all
-non-synonymous sites in a gene, the vast majority of which are under functional
-constraint, resulting in a ratio well below one. In contrast, the McDonald-Kreitman
-test partitions changes into polymorphism and divergence, using synonymous changes
-as a neutral baseline to ask whether there is an \textit{excess} of non-synonymous
-fixations relative to the neutral expectation. This test is therefore sensitive to
-the subset of non-synonymous mutations that escape purifying selection and reach
-fixation, even when most non-synonymous sites in a gene are constrained.
-Moreover, pairwise \dnds{} is calculated from a single sequence per species and
-therefore incorporates segregating polymorphisms into its divergence estimate. In
-species with many weakly deleterious non-synonymous variants segregating at
-appreciable frequencies, this can inflate the non-synonymous divergence and distort
-estimates of selection \citep{li_reverse_2008}. By explicitly separating
-polymorphism from fixation, the McDonald-Kreitman test avoids this conflation.
-
-\citet{li_reverse_2008} compared the performance of \dnds{} and the McDonald-Kreitman
-test across human, \textit{Drosophila}, and yeast genomes and found that the two
-approaches identify distinct but correlated sets of genes as targets of selection.
-Notably, the McDonald-Kreitman test was more powerful than \dnds{} only in
-\textit{Drosophila}, the species with the highest polymorphism, where it
-identified nearly three times as many genes under positive selection. In the
-lower-diversity human and yeast datasets, the pattern was reversed. This finding
-suggests that the statistical power of the McDonald-Kreitman test is greatest in
-high-polymorphism species, making it particularly well suited for systems like
-barnacles where segregating variation is abundant.
-
-\revpoint{2}{4}The pattern we observe in \bgla{} is thus consistent with theoretical expectations
-for large populations: strong purifying selection efficiently removes the majority
-of deleterious non-synonymous mutations, keeping \dnds{} low, while at the same time
-the increased efficacy of positive selection drives a disproportionate fraction of
-the remaining non-synonymous substitutions to fixation, producing a high
-$\alpha$. This coupling of strong purifying and positive selection is a hallmark
-of evolution in large populations and has been observed in \textit{Drosophila}, where
-$\alpha_\text{asym}$ is approximately 0.57 \citep{messer_frequent_2013}.
-\llabel{disc_alpha_drosophila}Our estimate of $\alpha_\text{asym}$ of 0.610 in \bgla{} is comparable to
-or slightly higher than that in \textit{Drosophila}, consistent with the expectation
-that the even larger effective population size in barnacles further increases the
-efficacy of both modes of selection.
+\llabel{disc_alpha_rho}Within the genome, the result is different.
+Both $\alpha$ and $\omega_{a}$ increase with the population recombination rate, and
+both are lowest in the low-diversity segments, where $\omega_{na}$ is highest
+(Table~\ref{tab:sup_dfe_rho}).
+This is the pattern expected under Hill-Robertson interference, in which selection at
+linked sites decreases the efficacy of selection where recombination is low
+\citep{hill_effect_1966}, and it is similar to the pattern in \textit{Drosophila}
+\citep{castellano_adaptive_2016}.
+Two limits apply to this result.
+First, GC-biased gene conversion can explain up to half of the increase of
+$\omega_{a}$ with recombination.
+Second, synonymous diversity also increases with recombination, so this analysis does
+not separate interference from other causes of a difference in local \Ne{}.
 
 \subsection*{Barnacles as models for evolution at biological extremes}
 

@@ -195,7 +195,7 @@ that purifying selection has been effective at maintaining functionally constrai
 despite the highly repetitive nature of the genome, a pattern we revisit in the context
 of the broader selective regime acting on these large populations.
 
-\subsection*{Patterns of molecular evolution reflect positive selection in protein-coding genes}
+\subsection*{Patterns of molecular evolution reflect purifying and positive selection in protein-coding genes}
 
 To examine the rate of molecular evolution in protein-coding sequences, we calculated
 the pairwise ratio of non-synonymous to synonymous substitutions (\dnds) between
@@ -240,8 +240,7 @@ We additionally calculated the Neutrality Index (NI;~\citealp{rand_excess_1996})
 Direction of Selection (DoS;~\citealp{stoletzki_estimation_2011}) at each ortholog.
 We observed a mean NI value of 0.745 (median: 0.554; standard deviation: 1.079) and
 a mean DoS of 0.102 (median: 0.106; standard deviation: 0.131; Figure~\ref{fig:sup_dos}).
-Both of these statistics (NI $<1$ and DoS $>0$) show that on average, and in contrast
-with our measurements of \dnds{} (see \nameref{sec:discussion_dnds_mkt}), protein-coding
+Both of these statistics (NI $<1$ and DoS $>0$) show that on average protein-coding
 sequences in \bgla{} exhibit an excess of non-synonymous substitutions, suggesting that
 they are evolving under positive directional selection when compared to the outgroup sequence.
 Moreover, the near absence of genes displaying a significant excess in non-synonymous
@@ -263,14 +262,54 @@ Secondly, we calculated $\alpha$ using the asymptotic MK test ($\alpha_\text{asy
 which corrects for the presence of weakly deleterious non-synonymous polymorphisms
 present at low frequency in the population \citep{messer_frequent_2013} which might
 obscure the signal of positive selection.
-\llabel{alpha_comparison_results}We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622), a
-larger proportion than that observed in \textit{Drosophila} ($\alpha_\text{asym} = 0.57$)
-and humans ($\alpha_\text{asym} = 0.13$; \citealp{haller_asymptoticmk_2017,messer_frequent_2013}).
+\llabel{alpha_comparison_results}We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622)\comment{[Check this
+CI: the estimate is on its lower bound.]}, a
+proportion similar to that observed in \textit{Drosophila} ($\alpha_\text{asym} = 0.57$)
+and larger than that in humans ($\alpha_\text{asym} = 0.13$; \citealp{haller_asymptoticmk_2017,messer_frequent_2013}).
 Regardless of the metric used, both $\alpha_\text{TG}$ and $\alpha_\text{asym}$ agree
 that the majority of non-synonymous substitutions in this barnacle population are the
 outcome of directional positive selection.
-\revpoint{E}{1}Notably, this pervasive signal of positive selection stands in apparent tension with
-the low genome-wide \dnds{}, a discordance we address in the \nameref{sec:discussion}.
+
+\revpoint{E}{1}\llabel{dfe_alpha_results}A low \dnds{} and a high $\alpha$ are compatible: \dnds{} measures the total
+rate of amino-acid substitution, and $\alpha$ is the proportion of those substitutions
+that are adaptive.
+To separate the two components, we divided \dnds{} into a rate of adaptive substitution
+($\omega_{a} = \alpha \cdot$\dnds{}) and a rate of non-adaptive substitution
+($\omega_{na} = (1-\alpha) \cdot$\dnds{}), following \citet{galtier_adaptive_2016}.
+For this, we fitted a distribution of fitness effects (DFE) of non-synonymous mutations
+to the site frequency spectra and the divergence counts from the same alignments
+(see \nameref{sec:methods_dfe}).\comment{[This analysis uses the 7{,}994 genes of the
+current MK alignments, and the MK results above use 7{,}374. Reconcile when the MK numbers
+are updated.]}
+This gave $\alpha = 0.66$ (95\% CI: 0.65--0.67), $\omega_{a} = 0.143$ (0.140--0.147)
+and $\omega_{na} = 0.073$ (0.070--0.076), at a synonymous diversity ($\pi_S$) of 0.042.
+
+\revpoint{2}{4}\llabel{dfe_comparative_results}\citet{galtier_adaptive_2016} estimated the same quantities, with the same
+model, in 44 animal species.
+Among these species, $\alpha$ increases with $\pi_S$ because $\omega_{na}$ decreases,
+and $\omega_{a}$ has no clear relationship with $\pi_S$.
+We compared \bgla{} with these relationships (Figure~\ref{fig:sup_comparative}).
+The $\alpha$ of \bgla{} is close to the value that its $\pi_S$ predicts (0.74; the 95\%
+prediction interval is from 0.37 to the maximum value of 1).
+Thus, $\alpha$ in \bgla{} is high because its diversity is high, and it is not higher
+than in other animals with similar diversity.
+With all genes and our counts of sites, $\omega_{na}$ was inside its prediction
+interval, but \dnds{} (0.216) and $\omega_{a}$ were above theirs (upper limits: 0.172
+and 0.138).
+However, the genes of \citet{galtier_adaptive_2016} are orthologs found in
+transcriptomes, which are expressed and conserved genes, and his alignments have more
+non-synonymous sites per synonymous site than ours (median: 3.55; ours: 2.93).
+When we used only the 6{,}070 expressed genes with an ortholog in
+\textit{Pollicipes pollicipes}, and his ratio of sites, all values were inside the
+prediction intervals: \dnds{} $= 0.160$, $\omega_{a} = 0.111$, $\omega_{na} = 0.048$
+and $\alpha = 0.70$.
+The values of \dnds{} and $\omega_{a}$ were in the upper part of their intervals (11th
+and 6th highest of 45 species).
+We found the same result when we compared \bgla{} with the 13 marine invertebrates
+alone.
+Thus, the rates of adaptive and non-adaptive protein evolution in \bgla{} are inside
+the ranges expected for an animal with its level of diversity, although $\omega_{a}$
+is in the upper part of its range.
 
 We explored the predicted function of the candidate genes under positive selection
 identified in the MK test by performing a gene ontology (GO) enrichment analysis on the
@@ -309,8 +348,10 @@ all with $\alpha > 0.9$; \citealp{lee_eif3_2015,liu_osmoregulatory_2025,bolatto_
 \llabel{mk_dnds_overlap}Of these candidates, only a single significant gene in the MK test also appears among our
 candidates of selection in the \dnds{} analysis --- a putative homolog of formin-like
 protein 3, a member of a family of proteins known to play a role in crustacean immunity
-\citep{li_formin-like_2025} --- further highlighting the discrepancy between the two
-tests of selection.
+\citep{li_formin-like_2025}.
+This small overlap is expected, because the two tests measure different quantities:
+\dnds{} detects genes with a high total rate of amino-acid substitution, and the MK test
+detects genes with more amino-acid divergence than their polymorphism predicts.
 \revpoint{1}{4}Finally, our single candidate showing a significant excess of polymorphism relative to
 divergence is a homolog of tubulin $\alpha$-1C chain-like, a major constituent of
 microtubules and thus directly linked to the cell-remodeling machinery under positive
@@ -841,6 +882,39 @@ within individual low-diversity segments.
 Together, these results show that, at least in normal-diversity segments, diversity
 along the \bgla{} genome is lower where the recombination rate is lower, as expected
 under linked selection.
+
+\subsection*{Adaptive protein evolution increases with the population recombination rate}\label{sec:results_alpha_rho}
+
+\llabel{alpha_rho_results}If selection at linked sites reduces the local \Ne{}, then
+selection on amino-acid mutations is less efficient where recombination is low
+\citep{hill_effect_1966,castellano_adaptive_2016}.
+To test this, we divided the genes into five classes of equal size by the $4N_{e}r$ of
+their 1\,Mbp window, and fitted the DFE in each class
+(Table~\ref{tab:sup_dfe_rho}).
+From the lowest to the highest class, $\alpha$ increased from 0.60 to 0.69
+(difference: 0.085; 95\% CI: 0.052--0.116).
+Most of this change was in the rate of adaptive substitution: $\omega_{a}$ increased
+from 0.122 to 0.155 (difference: 0.034; 0.023--0.043), and $\omega_{na}$ decreased by
+0.010 (0.001--0.017).
+The increase was between the first and the third class, and the three highest classes
+did not differ.
+In the low-diversity segments, $\alpha$ was 0.49, compared with 0.68 in the
+normal-diversity segments (difference: 0.19; 0.14--0.24), with a lower $\omega_{a}$
+(difference: 0.054; 0.042--0.064) and a higher $\omega_{na}$ (difference: 0.031;
+0.017--0.040).
+The increase of $\alpha$ with $4N_{e}r$ was also present inside the normal-diversity
+segments alone (difference: 0.055; 0.026--0.081).
+
+GC-biased gene conversion increases the fixation of mutations to G or C where
+recombination is high, and it can increase $\omega_{a}$ without adaptation.
+When we used only the GC-conservative changes (A$\leftrightarrow$T and
+C$\leftrightarrow$G), on which gene conversion has no effect, $\omega_{a}$ still
+increased with $4N_{e}r$, but by half as much (difference: 0.017; 0.009--0.032).
+The difference between the low-diversity and normal-diversity segments did not change
+($\alpha$: 0.45 and 0.67).
+Thus, gene conversion can explain up to half of the increase of $\omega_{a}$ with
+recombination, and the other half shows that adaptive substitutions are more frequent
+where recombination is high.
 
 \subsection*{\balgla{} exhibits large effective population sizes}
 
