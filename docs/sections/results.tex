@@ -37,10 +37,9 @@ class in the \bgla{} genome, comprising 36.3\% of the total assembly
 (Table~\ref{tab:sup_repeat_summary}).
 LINEs and LTRs were the second and third most common repeat types, comprising 10.26\%
 and 4.81\% of the assembly, respectively.
-Independent of the classification approach, the landscape of repeat divergence is skewed
+\revpoint{E}{3}Independent of the classification approach, the landscape of repeat divergence is skewed
 towards young copies (divergence $<5\%$), suggesting a relatively recent burst of
 transposable element activity on the \bgla{} genome (Figure~\ref{fig:sup_te_div}).
-\comment{rev point about TEs}.
 
 We annotated protein-coding genes in the \bgla{} assembly using a combination of
 short-read RNAseq and long-read PacBio Iso-Seq data.
@@ -103,7 +102,7 @@ rearrangements have not been a major driver of diversification in barnacles.
 \subsection*{High genetic diversity in the \balgla{} reference assembly}
 
 We estimated the genetic diversity present in the \bgla{} genome by identifying
-heterozygous variants in our reference individual. After masking regions with annotated
+heterozygous variants in our reference individual. \llabel{ref_mask_results}After masking regions with annotated
 repeats and filtering low-quality sites, we retained genotypes for 320 million
 accessible sites along the genome, equivalent to 35.36\% of the 904.94\,Mbp present in
 the 58 scaffolds larger than 1\,Mbp (Table~\ref{tab:sup_popgen_stats}).
@@ -264,13 +263,13 @@ Secondly, we calculated $\alpha$ using the asymptotic MK test ($\alpha_\text{asy
 which corrects for the presence of weakly deleterious non-synonymous polymorphisms
 present at low frequency in the population \citep{messer_frequent_2013} which might
 obscure the signal of positive selection.
-We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622), a
+\llabel{alpha_comparison_results}We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622), a
 larger proportion than that observed in \textit{Drosophila} ($\alpha_\text{asym} = 0.57$)
 and humans ($\alpha_\text{asym} = 0.13$; \citealp{haller_asymptoticmk_2017,messer_frequent_2013}).
 Regardless of the metric used, both $\alpha_\text{TG}$ and $\alpha_\text{asym}$ agree
 that the majority of non-synonymous substitutions in this barnacle population are the
 outcome of directional positive selection.
-Notably, this pervasive signal of positive selection stands in apparent tension with
+\revpoint{E}{1}Notably, this pervasive signal of positive selection stands in apparent tension with
 the low genome-wide \dnds{}, a discordance we address in the \nameref{sec:discussion}.
 
 We explored the predicted function of the candidate genes under positive selection
@@ -307,12 +306,12 @@ appear largely functionally heterogeneous, spanning protein synthesis, osmoregul
 and development (e.g., homologs of eukaryotic translation initiation factor 3 subunits
 L and B, transmembrane channel-like 7, and patched domain-containing protein 3-like,
 all with $\alpha > 0.9$; \citealp{lee_eif3_2015,liu_osmoregulatory_2025,bolatto_spatial_2015}).
-Of these candidates, only a single significant gene in the MK test also appears among our
+\llabel{mk_dnds_overlap}Of these candidates, only a single significant gene in the MK test also appears among our
 candidates of selection in the \dnds{} analysis --- a putative homolog of formin-like
 protein 3, a member of a family of proteins known to play a role in crustacean immunity
 \citep{li_formin-like_2025} --- further highlighting the discrepancy between the two
 tests of selection.
-Finally, our single candidate showing a significant excess of polymorphism relative to
+\revpoint{1}{4}Finally, our single candidate showing a significant excess of polymorphism relative to
 divergence is a homolog of tubulin $\alpha$-1C chain-like, a major constituent of
 microtubules and thus directly linked to the cell-remodeling machinery under positive
 selection.
@@ -517,8 +516,8 @@ selection on optimal codon sequences, at least at high expression levels.
 
 We sequenced the whole genomes of eight \bgla{} individuals from the central Oregon coast
 using Illumina short reads.
-After removal of two samples with poor quality sequences, and filtering for low quality
-and inaccessible sites (e.g., those spanning annotating repeats \comment{add rev point}),
+\llabel{popgen_mask_results}After removal of two samples with poor quality sequences, and filtering for low quality
+and inaccessible sites (e.g., those spanning annotated repeats),
 we recovered a total of 231.6 million accessible sites (Table~\ref{tab:sup_popgen_stats}).
 These sites included 20.5 million single nucleotide polymorphisms (SNPs) segregating in
 this central Oregon population, 4.6\% of which were multiallelic in just these six samples.
@@ -560,12 +559,13 @@ standard deviation: 0.0191).
 The discrepancy between mean and pooled $\pi$ in introns is the product of high diversity
 intronic sequences with few accessible sites disproportionately increasing the mean.
 The pooled estimates account for these differences in accessible sites.
-% \llabel{feature_pi_linked}Two effects can reduce $\pi$ in a genomic feature: purifying selection
-% on the sites of the feature, and background selection, the loss of neutral diversity
-% at sites linked to selected sites nearby \citep{charlesworth_effect_1993}.
-% Comparisons among features do not separate these two effects.
-% For example, the lower $\pi$ of 5' UTRs could come from their own constraint or from
-% selection on the coding sequences next to them.
+\llabel{feature_pi_linked}Two effects can reduce $\pi$ in a genomic feature: purifying selection
+on the sites of the feature itself, and linked selection, the loss of neutral diversity
+at sites linked to selected sites nearby
+\citep{smith_hitch-hiking_1974,charlesworth_effect_1993}.
+Comparisons among features do not separate these two effects.
+For example, the diversity of UTRs and introns, which flank coding exons, reflects both
+their own constraint and selection on the neighboring coding sequences.
 
 Zooming in further on coding sequences, we explored the patterns of $\pi$
 at 0-fold degenerate ($\pi_{0}$), in which any mutation produces a non-synonymous
@@ -583,7 +583,7 @@ In this central Oregon population of \bgla{}, the pooled $\pi_{0}$ was \num{6.69
 Figure~\ref{fig:feature_pi}; Table~\ref{tab:sup_feature_pi}).
 This is the lowest diversity among the studied categories in the genome, not a
 surprising result given the higher functional constraint expected at these sites.
-In contrast, pooled $\pi_{4}$ was 0.0431 (mean: 0.0387, median: 0.0375, standard deviation:
+\llabel{pi4_results}In contrast, pooled $\pi_{4}$ was 0.0431 (mean: 0.0387, median: 0.0375, standard deviation:
 0.0249), $\approx1.8\times$ higher than the genome-wide average and the highest in the genome.
 The over 6-fold difference between $\pi_{0}$ and $\pi_{4}$ highlights the
 strong constraint on non-synonymous sites and suggests that purifying selection is
@@ -614,7 +614,7 @@ species with large effective population sizes.
 Looking at the distributions of $\pi$ along the \bgla{} genome revealed discrete regions
 of low genetic diversity, often located at the center of the chromosomes
 (Figure~\ref{fig:genome_pi}A).
-We implemented a changepoint analysis to explore these regions further, classifying
+\revpoint{E}{10}We implemented a changepoint analysis to explore these regions further, classifying
 distinct segments of the genome as containing ``normal'' and ``low'' $\pi$.
 This analysis subdivided the 15 largest chromosomes into 93 total segments (see
 methods for the exclusion of chromosome 16 \comment{add reference}).
@@ -635,17 +635,17 @@ and repeats.
 Genomic segments with low diversity are less gene dense, showing a mean proportion of 0.0229
 ($\pm 0.0074$) bases annotated as CDS, significantly lower than the 0.0304 ($\pm 0.0068$) mean
 observed in normal-diversity segments ($p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}B).
-Low diversity regions are also significantly more repeat rich, showing a mean proportion of
+\llabel{low_segments_repeats}Low diversity regions are also significantly more repeat rich, showing a mean proportion of
 0.666 ($\pm 0.073$) bases annotated as repeats (normal-segment mean repeat proportion =
 $0.577 \pm 0.054$; $p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}C).
 
-We proceeded to explore the possible cause of these regions of low diversity by comparing
+\llabel{segments_weak_selection}We proceeded to explore the possible cause of these regions of low diversity by comparing
 the patterns of divergence and polymorphism in protein-coding genes located in these
 genomic segments.
 Genes located in low and normal diversity regions exhibit no difference in their neutral
 substitution rate (as calculated by synonymous divergence, $d_\text{S}$) when compared to
 \textit{B. crenatus} ($p = 0.6$; Figure~\ref{fig:genome_pi}B).
-No difference is observed for either the rate of non-synonymous divergence ($d_\text{N}$)
+\revpoint{E}{7}No difference is observed for either the rate of non-synonymous divergence ($d_\text{N}$)
 or their ratio, \dnds{} (Figure~\ref{fig:sup_chp_genes}A-C), or in the relationship between
 divergence and recombination, which we discuss below (see: \nameref{sec:results_pi_rho}).
 These substitution rate results suggest that the difference in diversity between the two
@@ -752,7 +752,7 @@ expected value at 10\,kbp (Figure~\ref{fig:sup_ld_decay}A).
 We therefore use the fitted $4N_{e}r$ as a summary of the rate of decay, not as an
 exact estimate of the recombination rate.
 
-Comparing LD between the different diversity classes, we observe higher
+\llabel{ld_low_segments}Comparing LD between the different diversity classes, we observe higher
 LD in the low-diversity segments at all distances (Figure~\ref{fig:sup_ld_decay}B).
 In these segments, \sdsq{} fell to half of its short-distance value at
 373\,bp (316--448\,bp), versus 150\,bp (132--174\,bp) in normal-diversity segments, and the
@@ -850,9 +850,9 @@ As a simple estimate of the long-term effective size of this population, we firs
 calculated \Ne{} using Watterson's estimator of genetic diversity ($\theta_\text{W}$),
 observing a pooled genome-wide $\theta_\text{W}$ of 0.0299 (mean: 0.0282, median:
 0.0280, standard deviation: 0.0156; Figure~\ref{fig:sup_theta_ne}).
-Assuming a per-base, per-generation mutation rate ($\mu$) of \num{3e-9} (the
+\revpoint{E}{11}Assuming a per-base, per-generation mutation rate ($\mu$) of \num{3e-9} (the
 arthropod-averaged estimate used by \cite{nunez_footprints_2020} for the northern 
-acorn barnacle \textit{S. balanoides}) \comment{Add rev point to this} and using the
+acorn barnacle \textit{S. balanoides}) and using the
 relationship between \Ne{} and $\theta_\text{W}$, this yields an \Ne{} of 
 \num{2.49e6} (mean: \num{2.35e6}, median: \num{2.34e6}).
 Estimating using only genotypes in intergenic regions of the genome yielded
@@ -860,13 +860,13 @@ similar estimates (pooled $\theta_\text{W}$: 0.0296, \Ne{}: \num{2.46e6}).
 Overall, these results are consistent with the large \Ne{} expected in these
 barnacles populations.
 
-Additionally, we estimated \Ne{} through time using a coalescent-based
+\llabel{msmc_caveat}Additionally, we estimated \Ne{} through time using a coalescent-based
 approach with \textsc{msmc2} \citep{dutheil_msmc_2020}. This estimate also placed
 the historical effective size of the population on the order of $10^{6}$ individuals
 (between $10^{6}$ and $10^{7}$ generations ago) (Figure~\ref{fig:sup_mcmc_ne});
 however, given our small sample size, the use of only within sample pairwise
 comparisons, and the known difficulty of calculating population sizes for hyper-diverse
-marine invertebrates \comment{add citations and rev point here}, we were unable to obtain accurate \Ne{} estimates at more
+marine invertebrates \comment{add citations}, we were unable to obtain accurate \Ne{} estimates at more
 recent ($<10^{5}$ generations) timescales using \textsc{msmc2}.
 Nevertheless, even these conservative estimates place \bgla{} among the
 largest known effective population sizes for any eukaryote, yet orders of
