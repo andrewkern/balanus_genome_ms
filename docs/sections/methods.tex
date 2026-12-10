@@ -569,6 +569,69 @@ Lastly, we calculated the Tarone-Greenland weighted estimator
 \textsc{MKado}'s \texttt{-{}-alpha-tg}, which provides an unbiased estimator of
 genome-wide $\alpha$ when comparing across multiple genes.
 
+\subsection*{Rates of adaptive and non-adaptive substitution}\label{sec:methods_dfe}
+
+\llabel{dfe_methods}To compare \bgla{} with other animals, we estimated $\alpha$ with
+the method of \citet{galtier_adaptive_2016}.
+We used the 7{,}994 genes of the MK alignments in which the alignment codons agreed
+with the genome annotation.
+We counted the site frequency spectrum (SFS) per nucleotide position, in codons with
+all 12 haplotypes called, and we removed positions with more than two alleles.
+We classified each SNP as synonymous or non-synonymous in the most common codon of
+the sample.
+For the unfolded SFS, the \textit{B. crenatus} allele was the ancestral state, and we
+removed SNPs in which it was absent or matched neither allele.
+Divergence was the number of synonymous and non-synonymous differences at codons in
+which the \textit{B. crenatus} codon was absent from the \bgla{} sample.
+The numbers of synonymous and non-synonymous sites were those of \textsc{MKado}.
+
+We fitted a distribution of fitness effects (DFE) of non-synonymous mutations with
+\textsc{fastDFE} version \texttt{1.4.1} \citep{sendrowski_fastdfe_2024}.
+The DFE was a gamma distribution of deleterious effects plus an exponential
+distribution of beneficial effects, which is the main model of
+\citet{galtier_adaptive_2016}.
+The fit used the unfolded synonymous and non-synonymous SFS and the divergence counts,
+with nuisance parameters that correct for demography and a free parameter for errors
+in the ancestral state.
+From the fitted DFE, we calculated the expected rate of non-adaptive substitution
+relative to the synonymous rate ($\omega_{na}$), and counted as non-adaptive all
+mutations with $4N_{e}s < 5$, as in \citet{galtier_adaptive_2016}.
+Then $\omega_{a} = $ \dnds{} $- \omega_{na}$ and $\alpha = \omega_{a}/$\dnds{}, where
+\dnds{} is the observed ratio from the divergence counts and the numbers of sites.
+Confidence intervals came from 200 resamples of 1\,Mbp blocks of genes.
+For comparisons between sets of genes, we used the same resamples in each set and
+calculated the interval of the difference.
+
+We compared \bgla{} with the 44 species of \citet{galtier_adaptive_2016} and, for
+$\pi_N/\pi_S$, with the 76 species of \citet{romiguier_comparative_2014}.
+For the species of \citet{galtier_adaptive_2016}, we calculated \dnds{},
+$\omega_{a}$ and $\omega_{na}$ from his published counts and estimates of $\alpha$.
+For each variable, we fitted a least-squares regression on $\log_{10}\pi_S$ among the
+published species, and calculated the 95\% prediction interval at the $\pi_S$ of
+\bgla{}.
+The genes of \citet{galtier_adaptive_2016} are orthologs between transcriptomes.
+For a similar set in \bgla{}, we kept the genes that were expressed and that had an
+ortholog in \textit{P. pollicipes} in our \textsc{Synolog} analysis (6{,}070 genes).
+We measured expression with \textsc{kallisto} \citep{bray_near-optimal_2016} in six
+RNA-seq samples: the adult library described above and libraries from five
+developmental stages (oocyte, zygote, pre-gastrula, somite and hatchling).\comment{[The
+five developmental libraries are not described in the Methods. Add their source.]}
+We defined a gene as expressed when its mean $\log_{2}(\text{TPM}+1)$ over the six
+samples was 1 or more.
+The alignments of \citet{galtier_adaptive_2016} have a median of 3.55 non-synonymous
+sites per synonymous site, compared with 2.93 in ours.
+Because \dnds{}, $\omega_{a}$ and $\omega_{na}$ are rates per site, we multiplied
+our values by the ratio of these two numbers for this comparison; $\alpha$ does not
+change with the count of sites.
+
+For the analysis of recombination, we assigned to each gene the $4N_{e}r$ of the
+1\,Mbp window that contained its midpoint (see \nameref{sec:methods_ld}), and
+divided the 7{,}596 genes with a value into five classes of equal size.
+We also compared the genes in low-diversity and normal-diversity segments.
+To remove the effect of GC-biased gene conversion, we repeated these fits with the
+GC-conservative changes only (A$\leftrightarrow$T and C$\leftrightarrow$G): we
+counted the SFS, the divergence and the numbers of sites for these changes alone.
+
 \subsection*{Gene ontology enrichment}
 
 We calculated functional enrichment among our candidate genes under positive selection
