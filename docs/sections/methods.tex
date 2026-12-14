@@ -467,7 +467,7 @@ command, plotting only orthologs identified in all species (\texttt{-{}-span}), 
 orthologs by their chromosome of origin (\texttt{-{}-color 0}), and only plotting
 sequences larger than 5\,Mbp (\texttt{-{}-min 5e6}).
 
-\subsection*{Identifying highly-conserved elements}
+\subsection*{Identifying highly-conserved elements}\label{sec:methods_hce}
 
 We identified highly-conserved genomic elements (HCE) across the genomes of six
 barnacle species (\bgla, \textit{B. crenatus}, \textit{A. amphitrite},
@@ -984,6 +984,47 @@ In the same exons, we calculated $\pi_{4}$ from the accessible 4-fold degenerate
 with \textsc{pg\_gpu}, and the ratio $\pi_{4}/d_{4}$.
 We calculated Spearman's correlations of $d_{4}$, $\pi_{4}$, and $\pi_{4}/d_{4}$ with
 $4N_{e}r$, with confidence intervals as above.
+
+\subsubsection*{Strength of GC-biased gene conversion}\label{sec:methods_gbgc}
+
+\llabel{gbgc_methods}GC-biased gene conversion (gBGC) favors G and C alleles at all
+sites, and selection on codon usage acts at synonymous sites only.
+To separate the two, we estimated the population-scaled strength of the bias toward G
+and C ($B = 4N_{e}b$) from the site frequency spectrum (SFS) in three classes of sites:
+4-fold degenerate sites, introns, and intergenic sequence.
+We used the accessible sites with genotypes in all six individuals.
+From introns, we removed all positions in coding sequences or UTRs, and 10\,bp at each
+end.
+To find the ancestral state, we used the whole-genome alignment of the six barnacle
+species made with \textsc{cactus} (see \nameref{sec:methods_hce}).
+We extracted the alignment of \bgla{} and \textit{B. crenatus} with
+\texttt{cactus-hal2maf} (\texttt{-{}-refGenome BalGla -{}-noAncestors -{}-dupeMode
+single}), and kept the positions aligned to exactly one \textit{B. crenatus} base.
+We kept each biallelic SNP in which the \textit{B. crenatus} base was one of the two
+alleles, and took that allele as ancestral (9.08 million SNPs).
+We divided the SNPs into three types of mutation: from A or T to G or C
+(W$\rightarrow$S), from G or C to A or T (S$\rightarrow$W), and GC-conservative
+(A$\leftrightarrow$T and C$\leftrightarrow$G).
+We fitted model M1 of \citet{glemin_quantification_2015}, as used by
+\citet{galtier_codon_2018}, to the unfolded SFS of the three types.
+In this model, W$\rightarrow$S mutations have a scaled coefficient of $+B$,
+S$\rightarrow$W mutations have $-B$, and GC-conservative mutations are neutral.
+One free parameter for each frequency class, shared by the three types, accounts for
+demography and linked selection, and one free mutation parameter for each type accounts
+for mutation bias and base composition.
+We fitted the model with and without a parameter for errors in the ancestral state,
+and report the mean of the two estimates of $B$ weighted by AIC, as in
+\citet{galtier_codon_2018}.
+Because methylated CpG sites mutate at a high rate, which affects the S$\rightarrow$W
+spectrum, we repeated each fit without the SNPs in which the ancestral base was in a CpG
+dinucleotide.
+To compare $B$ with recombination, we assigned each SNP to the 1\,Mbp window that
+contained it (see \nameref{sec:methods_ld}), divided the windows into five classes of
+equal size by their $4N_{e}r$, and fitted the model in each class.
+Confidence intervals came from 200 resamples of 1\,Mbp blocks of the genome.
+For differences between classes of sites, we used the same resamples in each class.
+In simulated spectra of \num{10000} SNPs, the fit recovered values of $B$ from 0 to 4
+with a mean error of about 0.1.
 
 \subsection*{Inference of effective population size}
 
