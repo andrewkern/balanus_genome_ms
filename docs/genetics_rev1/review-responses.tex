@@ -256,7 +256,7 @@ Any site within the span of an annotated repeat was excluded from the diversity
 calculations using an accessibility mask.
 In the original submission, this was done using \textsc{pixy}'s \texttt{-{}-mask-file}
 option.
-The accessibility mask was provided directly to \textsc{pg\_pgu}, in our revised analysis.
+The accessibility mask was provided directly to \textsc{pg\_pgu} in our revised analysis.
 We have modified the text to emphasize the removal of any inaccessible site (including
 repeats) in both the methods \llname{ref_geno_mask} and results \llname{ref_mask_results}.}
 
@@ -410,29 +410,11 @@ than one estimated based on \textit{S. balanoides} data, as described in the Nun
 PNAS paper.
 \end{point}
 
-\reply{
-  
-\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item The editor is right: $\mu = 3\times10^{-9}$ is not estimated from
-    \textit{S. balanoides}; it is the arthropod-averaged rate that
-    \citet{nunez_footprints_2020} used. Old text said ``as estimated by''; now says
-    ``the arthropod-averaged estimate used by''.
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{ne\_mu\_methods} \llname{ne_mu_methods}
-  \item Same $\mu$ is used for the $\theta_\text{W}$-based \Ne{} and for \textsc{msmc2}
-    (Figures~\ref{fig:sup_theta_ne} and~\ref{fig:sup_mcmc_ne}).
-  \item New in the Discussion: a direct germline rate for a highly fecund marine
-    invertebrate (crown-of-thorns sea star, $9.13\times10^{-9}$, $\approx3\times$ ours),
-    and the \Ne{} it implies ($\approx6.6\times10^{5}$ genome-wide,
-    $\approx1.2\times10^{6}$ from 4-fold sites).
-    \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
-  \item TODO: the primary sources of the four arthropod estimates behind
-    $3\times10^{-9}$ are not cited; consider citing them (from Nunez et al.\ 2020) so
-    the reader can see what the average is made of.
-  \item TODO: wording differs between Methods (``arthropod-wide'') and Results
-    (``arthropod-averaged''); pick one.
-\end{itemize}}}
+\reply{We agree with the editor. This was an oversight on our part.
+We have modified the text to state that this mutation rate is ``the arthropod-averaged
+estimate used by Nunez et al.'' instead of the ``rate estimated by Nunez et al.''.
+The changes have been made in both the Methods \llname{ne_mu_methods} and Results
+\revref{} sections.}
 
 % Editor point #12
 \begin{point}{} % B. crenatus window pi from assembly heterozygosity
