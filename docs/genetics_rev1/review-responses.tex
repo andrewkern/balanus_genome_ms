@@ -505,7 +505,13 @@ reduction.
   \item New explicit tests of non-compositional bias:
     Nc$'$ and GC3s vs.\ intron GC \texttt{gc3s\_isochore} \llname{gc3s_isochore};
     preferred codons from expression \texttt{\textbackslash revreffull\{2\}\{3\}} \revreffull{2}{3};
-    Fop \texttt{fop\_results} \llname{fop_results}.
+    Fop \texttt{fop\_results} \llname{fop_results};
+    strength of gBGC from the SFS \texttt{gbgc\_results} \llname{gbgc_results}.
+  \item The gBGC test is the most explicit evidence: the bias toward G and C is 2.51 at
+    4-fold sites and 0.57 in non-coding sequence, so composition-wide processes explain
+    23--37\% of it (Table~\ref{tab:sup_gbgc}). The Discussion sentence at
+    \texttt{\textbackslash revref} now gives these numbers. \texttt{disc\_gbgc}
+    \llname{disc_gbgc}
   \item Cross-reference: replies to R1.3 (gBGC) and R2.3 (Fop).
   \item Check before replying: discussion.tex line 50 says $\approx36$ effective codons,
     which is the Nc$'$ mean, not ENC (41.9--44.2).
@@ -534,7 +540,7 @@ the authors to consider:
   \item General thanks to Reviewer 1; no tag.
   \item One-line summary of what changed for each point: terminology plus new LD and
     recombination analyses (1.1); non-adaptive TE explanations and the TE landscape
-    (1.2); gBGC tested with GC3s vs.\ intron GC (1.3); thoughts on the balancing
+    (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS (1.3); thoughts on the balancing
     selection outlier (1.4).
 \end{itemize}}}
 
@@ -627,9 +633,30 @@ also have contributed to the observed patterns of codon usage??
     $r=0.31$. Barnacles match the \textit{Drosophila} pattern.
     \texttt{gc3s\_isochore} \llname{gc3s_isochore}
   \item Caveat stated in Results: high recombination (fast LD decay) could also decouple
-    exons and introns, so gBGC is not excluded. No label on this sentence yet.
-  \item Discussion: high synonymous GC could partly be the product of gBGC.
-    \texttt{disc\_gbgc} \llname{disc_gbgc}
+    exons and introns. The direct test below answers this caveat.
+  \item New direct test of gBGC (new Results paragraph, new Table~\ref{tab:sup_gbgc}):
+    population-scaled strength of the bias toward G and C ($B = 4N_{e}b$) from the
+    unfolded SFS of 9.08 million SNPs, polarized with \textit{B. crenatus}; model of
+    \citet{glemin_quantification_2015}, as in \citet{galtier_codon_2018}.
+    Results \texttt{gbgc\_results} \llname{gbgc_results};
+    Methods \texttt{gbgc\_methods} \llname{gbgc_methods}
+  \item gBGC acts genome-wide: $B = 0.57$ in introns and in intergenic sequence
+    (0.55--0.59). At 4-fold sites $B = 2.51$ (2.44--2.56); difference from introns 1.93
+    (1.87--1.99). Without ancestral CpG sites: 0.86, 0.90 and 2.35; difference 1.50
+    (1.42--1.56). So gBGC explains 23--37\% of the bias at synonymous sites; the rest is
+    specific to coding sequence.
+  \item Recombination: from the lowest to the highest of five classes of $4N_{e}r$, $B$
+    increases by 0.54 at 4-fold sites (0.35--0.73), 0.13 in introns (0.05--0.19) and 0.04
+    in intergenic sequence ($-0.03$--0.11).
+  \item Short answer for the reviewer: yes, gBGC contributes, and we now measure it. It
+    does not explain most of the pattern.
+  \item Discussion: now states that gBGC acts but explains only part of the bias, and that
+    the remainder increases with recombination. \texttt{disc\_gbgc} \llname{disc_gbgc}
+  \item Do not claim that the remainder is proved to be translational selection; splicing
+    signals, mRNA stability or context-dependent mutation are other possible causes.
+  \item Robustness, for the reply only: the estimates are the same when the ancestral
+    state comes from an \textsc{AnchorWave} alignment in place of \textsc{cactus}
+    (4-fold 2.52, intron 0.63, intergenic 0.62).
   \item Related: the expression-based codon preferences in R2.3 also bear on gBGC
     (C- vs.\ G-ending asymmetry).
 \end{itemize}}}
@@ -901,8 +928,17 @@ useful context here.
   \item Discussion: non-uniform preferences in highly expressed genes indicate
     translational selection. \texttt{disc\_codon\_selection} \llname{disc_codon_selection}
   \item Cross-reference: R1.3 (gBGC test, \texttt{gc3s\_isochore}).
-  \item TODO: Galtier and colleagues and \citet{sauvage_single_2007} are not yet discussed
-    in the context of codon usage; add to the manuscript or leave out of the reply.
+  \item The reviewer's point that GC3 correction does not separate selection from gBGC
+    is now answered directly: $B$ from the SFS is 0.57 in non-coding sequence and 2.51 at
+    4-fold sites, so gBGC explains 23--37\% of the bias toward G and C at synonymous
+    sites (new Table~\ref{tab:sup_gbgc}; see the R1.3 notes for all numbers).
+    \texttt{gbgc\_results} \llname{gbgc_results}; Discussion \texttt{disc\_gbgc}
+    \llname{disc_gbgc}
+  \item This uses the method of the comparative studies that the reviewer names
+    \citep{galtier_codon_2018}, so it covers part of the TODO below.
+  \item TODO: \citet{sauvage_single_2007} is not yet discussed in the context of codon
+    usage, and the values of $B$ in other animals \citep{galtier_codon_2018} are not yet
+    compared with ours; add to the manuscript or leave out of the reply.
 \end{itemize}}}
 
 % Reviewer 2 point #4
