@@ -181,27 +181,30 @@ you present. A deeper analysis of TE age and size distributions may help
 you distinguish between some of your alternative hypotheses.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item TE age: new repeat divergence landscape (Kimura 2-parameter, CpG-adjusted,
-    to family consensus), for \textsc{EarlGrey} and re-classified elements
-    (Figure~\ref{fig:sup_te_div}). Skewed toward young copies (divergence $<5\%$),
-    i.e., a recent burst of TE activity.
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{te\_landscape\_methods} \llname{te_landscape_methods}
-  \item Adaptive TE discussion toned down: now explicitly speculative, mechanisms behind
-    the high repeat content stated as unknown (added in 15854aa).
-    \texttt{disc\_te\_speculative} \llname{disc_te_speculative}
-  \item The landscape bears on the alternatives: young, low-divergence copies fit recent
-    insertions still being purged, which the Discussion offers as the non-adaptive
-    explanation. \texttt{\textbackslash revreffull\{1\}\{2\}} \revreffull{1}{2}
-  \item Not done: TE size (length) distributions. Either add them (e.g., length vs.\
-    divergence per class, full-length vs.\ truncated copies) or explain why not.
-  \item Pending: Figure~\ref{fig:sup_te_div} caption says the bottom panel uses
-    \textsc{DeepTE} only; Methods and Results say \textsc{TEsorter} then \textsc{DeepTE}
-    (you are checking the data).
-  \item Cross-reference: R1.2 (non-adaptive explanations).
-\end{itemize}}}
+\reply{We have now both reworked the discussion section and added a new analysis
+comparing TE divergence and length.
+We agree with the editor that this new analysis has helped us elucidate some of
+these dynamics better.
+First, we describe our new repeat landscape analysis and how repeat copies were
+merged to analyze their length, including classifying copies as ``full-length''
+vs.\ ``truncated'' \llname{te_landscape_methods}.
+Using these analyses, we found evidence for a burst of recent TE activity
+in the genome (Figure~\ref{fig:sup_te_div}) and an enrichment of full-length
+repeat copies among these young divergence bins (19.4\% of copies $<5\%$ divergence
+vs.\ 4.9\% of older copies; Figure~\ref{fig:sup_te_len}) \revref.
+We also find that most (79.7\%) repeat copies in the genome are old and fragmented,
+likely representing inactive copies evolving nearly neutrally \llname{te_length_results}.
+Moreover, the updated discussion section reframes the interpretation of these results.
+Specifically, given the abundance of old truncated copies, most of the repeat
+content of the genome is likely the product of the accumulation of nearly neutral copies,
+so high repeat content is not in disagreement with the high efficacy of selection
+observed genome-wide \llname{repeat_disc}.
+For the young, full-length copies, the discussion now frames
+several hypothetical scenarios (neutral, slightly deleterious being purged, or beneficial)
+behind their recent burst of activity \llname{disc_te_speculative}.
+As discussed in more detail in our reply to Reviewer 1, point 2 \revreffull{1}{2},
+these are all presented as speculative given our inability to explore these scenarios
+with the data at hand.}
 
 % Editor point #4
 \begin{point}{} % focus on 4-fold pi rather than genomic pi
@@ -212,34 +215,25 @@ degenerate pi, as these sites are easily alignable and under weaker
 selection in most lineages.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Headline diversity is now neutral (4-fold) $\pi$: pooled $\pi_4 = 0.0431$,
-    vs.\ genome-wide pooled $\pi = 0.0245$.
-    Abstract \texttt{abstract\_neutral\_pi} \llname{abstract_neutral_pi};
-    Introduction \texttt{intro\_neutral\_pi} \llname{intro_neutral_pi};
-    Conclusion \texttt{concl\_neutral\_pi} \llname{concl_neutral_pi}
-  \item Results: $\pi_4$ reported with $\pi_0$ from the same codons.
-    \texttt{pi4\_results} \llname{pi4_results}
-  \item Discussion: the summary now gives $\pi_4$ next to genome-wide $\pi$, and the
-    hyperpolymorphism comparison (Cutter's $\ge5\%$ cutoff) uses neutral diversity.
-    \texttt{\textbackslash revref} \revref;
-    \texttt{disc\_hyperpoly} \llname{disc_hyperpoly}
-  \item Disclose: the original submission reported genome-wide $\pi > 5\%$. That value was
-    inflated $\approx2\times$ because \textsc{pixy} dropped invariant sites with QUAL $<30$.
-    All $\pi$ and $\theta_\text{W}$ values are now recomputed with \textsc{pg\_gpu}
-    (commit 008ffc1). Reviewer 2's summary also quotes the old $>5\%$ value.
-  \item Repeats are excluded from all accessible sites (see E.5), which also addresses
-    the editor's point about repetitive DNA affecting genomic $\pi$.
-  \item Still based on genome-wide $\pi$, so either justify or switch to $\pi_4$:
-    (i) the comparison with \textit{Drosophila}, \textit{Anopheles} and humans
-    (Discussion and Figure~\ref{fig:sup_pi_comp});
-    (ii) the main \Ne{} estimate in Results, from genome-wide $\theta_\text{W}$
-    ($2.49\times10^{6}$). The Discussion already gives a 4-fold \Ne{} with the sea star
-    mutation rate ($\approx1.2\times10^{6}$, \texttt{marine\_mutation\_rate}).
-  \item Cross-reference: E.6 (4-fold $\pi$ in comparative context, Figure~\ref{fig:sup_comparative}
-    uses $\pi_S$).
-\end{itemize}}}
+\reply{Following the editor's suggestion, we have reframed some of the findings
+to focus on $\pi$ at four-fold degenerate sites ($\pi_4$).
+Our new estimates of neutral diversity ($\pi_4 = 0.0431$) are reported and
+directly compared against $\pi_0$ for the same codons \llname{pi4_results}.
+It is also shown as one of our main findings in the abstract \llname{abstract_neutral_pi},
+at the end of the introduction \llname{intro_neutral_pi}, and general conclusions
+\llname{concl_neutral_pi}.
+We also use this new $\pi_4$ estimate for several of the large-scale comparisons,
+including the comparison with Cutter's $5\%$ hyperpolymorphism threshold \llname{disc_hyperpoly}.
+Genome-wide $\pi$ (0.0245) is still reported in the manuscript \llname{gwide_pi_results},
+and it is used for comparison against other genomic elements, e.g., coding
+sequences \llname{cds_pi_results}.
+As reported in \texttt{E.5}, repetitive sites were excluded from the accessible sites,
+so genome-wide $\pi$ estimates reflects non-repetitive sequence.
+Also note that, as stated earlier in the response, our original diversity calculations
+contained an error in the processing of invariant sites that resulted in a $\approx2$-fold
+inflation in diversity.
+Any diversity values mentioned in this response, as well as in the revised manuscript, reflect
+the re-estimated values without this invariant-site error.}
 
 % Editor point #5
 \begin{point}{} % repeat-masked reference for SNP calling?
@@ -248,32 +242,17 @@ this may affect the level of polymorphism in non-coding regions
 especially given the high repeat content of your genome.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Short answer: reads were aligned to the full assembly, and sites in annotated
-    repeats were then excluded after genotype calling. This was also done in the original
-    submission (\texttt{-{}-mask-file repeats.bed}); the revision states it more clearly.
-    Confirm whether the \textsc{bwa} reference was the soft-masked FASTA or unmasked.
-  \item Population sample (six individuals): sites overlapping annotated repeats are
-    labelled and excluded from the accessible-site mask, leaving 231.6\,M accessible
-    sites and 20.5\,M SNPs.
-    Methods \texttt{\textbackslash revref} \revref;
-    Results \texttt{popgen\_mask\_results} \llname{popgen_mask_results}
-  \item Reference individual: same rule (sites retained only outside annotated repeats),
-    leaving 320\,Mbp accessible (35.36\% of the 58 scaffolds $>1$\,Mbp) and 8.86\,M
-    heterozygous SNPs.
-    Methods \texttt{ref\_geno\_mask} \llname{ref_geno_mask};
-    Results \texttt{ref\_mask\_results} \llname{ref_mask_results}
-  \item Consequence for the editor's concern: all $\pi$ estimates, including non-coding
-    features, come only from non-repeat accessible sites. This limits, but does not fully
-    remove, inflation of non-coding polymorphism from mismapped repeat reads (e.g.,
-    unannotated or diverged copies); the depth and missing-genotype filters also help here.
-  \item Related: low-diversity segments are more repeat-rich (0.666 vs.\ 0.577 repeat
-    proportion), and the repeat masking makes these segments contribute fewer accessible
-    sites. Possibly worth noting alongside E.10.
-  \item Fixed in passing: ``annotating repeats'' $\to$ ``annotated repeats'' in the
-    Results sentence.
-\end{itemize}}}
+\reply{We thank the editor for bringing this up. In short, yes, our calculations of
+diversity accounted for repeats.
+We aligned the short reads to a soft-masked reference and called variants across the
+complete sequence of the largest scaffolds ($>1$\,Mbp).
+Any site within the span of an annotated repeat was excluded from the diversity
+calculations using an accessibility mask.
+In the original submission, this was done using \textsc{pixy}'s \texttt{-{}-mask-file}
+option.
+The accessibility mask was provided directly to \textsc{pg\_pgu} in our revised analysis.
+We have modified the text to emphasize the removal of any inaccessible site (including
+repeats) in both the methods \llname{ref_geno_mask} and results \llname{ref_mask_results}.}
 
 % Editor point #6
 \begin{point}{} % quantitative context: 4-fold pi, Ne, MK
@@ -347,22 +326,12 @@ might be negative.
 Line 47 - better stated as Hill Robertson effects
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: not changed yet. The sentence (``The dynamics of selection in large
-    populations are expected to produce patterns such as clonal-interference effects
-    driven by soft sweeps and recurrent mutation\ldots'') still has your
-    \texttt{\textbackslash comment\{Hill Robertson?\}}.
-    \texttt{\textbackslash revref} \revref
-  \item Change to make: describe the interference among linked selected sites as
-    Hill--Robertson effects (clonal interference being one form of it in asexual or
-    low-recombination settings).
-  \item Citation needed: Hill \& Robertson (1966, \textit{Genet.\ Res.}) is not in
-    \texttt{references.bib}; Felsenstein (1974) is the usual companion citation.
-  \item Optional link: the Results now show linked selection along the genome
-    (\texttt{pi\_rho\_results} \llname{pi_rho_results}), which is the empirical
-    counterpart of this sentence.
-\end{itemize}}}
+\reply{We agree with the editor. We have updated the section to frame the
+interference among linked sites as Hill--Robertson interference
+\llname{hill_robertson_intro}.
+The competition among beneficial variants on different haplotypes is now
+presented as one possible example.
+The language about soft sweeps and recurrent mutation has been removed.}
 
 % Editor point #9
 \begin{point}{} % shared ortholog MK results
@@ -435,27 +404,11 @@ than one estimated based on \textit{S. balanoides} data, as described in the Nun
 PNAS paper.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item The editor is right: $\mu = 3\times10^{-9}$ is not estimated from
-    \textit{S. balanoides}; it is the arthropod-averaged rate that
-    \citet{nunez_footprints_2020} used. Old text said ``as estimated by''; now says
-    ``the arthropod-averaged estimate used by''.
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{ne\_mu\_methods} \llname{ne_mu_methods}
-  \item Same $\mu$ is used for the $\theta_\text{W}$-based \Ne{} and for \textsc{msmc2}
-    (Figures~\ref{fig:sup_theta_ne} and~\ref{fig:sup_mcmc_ne}).
-  \item New in the Discussion: a direct germline rate for a highly fecund marine
-    invertebrate (crown-of-thorns sea star, $9.13\times10^{-9}$, $\approx3\times$ ours),
-    and the \Ne{} it implies ($\approx6.6\times10^{5}$ genome-wide,
-    $\approx1.2\times10^{6}$ from 4-fold sites).
-    \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
-  \item TODO: the primary sources of the four arthropod estimates behind
-    $3\times10^{-9}$ are not cited; consider citing them (from Nunez et al.\ 2020) so
-    the reader can see what the average is made of.
-  \item TODO: wording differs between Methods (``arthropod-wide'') and Results
-    (``arthropod-averaged''); pick one.
-\end{itemize}}}
+\reply{We agree with the editor. This was an oversight on our part.
+We have modified the text to state that this mutation rate is ``the arthropod-averaged
+estimate used by Nunez et al.'' instead of the ``rate estimated by Nunez et al.''.
+The changes have been made in both the Methods \llname{ne_mu_methods} and Results
+\revref{} sections.}
 
 % Editor point #12
 \begin{point}{} % B. crenatus window pi from assembly heterozygosity
@@ -591,30 +544,39 @@ insertion-deletion balance, or maybe heterogeneity in the recombination
 landscape, etc?
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Non-adaptive explanation in the Discussion: recent TE bursts, with young
-    insertions still segregating at low frequency and being purged; older ones already
-    removed. This paragraph predates the revision, but is now supported by the new
-    divergence landscape (Figure~\ref{fig:sup_te_div}).
-    \texttt{\textbackslash revref} \revref;
-    landscape \texttt{\textbackslash revreffull\{E\}\{3\}} \revreffull{E}{3}
-  \item Adaptive explanation toned down to speculative.
-    \texttt{disc\_te\_speculative} \llname{disc_te_speculative}
-  \item Recombination heterogeneity, as the reviewer suggests: low-diversity segments
-    are repeat-rich (0.67 vs.\ 0.58) and have lower $r/\mu$ (2.7 vs.\ 5.4), so repeats
-    are concentrated where recombination, and so the efficacy of selection, is reduced.
-    Repeats \texttt{low\_segments\_repeats} \llname{low_segments_repeats};
-    recombination \texttt{ld\_low\_segments} \llname{ld_low_segments}
-  \item Gap: the Discussion's TE paragraph does not yet make this recombination link,
-    although the data are in the Results. Adding one or two sentences there would answer
-    the reviewer directly.
-  \item Gap: insertion--deletion balance is not discussed.
-  \item Note: a single haploid reference cannot measure TE polymorphism or fitness
-    effects; the Discussion says so and calls for population data.
-  \item Check: Discussion says ``over 60\% repeats''; Results give 65.92\%.
-  \item Cross-reference: E.3.
-\end{itemize}}}
+\reply{We thank the reviewer for the suggestion.
+We agree that the previous version of the text did not provide substantial
+explanation for non-adaptive mechanisms behind the high repeat content observed.
+Following the editor's comments in point \texttt{E.3}, we have included new
+analyses of the landscapes of repeat divergence (Figure~\ref{fig:sup_te_div})
+and the relationship between repeat length and divergence (Figure~\ref{fig:sup_te_len}),
+both of which have helped elucidate some of the mechanisms behind the repeat content.
+While we find evidence for a recent burst of TE expansion in the genome, most
+repeat content in the genome appears to be from old, fragmented copies
+\llname{te_length_results}.
+As stated on the updated discussion text \llname{repeat_disc}, this suggests that the
+majority of the repeat content in the genome is from the accumulation of old, inactive
+copies that are under weak selection.
+As pointed out by the reviewer, we also observe an effect of the heterogeneity in the
+recombination landscape.
+Genomic segments with lower recombination relative to mutation, and thus less efficient
+selection, also have higher repeat content, suggesting that selection limits the
+accumulation of repeats in this genome \llname{rec_te_disc}.
+Overall, these observations are in agreement with the broader patterns of selection and
+recombination observed genome-wide.
+Also, we now provide several hypotheses for the enrichment of full-length, low-divergence
+copies that primarily comprise the recent repeat expansion.
+These hypotheses range from fully neutral, to slightly deleterious and actively being purged,
+or adaptive, with additional citations regarding the role of repeat elements in
+adaptive evolution \llname{disc_te_speculative}.
+However, we have further modified the text to more explicitly state that these
+hypotheses are all speculative.
+Similarly, the reviewer's suggestion of an altered insertion--deletion balance is an
+interesting possibility, but testing it requires rates of new insertions and of their
+removal by deletion, which in turn require population data on insertion polymorphism.
+With our single genome---and only short-read data from our small cohort---we are
+presently unable to explore these mechanisms further, but this is part of our future
+research aims in \bgla{}.}
 
 % Reviewer 1 point #3
 \begin{point}{Codon bias}

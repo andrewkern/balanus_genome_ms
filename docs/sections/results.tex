@@ -37,9 +37,17 @@ class in the \bgla{} genome, comprising 36.3\% of the total assembly
 (Table~\ref{tab:sup_repeat_summary}).
 LINEs and LTRs were the second and third most common repeat types, comprising 10.26\%
 and 4.81\% of the assembly, respectively.
-\revpoint{E}{3}Independent of the classification approach, the landscape of repeat divergence is skewed
-towards young copies (divergence $<5\%$), suggesting a relatively recent burst of
-transposable element activity on the \bgla{} genome (Figure~\ref{fig:sup_te_div}).
+\revpoint{E}{3}\llabel{te_landscape_results}Independent of the classification approach,
+the landscape of repeat divergence was skewed toward young copies (divergence $<5\%$;
+Figure~\ref{fig:sup_te_div}).
+\llabel{te_length_results}Full-length repeat copies (i.e., those covering $\geq80\%$ of
+their consensus sequence) were also enriched in these low-divergence bins, making up
+19.4\% of copies below 5\% divergence compared with 4.9\% of older copies
+(Figure~\ref{fig:sup_te_len}).
+In contrast, most repeat copies (79.7\%) were older ($\geq5\%$ divergence) and truncated,
+a pattern consistent across all repeat classes.
+Together, these findings suggest a relatively recent burst of transposable element
+activity in the \bgla{} genome, against a background of older, decayed repeat copies.
 
 We annotated protein-coding genes in the \bgla{} assembly using a combination of
 short-read RNAseq and long-read PacBio Iso-Seq data.
@@ -563,7 +571,7 @@ selection on optimal codon sequences, at least at high expression levels.
         Over- and under-used codons are those whose 95\% bootstrap interval excludes zero;
         n.s., not significant. Horizontal bars show median per third base.
         \textbf{E.} Change in codon preference with expression.
-        For each gene, a given codon's count is modelled against the total count of its
+        For each gene, a given codon's count is modeled against the total count of its
         synonymous subfamily.
         The Y-axis shows the logs-odd of using that codon over other in its synonymous
         subfamily per unit increase of $\log_2(\text{TPM}+1)$.
@@ -595,7 +603,7 @@ corresponding to a mean of 20.0 non-synonymous SNPs per gene
 Overall, these represent a substantial proportion of coding variation segregating in
 central Oregon.
 
-This \bgla{} population displayed a pooled average genome-wide nucleotide
+\llabel{gwide_pi_results}This \bgla{} population displayed a pooled average genome-wide nucleotide
 diversity ($\pi$) of 0.0245 (mean: 0.0232, median: 0.0235, standard deviation: 0.0127;
 Figure~\ref{fig:genome_pi}; Table~\ref{tab:sup_feature_pi}).
 For context, this magnitude of $\pi$ is approximately $2\times$ higher than that
@@ -605,7 +613,8 @@ populations of \textit{Drosophila melanogaster}, and $\approx23\times$ higher th
 diversity observed in large human cohorts~(Figure~\ref{fig:sup_pi_comp}).
 
 Looking at diversity across the genome, we observed an overall reduction in $\pi$
-at putatively functional sites. For example, the pooled $\pi$ in sequences spanning
+at putatively functional sites.
+\llabel{cds_pi_results}For example, the pooled $\pi$ in sequences spanning
 annotated CDSs is 0.0161 (mean: 0.0152, median: 0.0135, standard deviation: 0.0112;
 Figure~\ref{fig:feature_pi}; Table~\ref{tab:sup_feature_pi}),
 which represents a $\approx1.5\times$ reduction in diversity when compared to the
@@ -751,8 +760,8 @@ and \nameref{sec:results_pi_rho}).
     \includegraphics[width=1.0\textwidth]{figures/genome_pi.pdf}
     \caption{\textbf{Landscapes of nucleotide diversity ($\pi$) in the \balgla{} genome.}
         \comment{Definitely too long. Shorten.}
-        \textbf{A.} Pooled $\pi$ in 10\,kbp windows is shown as grey dots. Solid black
-        and dark grey lines show $\pi$ kernel-smoothed in 1\,Mbp windows. Dashed horizontal
+        \textbf{A.} Pooled $\pi$ in 10\,kbp windows is shown as gray dots. Solid black
+        and dark gray lines show $\pi$ kernel-smoothed in 1\,Mbp windows. Dashed horizontal
         line shows the genome-wide pooled $\pi$ (0.0245). Blue and red blocks show the
         span of normal and low diversity segments of the genome, respectively, as
         classified by the changepoint analysis. Top and bottom horizontal axes show

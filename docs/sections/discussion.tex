@@ -69,37 +69,51 @@ molecular evolution.
 The extent of these effects, however, remains presently unknown and should be the subject
 of future study.
 
-In contrast, the distribution of transposable and repeat elements in the
-\bgla{} assembly was unexpected, as we find a highly repetitive genome
-composed of over 60\% repeats (Figure~\ref{fig:genome_pi};
-Table~\ref{tab:sup_repeat_summary}).
-Previous work has shown that purifying selection plays a key role in the accumulation
-and fixation of transposable elements \citep{merel_relaxed_2025,langmuller_genomic_2023,
-bourque_ten_2018}, following the expectation that repetitive sequences are, on average,
-slightly deleterious.
-Given the increased efficacy of selection we observed in the rest of the genome,
-our expectation was to find a relatively small proportion of repeats.
-However, the high repeat content observed in the genome does not necessarily
-reflect the low efficacy of selection in these populations.
-\revpoint{1}{2}First, the repeat landscape in the genome is skewed towards low divergence copies,
-suggesting recent bursts of transposable element activity (Figure~\ref{fig:sup_te_div}).
-These recent insertions could represent low-frequency, slightly deleterious variants in
-the process of being purged from the population;
-older deleterious variants would have already been removed by selection.
-\llabel{disc_te_speculative}In contrast, other repeats might instead represent beneficial genetic variation, as
-transposable elements are known to play roles in adaptive evolution
-\citep{schrader_impact_2019}.
-For example, repeat elements can act as regulators of gene expression
-\citep{trizzino_transposable_2017,rech_population-scale_2022}, and as such may provide
-the regulatory plasticity required for survival in rapidly changing
-intertidal environments;
-however, these effects are speculative and the mechanisms driving the high repeat
-content in \bgla{} remain unknown.
-Regardless of their role, disentangling the population-wide repeat landscape and its
-fitness effects is likely impossible with a single haploid reference assembly.
-Thus, this observation drives the need for larger comparative genomic studies across
-barnacle populations before we can fully understand the dynamics of genomic repeats
-and transposable elements in this and other large populations.
+In contrast, the repeat content of the \bgla{} assembly was unexpected.
+We found a highly repetitive genome, with over 65\% of its sequence annotated as
+repeats (Table~\ref{tab:sup_repeat_summary}).
+Purifying selection is thought to limit the accumulation and fixation of transposable
+elements \citep{merel_relaxed_2025,langmuller_genomic_2023,bourque_ten_2018},
+following the expectation that repetitive sequences are, on average, slightly deleterious.
+Given the high efficacy of selection we observed in the rest of the genome, we
+expected a relatively small proportion of repeats.
+However, the high repeat content we observed does not necessarily reflect the low efficacy
+of selection in this population.
+\revpoint{1}{2}\llabel{repeat_disc}Instead, older deleterious insertions have likely already
+been removed by selection, and the older copies that remain are expected to be inactive
+(e.g., through truncation) and to evolve nearly neutrally
+\citep{petrov_tes_2003,boissinot_lines_2001}.
+Consistent with this expectation, most repeat copies in \bgla{} (79.7\%) were old and
+fragmented, a pattern seen in every repeat class (Figure~\ref{fig:sup_te_len}).
+The relationship between repeat density and recombination further suggests that
+selection limits the accumulation of repeats in this genome.
+\llabel{rec_te_disc}Our low-diversity genomic segments, which also experience higher
+linkage disequilibrium and lower recombination relative to mutation
+(Figure~\ref{fig:sup_ld_decay}; Figure~\ref{fig:sup_div_rho})---and thus less efficient
+selection---are also more repeat-dense than other genomic segments
+(Figure~\ref{fig:sup_chp_comp}).
+Overall, these findings suggest that the high repeat content of the Pacific acorn
+barnacle genome largely reflects the accumulation of old, fragmented copies that are
+under weak selection.
+We also found evidence of a recent burst of transposable element activity, in the form
+of an excess of low-divergence ($<5\%$) copies, which were enriched in full-length elements
+(19.4\% vs.\ 4.9\% of older copies; Figure~\ref{fig:sup_te_div}; Figure~\ref{fig:sup_te_len}).
+\llabel{disc_te_speculative}The fitness consequences of these recent insertions are
+unknown.
+Many may be effectively neutral, while others could be slightly deleterious variants
+segregating at low frequency and in the process of being purged.
+Alternatively, some could be beneficial, as transposable elements are known to
+contribute to adaptive evolution \citep{schrader_impact_2019,gonzalez_tes_2008}.
+For example, by acting as regulators of gene expression
+\citep{trizzino_transposable_2017,rech_population-scale_2022}, they could provide
+regulatory plasticity in rapidly changing intertidal environments.
+However, these scenarios remain speculative, and the causes of the recent burst of
+transposable element activity in \bgla{} are unknown.
+Distinguishing among them requires estimates of insertion frequencies across
+individuals, which cannot be obtained from a single haploid reference assembly.
+This highlights the need for population-scale and comparative genomic studies of
+barnacles to understand the dynamics of transposable elements in this and other
+species with large populations.
 
 \subsection*{Adaptive protein evolution in a large population}\label{sec:discussion_alpha}
 
