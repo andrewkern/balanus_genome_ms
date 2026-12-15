@@ -430,23 +430,33 @@ investigate whether the orthologous window pi is correlated in the two
 barnacle species?
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: not done, and not feasible with the current data; no manuscript change.
-  \item Main reason: whole-genome alignments between \bgla{} and \textit{B. crenatus}
-    are very poor, so orthologous windows cannot be resolved with enough confidence to
-    correlate window $\pi$ between the two species.
-  \item Also limiting: the \textit{B. crenatus} assembly is a draft (220 fragments,
-    851\,Mbp, scaffold N50 5.58\,Mbp) from a single individual, without chromosome-level
-    correspondence to \bgla{}.
-  \item What exists: genome-wide heterozygosity of the \textit{B. crenatus} individual
-    from $k$-mers (2.25\%, vs.\ $>3\%$ in the \bgla{} reference).
-    \texttt{\textbackslash revref} \revref
-  \item Possible future direction to mention: a chromosome-level \textit{B. crenatus}
-    assembly (or population data) would make an orthologous-window comparison possible.
-    Gene-level comparison via the 9,082 single-copy orthologs is a partial alternative,
-    but would need per-gene heterozygosity in \textit{B. crenatus}.
-\end{itemize}}}
+\reply{We thank the editor for this suggestion. We made this analysis. The Results now give its main result in one sentence \revref,
+and the methods and the full results are in the supplement
+\llname{crenatus_pi_methods}, \llname{crenatus_pi_results} (new
+Table~\ref{tab:sup_crenatus_pi}). We aligned the HiFi reads of the
+\textit{B. crenatus} assembly individual to its assembly and called its heterozygous
+sites. The alignment of the two genomes is sparse, so we did not compare whole
+windows. We used the sites in collinear chains of the alignment that span at least
+100\,kbp, and we measured $\pi$ of \bgla{} and the heterozygosity of
+\textit{B. crenatus} at the same sites (98.7\,Mbp).
+
+Diversity in the two species is positively but weakly correlated: Spearman's $\rho$ is
+0.16 (95\% CI: 0.09--0.22) in 100\,kbp windows and 0.13 (0.02--0.24) in 1\,Mbp
+windows. The correlation does not change when we remove the effect of the divergence
+between the two assemblies, so variation in the mutation rate does not explain it.
+
+The second result bears on the editor's point 10. The low-diversity segments of
+\bgla{} do not have low diversity in \textit{B. crenatus}. In the segments near the
+center of the chromosomes, $\pi$ of \bgla{} is 41\% of its value in the rest of the
+same chromosomes (39--44\%), and the heterozygosity of \textit{B. crenatus} at the
+same sites is 100\% of its value (94--106\%). Thus, these regions are not regions of
+low diversity in both species. Either they became regions of low recombination in the
+\bgla{} lineage, or their orthologous sequence is in a different position on the
+chromosomes of \textit{B. crenatus}. The \textit{B. crenatus} assembly is not at the
+chromosome level, so we cannot separate these two explanations, and we say so in the
+supplement. One limit applies: the comparison uses the sequence that aligns between the two
+species, which excludes most of the repeat-rich sequence in the center of these
+segments.}
 
 % Editor point #13
 \begin{point}{} % line 954: 'moderate evidence' of non-compositional ENC bias
