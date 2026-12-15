@@ -47,6 +47,37 @@
     \label{fig:sup_te_div}
 \end{figure}
 
+% TE divergence vs length
+\begin{figure}[ht]
+    \centering
+    \captionsetup{width=1.0\linewidth}
+    \includegraphics[width=1.0\textwidth]{figures/sups_te_length.pdf}
+    \supfigurecaption{\textbf{Relationship between repeat element length and repeat
+        divergence in the \balgla{} assembly.}
+        \textsc{RepeatMasker} alignments sharing an insertion ID were merged into repeat copies
+        ($n=$ \num{1478451}).
+        Each copy's divergence is its CpG-adjusted Kimura divergence from the family consensus,
+        averaged across fragments and weighted by aligned length.
+        Each column shows one repeat class, as determined by the \textsc{EarlGrey}+\textsc{DeepTE}
+        classification.
+        (\textbf{A}) Copy length and (\textbf{B}) percentage of the family consensus covered by
+        each copy.
+        Shading shows the distribution of copies within each 1\% divergence bin;
+        the black line is the bin median.
+        (\textbf{C}) Percentage of copies that are full-length, defined as covering $\geq80\%$
+        of the consensus, for each 1\% divergence bin; the shaded band is the 95\% confidence interval.
+        (\textbf{D}) Divergence of full-length (filled) and truncated (open) copies; diamonds
+        show the mean divergence.
+        In A--C, only bins with $\geq50$ copies are shown.
+        Copies longer than $1.5\times$ their consensus and copies above 50\% divergence were
+        excluded.
+        The rise in length above $\approx35\%$ divergence in A likely reflects reduced detection:
+        smaller highly diverged fragments are less likely to be annotated.
+        ``Minor TE'' groups DIRS, Retroposon and Class I elements of unresolved order.}
+    \label{fig:sup_te_len}
+\end{figure}
+
+
 % dN/dS
 \begin{figure}[ht]
     \centering
@@ -185,7 +216,7 @@
         expression (see Figure~\ref{fig:codon_enc}E and Methods).
         Solid and dotted black lines denote the median (0.306) and mean (0.308) Fop,
         respectively.
-        The dashed grey line shows a no-preference baseline (Fop = 0.23), i.e., the
+        The dashed gray line shows a no-preference baseline (Fop = 0.23), i.e., the
         expected Fop of each gene if it used all synonymous codons equally, given its
         amino acid composition.
         \textbf{B.} Fop as a function of expression for ribosomal proteins (orange diamonds,
@@ -316,7 +347,7 @@
         vertical lines show the distance at \sdsq{} falls to one half and to one
         quarter for each class.
         \textbf{C.} Ratio of \sdsq{} in low-diversity segments to \sdsq{}
-        in normal-diversity segments, at the same distance (grey) and with the normal-diversity
+        in normal-diversity segments, at the same distance (gray) and with the normal-diversity
         distances scaled by the ratio of median segment $\pi$ (0.46; orange). A ratio
         above 1 after scaling shows LD that the lower \Ne{} of the low-diversity
         segments does not explain. The first and last distance classes are not shown.}
@@ -397,12 +428,14 @@
     \captionsetup{width=1.0\linewidth}
     \includegraphics[width=1.0\textwidth]{figures/sups_comparative.pdf}
     \supfigurecaption{\textbf{\bgla{} in the context of published animal data.}
-        Synonymous diversity ($\pi_S$) against (A, F) the ratio of non-synonymous to
-        synonymous diversity ($\pi_N/\pi_S$), (B, G) \dnds{}, (C, H) the rate of
-        non-adaptive amino-acid substitution ($\omega_{na}$), (D, I) the rate of
-        adaptive amino-acid substitution ($\omega_{a}$), and (E, J) the proportion of
-        adaptive amino-acid substitutions ($\alpha$). Top row (A--E): all species;
-        bottom row (F--J): marine invertebrates only. Points are species from
+        Synonymous diversity ($\pi_S$) against (\textbf{A}, \textbf{F}) the ratio of
+        non-synonymous to synonymous diversity ($\pi_N/\pi_S$), (\textbf{B}, \textbf{G})
+        \dnds{}, (\textbf{C}, \textbf{H}) the rate of non-adaptive amino-acid substitution
+        ($\omega_{na}$), (\textbf{D}, \textbf{I}) the rate of adaptive amino-acid
+        substitution ($\omega_{a}$), and (\textbf{E}, \textbf{J}) the proportion of
+        adaptive amino-acid substitutions ($\alpha$).
+        Top row (\textbf{A}--\textbf{E}): all species; bottom row (\textbf{F}--\textbf{J}):
+        marine invertebrates only. Points are species from
         \citet{romiguier_comparative_2014} and \citet{galtier_adaptive_2016} (86 species
         for $\pi_N/\pi_S$, 44 for the other panels; 33 and 13 marine invertebrates).
         For ten primates present only in \citet{galtier_adaptive_2016}, $\pi_N/\pi_S$ was
