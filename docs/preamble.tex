@@ -49,6 +49,10 @@
 \definecolor{tablerowgrey}{gray}{0.92}
 \newcommand{\shadedrows}{\rowcolors{1000}{tablerowgrey}{}}
 \newcommand{\startshading}{\noalign{\global\rownum=1000\relax}}
+% Tables split into groups: put \resetshading before each later group's header row
+% (give that header \rowcolor{white}) and \startshading after it, so every group
+% starts with a white row.
+\newcommand{\resetshading}{\noalign{\global\rownum=0\relax}}
 \usepackage{caption}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
