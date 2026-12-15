@@ -212,34 +212,25 @@ degenerate pi, as these sites are easily alignable and under weaker
 selection in most lineages.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Headline diversity is now neutral (4-fold) $\pi$: pooled $\pi_4 = 0.0431$,
-    vs.\ genome-wide pooled $\pi = 0.0245$.
-    Abstract \texttt{abstract\_neutral\_pi} \llname{abstract_neutral_pi};
-    Introduction \texttt{intro\_neutral\_pi} \llname{intro_neutral_pi};
-    Conclusion \texttt{concl\_neutral\_pi} \llname{concl_neutral_pi}
-  \item Results: $\pi_4$ reported with $\pi_0$ from the same codons.
-    \texttt{pi4\_results} \llname{pi4_results}
-  \item Discussion: the summary now gives $\pi_4$ next to genome-wide $\pi$, and the
-    hyperpolymorphism comparison (Cutter's $\ge5\%$ cutoff) uses neutral diversity.
-    \texttt{\textbackslash revref} \revref;
-    \texttt{disc\_hyperpoly} \llname{disc_hyperpoly}
-  \item Disclose: the original submission reported genome-wide $\pi > 5\%$. That value was
-    inflated $\approx2\times$ because \textsc{pixy} dropped invariant sites with QUAL $<30$.
-    All $\pi$ and $\theta_\text{W}$ values are now recomputed with \textsc{pg\_gpu}
-    (commit 008ffc1). Reviewer 2's summary also quotes the old $>5\%$ value.
-  \item Repeats are excluded from all accessible sites (see E.5), which also addresses
-    the editor's point about repetitive DNA affecting genomic $\pi$.
-  \item Still based on genome-wide $\pi$, so either justify or switch to $\pi_4$:
-    (i) the comparison with \textit{Drosophila}, \textit{Anopheles} and humans
-    (Discussion and Figure~\ref{fig:sup_pi_comp});
-    (ii) the main \Ne{} estimate in Results, from genome-wide $\theta_\text{W}$
-    ($2.49\times10^{6}$). The Discussion already gives a 4-fold \Ne{} with the sea star
-    mutation rate ($\approx1.2\times10^{6}$, \texttt{marine\_mutation\_rate}).
-  \item Cross-reference: E.6 (4-fold $\pi$ in comparative context, Figure~\ref{fig:sup_comparative}
-    uses $\pi_S$).
-\end{itemize}}}
+\reply{Following the editor's suggestion, we have reframed some of the findings
+to focus on $\pi$ at four-fold degenerate sites ($\pi_4$).
+Our new estimates of neutral diversity ($\pi_4 = 0.0431$) are reported and
+directly compared against $\pi_0$ for the same codons \llname{pi4_results}.
+It is also shown as one of our main findings in the abstract \llname{abstract_neutral_pi},
+at the end of the introduction \llname{intro_neutral_pi}, and general conclusions
+\llname{concl_neutral_pi}.
+We also use this new $\pi_4$ estimate for several of the large-scale comparisons,
+including the comparison with Cutter's $5\%$ hyperpolymorphism threshold \llname{disc_hyperpoly}.
+Genome-wide $\pi$ (0.0245) is still reported in the manuscript \llname{gwide_pi_results},
+and it is used for comparison against other genomic elements, e.g., coding
+sequences \llname{cds_pi_results}.
+As reported in \texttt{E.5}, repetitive sites were excluded from the accessible sites,
+so genome-wide $\pi$ estimates reflects non-repetitive sequence.
+Also note that, as stated earlier in the response, our original diversity calculations
+contained an error in the processing of invariant sites that resulted in a $\approx2$-fold
+inflation in diversity.
+Any diversity values mentioned in this response, as well as in the revised manuscript, reflect
+the re-estimated values without this invariant-site error.}
 
 % Editor point #5
 \begin{point}{} % repeat-masked reference for SNP calling?
