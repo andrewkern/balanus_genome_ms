@@ -75,8 +75,15 @@ TODO
   \item Codon usage reworked: ENC regression removed; Nc$'$ and GC3s vs.\ intron GC
     \revreffull{1}{3}; expression-based preferred codons and Fop \revreffull{2}{3}
     (new Figures~\ref{fig:sup_enc_metazoa}, \ref{fig:sup_gc3s_intron}, \ref{fig:sup_fop})
-  \item TEs: divergence landscape (new Figure~\ref{fig:sup_te_div}); adaptive role toned
-    down \revreffull{E}{3}, \revreffull{1}{2}
+  \item gBGC measured directly from the SFS ($B = 4N_{e}b$): acts genome-wide but explains
+    only 23--37\% of the synonymous GC bias (new Table~\ref{tab:sup_gbgc})
+    \llname{gbgc_results}, \revreffull{1}{3}
+  \item TEs: divergence landscape (new Figure~\ref{fig:sup_te_div}) and new TE length
+    analysis (new Figure~\ref{fig:sup_te_len}): most copies old and truncated, young copies
+    enriched in full-length elements \llname{te_length_results}; repeat density higher in
+    low-recombination segments \llname{rec_te_disc}; Discussion rewritten, adaptive role
+    one of three speculative scenarios \revreffull{E}{3}, \revreffull{1}{2}
+  \item Hill--Robertson interference framing in the Introduction \revreffull{E}{8}
   \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
     $\mu$ \revreffull{E}{11}
   \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
@@ -170,9 +177,10 @@ effect, and both now say ``purifying selection'' \revref, \llname{purifying_resu
 The Introduction now defines the two effects \llname{intro_linked}. In the Results, we
 state that the lower diversity of whole features can come from either effect
 \llname{feature_pi_linked}, and that the comparison of 0-fold and 4-fold sites in the
-same codons isolates the direct effect \llname{pi0_pi4_direct}. New analyses of
-linkage disequilibrium and recombination now support our statements about linked
-selection; we describe them in our reply to Reviewer 1, point 1.}
+same codons isolates the direct effect \llname{pi0_pi4_direct}, which the Discussion now
+gives as our clearest evidence of purifying selection \llname{disc_direct_purifying}.
+New analyses oflinkage disequilibrium and recombination now support our statements about
+linked selection; we describe them in our reply to Reviewer 1, point 1.}
 
 % Editor point #3
 \begin{point}{} % TE adaptation too speculative; TE age / size distributions
@@ -284,11 +292,13 @@ and MK tests.
     \texttt{\textbackslash revreffull\{E\}\{11\}} \revreffull{E}{11};
     \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
   \item 4-fold $\pi$ as the headline diversity: see E.4.
-  \item Gap: the $\alpha$, $\omega_a$ and $\omega_{na}$ panels of
-    Figure~\ref{fig:sup_comparative} are not described in the text; only
-    $\pi_N/\pi_S$ is. The Discussion's MK comparison still uses only
-    \textit{Drosophila} and humans. Describing where \bgla{} falls on the $\alpha$ and
-    $\omega_a$ panels would answer this point and R2.4 (Galtier 2016) together.
+  \item DFE panels now described in the Results: $\alpha = 0.66$ close to the value its
+    $\pi_S$ predicts (0.74; PI 0.37--1); with Galtier's ratio of sites, $\omega_a$ (0.118)
+    and $\omega_{na}$ (0.060) inside their intervals, \dnds{} (0.178) just above;
+    \dnds{} and $\omega_a$ 6th highest of 45; all inside the intervals of the 13 marine
+    invertebrates. \texttt{\textbackslash revreffull\{2\}\{4\}} \revreffull{2}{4};
+    \texttt{dfe\_comparative\_results} \llname{dfe_comparative_results}.
+    The reply to R2.4 already gives these in full; cross-reference it.
   \item Check: Results give $\alpha_\text{asym} = 0.610$ with 95\% CI 0.610--0.622, so the
     estimate sits at the lower bound of its CI.
 \end{itemize}}}
@@ -311,9 +321,11 @@ might be negative.
     expected if directional selection dominated.
     \texttt{\textbackslash revref} \revref;
     context \texttt{segments\_weak\_selection} \llname{segments_weak_selection}
-  \item Across species: Figure~\ref{fig:sup_comparative}B/G plot \dnds{} against $\pi_S$
-    for 44 animals (13 marine invertebrates) with \bgla{} added. Where \bgla{} falls on
-    this panel is not described in the text.
+  \item Across species: Figure~\ref{fig:sup_comparative} plots \dnds{} against $\pi_S$
+    for 44 animals (13 marine invertebrates) with \bgla{} added. The Results now describe
+    it: \dnds{} of \bgla{} is at the upper limit of its prediction interval (6th highest
+    of 45), and inside the interval of the marine invertebrates.
+    \texttt{dfe\_comparative\_results} \llname{dfe_comparative_results}
   \item Option: a per-gene Spearman correlation of \dnds{} (vs.\ \textit{B. crenatus})
     with gene-level $\pi_4$ would answer the editor directly; both quantities are already
     computed per gene. Note that $\pi_4$ and $d_S$ share mutation-rate variation, so
@@ -493,8 +505,10 @@ the authors to consider:
 \begin{itemize}
   \item General thanks to Reviewer 1; no tag.
   \item One-line summary of what changed for each point: terminology plus new LD and
-    recombination analyses (1.1); non-adaptive TE explanations and the TE landscape
-    (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS; it explains 23--37\% of the synonymous GC bias (1.3); thoughts on the balancing
+    recombination analyses (1.1); non-adaptive TE explanations, supported by the TE
+    divergence landscape, the new TE length analysis and the link between repeat density
+    and recombination (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS;
+    it explains 23--37\% of the synonymous GC bias (1.3); thoughts on the balancing
     selection outlier (1.4).
 \end{itemize}}}
 
@@ -517,16 +531,17 @@ point 2). The two sentences that gave background selection as the cause of the l
 diversity in coding sequences now say purifying selection \revref,
 \llname{purifying_results}. Our evidence for purifying selection is now the comparison
 of 0-fold and 4-fold sites in the same codons, which linked selection cannot explain
-\llname{pi0_pi4_direct}.
+\llname{pi0_pi4_direct}, \llname{disc_direct_purifying}.
 
 We also followed the reviewer's advice and examined recombination. Our sample of six
 unphased individuals is too small for a recombination map, so we measured the decay of
-linkage disequilibrium with the unbiased estimators of
-\citet{ragsdale_unbiased_2020}. LD falls to half of its short-distance value within
-162\,bp \llname{ld_decay_results}. Nucleotide diversity increases with the fitted
-population recombination rate (Spearman's $\rho = 0.53$ in normal-diversity windows)
-\llname{pi_rho_results}, but divergence from \textit{B. crenatus} does not
-\llname{div_rho_results}. Thus, the correlation comes from variation in \Ne{} along the
+linkage disequilibrium with the unbiased estimators of \citet{ragsdale_unbiased_2020}
+\llname{ld_methods}.
+LD falls to half of its short-distance value within 162\,bp \llname{ld_decay_results}.
+Nucleotide diversity increases with the fitted population recombination rate (Spearman's
+$\rho = 0.53$ in normal-diversity windows) \llname{pi_rho_results}, but divergence from
+\textit{B. crenatus} does not \llname{div_rho_results}.
+Thus, the correlation comes from variation in \Ne{} along the
 genome, not from variation in the mutation rate, which is the signature of linked
 selection. Background selection and recurrent selective sweeps both produce this
 pattern, and our data cannot separate them. Thus, as the reviewer advises, we do not
@@ -562,7 +577,7 @@ As pointed out by the reviewer, we also observe an effect of the heterogeneity i
 recombination landscape.
 Genomic segments with lower recombination relative to mutation, and thus less efficient
 selection, also have higher repeat content, suggesting that selection limits the
-accumulation of repeats in this genome \llname{rec_te_disc}.
+accumulation of repeats in this genome \llname{low_segments_repeats}, \llname{rec_te_disc}.
 Overall, these observations are in agreement with the broader patterns of selection and
 recombination observed genome-wide.
 Also, we now provide several hypotheses for the enrichment of full-length, low-divergence
@@ -612,11 +627,12 @@ ancestral CpG sites, the values were 0.86 in introns, 0.90 in intergenic sequenc
 (1.42--1.56). If gBGC has the same strength in exons as in introns, it explains
 between 23\% and 37\% of the bias at synonymous sites. A second process, specific to
 coding sequence, causes the remainder. This remainder also increases with
-recombination: the difference between 4-fold degenerate sites and introns is 1.67
-(1.50--1.82) in the fifth of the genome with the lowest population recombination rate
-and 2.08 (1.96--2.16) in the fifth with the highest. We also made the estimates with
-the ancestral state from a second, independent alignment of the two genomes, and they
-did not change.
+recombination \llname{gbgc_rho_results}: from the lowest to the highest fifth of the
+genome by population recombination rate, $B$ at 4-fold degenerate sites increases by
+0.54 (0.35--0.73), compared with 0.13 in introns (0.05--0.19), so the difference between
+them rises from 1.67 to 2.08.
+We also made the estimates with the ancestral state from a second, independent alignment
+of the two genomes, and they did not change.
 
 The Discussion now states that gBGC acts in this genome but explains only a part of
 the synonymous GC content \llname{disc_gbgc}. The remainder is consistent with
@@ -935,11 +951,13 @@ relationships between these quantities and synonymous diversity in his 44 specie
 \revref (Figure~\ref{fig:sup_comparative}).
 
 The $\alpha$ of \bgla{} (0.66) is close to the value that its synonymous diversity
-predicts (0.74; the 95\% prediction interval is from 0.37 to the maximum value of 1). Thus, $\alpha$ is high because
-diversity is high, and it is not higher than in other animals with similar diversity.
-The rates per site (\dnds{}, $\omega_{a}$ and $\omega_{na}$) depend on the count of sites, and the alignments of
-\citet{galtier_adaptive_2016} have more non-synonymous sites per synonymous site than
-ours. With our counts of sites, \dnds{} and $\omega_{a}$ were above their prediction
+predicts (0.74; the 95\% prediction interval is from 0.37 to the maximum value of 1).
+Thus, $\alpha$ is high because diversity is high, and it is not higher than in other
+animals with similar diversity.
+The rates per site (\dnds{}, $\omega_{a}$ and $\omega_{na}$) depend on the count of sites,
+and the alignments of \citet{galtier_adaptive_2016} have more non-synonymous sites per
+synonymous site than ours.
+With our counts of sites, \dnds{} and $\omega_{a}$ were above their prediction
 intervals. With his ratio of non-synonymous to synonymous sites, $\omega_{a}$ (0.118)
 and $\omega_{na}$ (0.060) were inside their intervals, and \dnds{} (0.178) was just
 above its upper limit (0.172). Both \dnds{} and $\omega_{a}$ were the 6th highest of 45
@@ -947,9 +965,10 @@ species. We give both sets of values in the text and in the figure.
 
 We changed the text accordingly. The manuscript no longer presents the high $\alpha$ as
 evidence that the large population size of \bgla{} causes unusually strong adaptive
-evolution, in the Abstract, the Introduction, the Discussion \llname{disc_alpha} and
-the Conclusion. The Discussion now states the distinction that the reviewer
-describes.
+evolution, in the Abstract \llname{abstract_alpha}, the Introduction \llname{intro_alpha},
+the Discussion \llname{disc_alpha} and the Conclusion \llname{concl_alpha}. The
+Discussion now states the distinction that the reviewer describes
+\llname{disc_alpha_efficacy}.
 
 We also added a test of this question within the genome
 \llname{alpha_rho_results} (new Table~\ref{tab:sup_dfe_rho}). From the lowest to the
