@@ -181,27 +181,30 @@ you present. A deeper analysis of TE age and size distributions may help
 you distinguish between some of your alternative hypotheses.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item TE age: new repeat divergence landscape (Kimura 2-parameter, CpG-adjusted,
-    to family consensus), for \textsc{EarlGrey} and re-classified elements
-    (Figure~\ref{fig:sup_te_div}). Skewed toward young copies (divergence $<5\%$),
-    i.e., a recent burst of TE activity.
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{te\_landscape\_methods} \llname{te_landscape_methods}
-  \item Adaptive TE discussion toned down: now explicitly speculative, mechanisms behind
-    the high repeat content stated as unknown (added in 15854aa).
-    \texttt{disc\_te\_speculative} \llname{disc_te_speculative}
-  \item The landscape bears on the alternatives: young, low-divergence copies fit recent
-    insertions still being purged, which the Discussion offers as the non-adaptive
-    explanation. \texttt{\textbackslash revreffull\{1\}\{2\}} \revreffull{1}{2}
-  \item Not done: TE size (length) distributions. Either add them (e.g., length vs.\
-    divergence per class, full-length vs.\ truncated copies) or explain why not.
-  \item Pending: Figure~\ref{fig:sup_te_div} caption says the bottom panel uses
-    \textsc{DeepTE} only; Methods and Results say \textsc{TEsorter} then \textsc{DeepTE}
-    (you are checking the data).
-  \item Cross-reference: R1.2 (non-adaptive explanations).
-\end{itemize}}}
+\reply{We have now both reworked the discussion section and added a new analysis
+comparing TE divergence and length.
+We agree with the editor that this new analysis has helped us elucidate some of
+these dynamics better.
+First, we describe our new repeat landscape analysis and how repeat copies were
+merged to analyze their length, including classifying copies as ``full-length''
+vs.\ ``truncated'' \llname{te_landscape_methods}.
+Using these analyses, we found evidence for a burst of recent TE activity
+in the genome (Figure~\ref{fig:sup_te_div}) and an enrichment of full-length
+repeat copies among these young divergence bins (19.4\% of copies $<5\%$ divergence
+vs.\ 4.9\% of older copies; Figure~\ref{fig:sup_te_len}) \revref.
+We also find that most (79.7\%) repeat copies in the genome are old and fragmented,
+likely representing inactive copies evolving nearly neutrally \llname{te_length_results}.
+Moreover, the updated discussion section reframes the interpretation of these results.
+Specifically, given the abundance of old truncated copies, most of the repeat
+content of the genome is likely the product of the accumulation of nearly neutral copies,
+so high repeat content is not in disagreement with the high efficacy of selection
+observed genome-wide \llname{repeat_disc}.
+For the young, full-length copies, the discussion now frames
+several hypothetical scenarios (neutral, slightly deleterious being purged, or beneficial)
+behind their recent burst of activity \llname{disc_te_speculative}.
+As discussed in more detail in our reply to Reviewer 1, point 2 \revreffull{1}{2},
+these are all presented as speculative given our inability to explore these scenarios
+with the data at hand.}
 
 % Editor point #4
 \begin{point}{} % focus on 4-fold pi rather than genomic pi
@@ -541,30 +544,39 @@ insertion-deletion balance, or maybe heterogeneity in the recombination
 landscape, etc?
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Non-adaptive explanation in the Discussion: recent TE bursts, with young
-    insertions still segregating at low frequency and being purged; older ones already
-    removed. This paragraph predates the revision, but is now supported by the new
-    divergence landscape (Figure~\ref{fig:sup_te_div}).
-    \texttt{\textbackslash revref} \revref;
-    landscape \texttt{\textbackslash revreffull\{E\}\{3\}} \revreffull{E}{3}
-  \item Adaptive explanation toned down to speculative.
-    \texttt{disc\_te\_speculative} \llname{disc_te_speculative}
-  \item Recombination heterogeneity, as the reviewer suggests: low-diversity segments
-    are repeat-rich (0.67 vs.\ 0.58) and have lower $r/\mu$ (2.7 vs.\ 5.4), so repeats
-    are concentrated where recombination, and so the efficacy of selection, is reduced.
-    Repeats \texttt{low\_segments\_repeats} \llname{low_segments_repeats};
-    recombination \texttt{ld\_low\_segments} \llname{ld_low_segments}
-  \item Gap: the Discussion's TE paragraph does not yet make this recombination link,
-    although the data are in the Results. Adding one or two sentences there would answer
-    the reviewer directly.
-  \item Gap: insertion--deletion balance is not discussed.
-  \item Note: a single haploid reference cannot measure TE polymorphism or fitness
-    effects; the Discussion says so and calls for population data.
-  \item Check: Discussion says ``over 60\% repeats''; Results give 65.92\%.
-  \item Cross-reference: E.3.
-\end{itemize}}}
+\reply{We thank the reviewer for the suggestion.
+We agree that the previous version of the text did not provide substantial
+explanation for non-adaptive mechanisms behind the high repeat content observed.
+Following the editor's comments in point \texttt{E.3}, we have included new
+analyses of the landscapes of repeat divergence (Figure~\ref{fig:sup_te_div})
+and the relationship between repeat length and divergence (Figure~\ref{fig:sup_te_len}),
+both of which have helped elucidate some of the mechanisms behind the repeat content.
+While we find evidence for a recent burst of TE expansion in the genome, most
+repeat content in the genome appears to be from old, fragmented copies
+\llname{te_length_results}.
+As stated on the updated discussion text \llname{repeat_disc}, this suggests that the
+majority of the repeat content in the genome is from the accumulation of old, inactive
+copies that are under weak selection.
+As pointed out by the reviewer, we also observe an effect of the heterogeneity in the
+recombination landscape.
+Genomic segments with lower recombination relative to mutation, and thus less efficient
+selection, also have higher repeat content, suggesting that selection limits the
+accumulation of repeats in this genome \llname{rec_te_disc}.
+Overall, these observations are in agreement with the broader patterns of selection and
+recombination observed genome-wide.
+Also, we now provide several hypotheses for the enrichment of full-length, low-divergence
+copies that primarily comprise the recent repeat expansion.
+These hypotheses range from fully neutral, to slightly deleterious and actively being purged,
+or adaptive, with additional citations regarding the role of repeat elements in
+adaptive evolution \llname{disc_te_speculative}.
+However, we have further modified the text to more explicitly state that these
+hypotheses are all speculative.
+Similarly, the reviewer's suggestion of an altered insertion--deletion balance is an
+interesting possibility, but testing it requires rates of new insertions and of their
+removal by deletion, which in turn require population data on insertion polymorphism.
+With our single genome---and only short-read data from our small cohort---we are
+presently unable to explore these mechanisms further, but this is part of our future
+research aims in \bgla{}.}
 
 % Reviewer 1 point #3
 \begin{point}{Codon bias}
