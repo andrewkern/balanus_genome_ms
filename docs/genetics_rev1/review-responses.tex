@@ -228,7 +228,7 @@ Genome-wide $\pi$ (0.0245) is still reported in the manuscript \llname{gwide_pi_
 and it is used for comparison against other genomic elements, e.g., coding
 sequences \llname{cds_pi_results}.
 As reported in \texttt{E.5}, repetitive sites were excluded from the accessible sites,
-so genome-wide $\pi$ estimates reflects non-repetitive sequence.
+so genome-wide $\pi$ estimates reflect non-repetitive sequence.
 Also note that, as stated earlier in the response, our original diversity calculations
 contained an error in the processing of invariant sites that resulted in a $\approx2$-fold
 inflation in diversity.
@@ -250,7 +250,7 @@ Any site within the span of an annotated repeat was excluded from the diversity
 calculations using an accessibility mask.
 In the original submission, this was done using \textsc{pixy}'s \texttt{-{}-mask-file}
 option.
-The accessibility mask was provided directly to \textsc{pg\_pgu} in our revised analysis.
+The accessibility mask was provided directly to \textsc{pg\_gpu} in our revised analysis.
 We have modified the text to emphasize the removal of any inaccessible site (including
 repeats) in both the methods \llname{ref_geno_mask} and results \llname{ref_mask_results}.}
 
@@ -443,32 +443,33 @@ regarding the `moderate evidence' of non-compositional bias in the ENC
 reduction.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item The original ``moderate evidence'' rested on (i) a small deviation of observed ENC
-    from Wright's curve and (ii) a linear fit of observed on expected ENC. Neither
-    separates selection from composition in a GC-rich genome, because expected ENC is
-    computed from GC3s.
-  \item Discussion: the ``moderate evidence'' sentence is replaced; codon bias is now
-    described as partly explained by GC content.
-    \texttt{\textbackslash revref} \revref
-  \item Results: now report the small deviation ($\le5.2\%$) for all barnacles and explain
-    the Wright's-curve limitation; the linear fit and its supplementary figure are removed.
-    \texttt{enc\_deviation\_results} \llname{enc_deviation_results}
-  \item New explicit tests of non-compositional bias:
-    Nc$'$ and GC3s vs.\ intron GC \texttt{gc3s\_isochore} \llname{gc3s_isochore};
-    preferred codons from expression \texttt{\textbackslash revreffull\{2\}\{3\}} \revreffull{2}{3};
-    Fop \texttt{fop\_results} \llname{fop_results};
-    strength of gBGC from the SFS \texttt{gbgc\_results} \llname{gbgc_results}.
-  \item The gBGC test is the most explicit evidence: the bias toward G and C is 2.51 at
-    4-fold sites and 0.57 in non-coding sequence, so composition-wide processes explain
-    23--37\% of it (Table~\ref{tab:sup_gbgc}). The Discussion sentence at
-    \texttt{\textbackslash revref} now gives these numbers. \texttt{disc\_gbgc}
-    \llname{disc_gbgc}
-  \item Cross-reference: replies to R1.3 (gBGC) and R2.3 (Fop).
-  \item Check before replying: discussion.tex line 50 says $\approx36$ effective codons,
-    which is the Nc$'$ mean, not ENC (41.9--44.2).
-\end{itemize}}}
+\reply{We agree that the evidence was not stated. The ``moderate evidence'' was a small
+deviation of the observed ENC from Wright's curve, and a linear regression of observed
+on expected ENC. Neither result separates selection from composition in a GC-rich
+genome, because the expected ENC is calculated from GC3s. We removed the sentence, the
+regression and its supplementary figure, and the Results now explain this limitation
+\llname{enc_deviation_results}. The Discussion now states the evidence explicitly
+\revref, \llname{disc_gbgc}, \llname{disc_codon_selection}. It comes from four new
+analyses.
+(1) Nc$'$, which corrects the effective number of codons for the background
+composition, is still low in all four barnacles (mean 36.2--40.3), and GC3s is well
+above the GC content of the introns of the same gene \revreffull{1}{3},
+\llname{gc3s_isochore}.
+(2) We measured the fixation bias toward G and C alleles ($B = 4N_{e}b$) from the site
+frequency spectrum. This bias is a property of fixation, so mutation bias cannot
+produce it. $B$ is 0.57 in introns and in intergenic sequence, and 2.51 at 4-fold
+degenerate sites. Thus, a process that acts on all sites, such as GC-biased gene
+conversion, explains between 23\% and 37\% of the bias at synonymous sites, and the
+remainder is specific to coding sequence (new Table~\ref{tab:sup_gbgc})
+\llname{gbgc_results}.
+(3) Codons that become more frequent with gene expression are not the ones that base
+composition alone predicts: C-ending codons are preferred more often than G-ending
+codons \revreffull{2}{3}.
+(4) Codon bias increases in highly expressed genes, for both Nc$'$ and Fop
+\llname{fop_results}.
+These results are consistent with translational selection, but they do not prove it,
+and the Discussion says that the size of its effect is not known. We give more detail
+in our replies to Reviewer 1, point 3, and Reviewer 2, point 3.}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -493,7 +494,7 @@ the authors to consider:
   \item General thanks to Reviewer 1; no tag.
   \item One-line summary of what changed for each point: terminology plus new LD and
     recombination analyses (1.1); non-adaptive TE explanations and the TE landscape
-    (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS (1.3); thoughts on the balancing
+    (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS; it explains 23--37\% of the synonymous GC bias (1.3); thoughts on the balancing
     selection outlier (1.4).
 \end{itemize}}}
 
@@ -554,7 +555,7 @@ both of which have helped elucidate some of the mechanisms behind the repeat con
 While we find evidence for a recent burst of TE expansion in the genome, most
 repeat content in the genome appears to be from old, fragmented copies
 \llname{te_length_results}.
-As stated on the updated discussion text \llname{repeat_disc}, this suggests that the
+As stated in the updated discussion text \llname{repeat_disc}, this suggests that the
 majority of the repeat content in the genome is from the accumulation of old, inactive
 copies that are under weak selection.
 As pointed out by the reviewer, we also observe an effect of the heterogeneity in the
@@ -585,43 +586,43 @@ high GC-rich nature of the genome, could GC-biased gene conversion (gBGC)
 also have contributed to the observed patterns of codon usage??
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Results: the Nc$'$ paragraph now names gBGC as the alternative to translational
-    selection. \texttt{\textbackslash revref} \revref
-  \item New test: per-gene GC3s vs.\ intronic GC (Figure~\ref{fig:codon_enc}C,
-    Figure~\ref{fig:sup_gc3s_intron}). \bgla{}: $r=0.35$, slope $=0.52$, GC3s well above
-    intron GC. Vertebrates (isochores, gBGC): $r=0.78$. \textit{Drosophila} (selection):
-    $r=0.31$. Barnacles match the \textit{Drosophila} pattern.
-    \texttt{gc3s\_isochore} \llname{gc3s_isochore}
-  \item Caveat stated in Results: high recombination (fast LD decay) could also decouple
-    exons and introns. The direct test below answers this caveat.
-  \item New direct test of gBGC (new Results paragraph, new Table~\ref{tab:sup_gbgc}):
-    population-scaled strength of the bias toward G and C ($B = 4N_{e}b$) from the
-    unfolded SFS of 9.08 million SNPs, polarized with \textit{B. crenatus}; model of
-    \citet{glemin_quantification_2015}, as in \citet{galtier_codon_2018}.
-    Results \texttt{gbgc\_results} \llname{gbgc_results};
-    Methods \texttt{gbgc\_methods} \llname{gbgc_methods}
-  \item gBGC acts genome-wide: $B = 0.57$ in introns and in intergenic sequence
-    (0.55--0.59). At 4-fold sites $B = 2.51$ (2.44--2.56); difference from introns 1.93
-    (1.87--1.99). Without ancestral CpG sites: 0.86, 0.90 and 2.35; difference 1.50
-    (1.42--1.56). So gBGC explains 23--37\% of the bias at synonymous sites; the rest is
-    specific to coding sequence.
-  \item Recombination: from the lowest to the highest of five classes of $4N_{e}r$, $B$
-    increases by 0.54 at 4-fold sites (0.35--0.73), 0.13 in introns (0.05--0.19) and 0.04
-    in intergenic sequence ($-0.03$--0.11).
-  \item Short answer for the reviewer: yes, gBGC contributes, and we now measure it. It
-    does not explain most of the pattern.
-  \item Discussion: now states that gBGC acts but explains only part of the bias, and that
-    the remainder increases with recombination. \texttt{disc\_gbgc} \llname{disc_gbgc}
-  \item Do not claim that the remainder is proved to be translational selection; splicing
-    signals, mRNA stability or context-dependent mutation are other possible causes.
-  \item Robustness, for the reply only: the estimates are the same when the ancestral
-    state comes from an \textsc{AnchorWave} alignment in place of \textsc{cactus}
-    (4-fold 2.52, intron 0.63, intergenic 0.62).
-  \item Related: the expression-based codon preferences in R2.3 also bear on gBGC
-    (C- vs.\ G-ending asymmetry).
-\end{itemize}}}
+\reply{We thank the reviewer for this question. The answer is yes: gBGC contributes to
+the pattern, and we now measure its contribution. It explains less than half of the
+bias toward GC-ending codons.
+
+The Results now name gBGC as the alternative to translational selection \revref. We
+made two tests. First, we compared the GC3s of each gene with the GC content of its
+introns (Figure~\ref{fig:codon_enc}C; new Figure~\ref{fig:sup_gc3s_intron})
+\llname{gc3s_isochore}. In vertebrates, where gBGC makes isochores, the two are
+strongly correlated ($r=0.78$). In \bgla{} the correlation is weak ($r=0.35$) and GC3s
+is well above intron GC, as in \textit{Drosophila} ($r=0.31$). This test is indirect,
+because fast decay of linkage disequilibrium can also separate exons from introns, and
+we say so in the text.
+
+Second, we estimated the strength of the fixation bias toward G and C alleles
+($B = 4N_{e}b$) from the unfolded site frequency spectra of 9.08 million SNPs, with
+\textit{B. crenatus} as the outgroup and the model of
+\citet{glemin_quantification_2015} \llname{gbgc_results}, \llname{gbgc_methods} (new
+Table~\ref{tab:sup_gbgc}). gBGC acts on all sites, so non-coding sequence gives its
+strength. $B$ was 0.57 in introns and in intergenic sequence (95\% CI: 0.55--0.59),
+thus gBGC acts across the \bgla{} genome. At 4-fold degenerate sites $B$ was 2.51
+(2.44--2.56), a difference of 1.93 from introns (1.87--1.99). Without the SNPs at
+ancestral CpG sites, the values were 0.86 in introns, 0.90 in intergenic sequence and
+2.35 at 4-fold degenerate sites, and the difference from introns was 1.50
+(1.42--1.56). If gBGC has the same strength in exons as in introns, it explains
+between 23\% and 37\% of the bias at synonymous sites. A second process, specific to
+coding sequence, causes the remainder. This remainder also increases with
+recombination: the difference between 4-fold degenerate sites and introns is 1.67
+(1.50--1.82) in the fifth of the genome with the lowest population recombination rate
+and 2.08 (1.96--2.16) in the fifth with the highest. We also made the estimates with
+the ancestral state from a second, independent alignment of the two genomes, and they
+did not change.
+
+The Discussion now states that gBGC acts in this genome but explains only a part of
+the synonymous GC content \llname{disc_gbgc}. The remainder is consistent with
+selection on codon usage, and the analyses of gene expression in our reply to
+Reviewer 2, point 3, support this interpretation. We do not claim that it is proved,
+because other processes specific to coding sequence are possible.}
 
 % Reviewer 1 point #4
 \begin{point}{The balancing selection outlier}
@@ -871,37 +872,44 @@ earlier work in Pacific oyster by Sauvage et al. (2007), would provide
 useful context here.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item New analysis: preferred codons identified from gene expression (binomial GLM of
-    each codon vs.\ its synonymous codons on $\log_2(\text{TPM}+1)$; \textsc{cubar}
-    \texttt{est\_optimal\_codons}; BH $q<0.001$).
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{fop\_methods} \llname{fop_methods}
-  \item Answers the GC- vs.\ AT-ending question: A/T-ending codons avoided, C/G-ending
-    favored (Figure~\ref{fig:codon_enc}E).
-  \item Not purely compositional: C-ending 9 favored / 1 avoided / 6 undetermined vs.\
-    G-ending 6 / 4 / 3; in the 8 subfamilies with both, 5 favor C and 1 favors G.
-  \item Fop from these preferred codons: above the no-preference baseline at all
-    expression levels (median 0.306 vs.\ 0.23) and increases in highly expressed genes
-    (Figure~\ref{fig:sup_fop}). Ribosomal proteins have lower Nc$'$ than other genes at
-    similar expression ($p=0.016$).
-    \texttt{fop\_results} \llname{fop_results}
-  \item Discussion: non-uniform preferences in highly expressed genes indicate
-    translational selection. \texttt{disc\_codon\_selection} \llname{disc_codon_selection}
-  \item Cross-reference: R1.3 (gBGC test, \texttt{gc3s\_isochore}).
-  \item The reviewer's point that GC3 correction does not separate selection from gBGC
-    is now answered directly: $B$ from the SFS is 0.57 in non-coding sequence and 2.51 at
-    4-fold sites, so gBGC explains 23--37\% of the bias toward G and C at synonymous
-    sites (new Table~\ref{tab:sup_gbgc}; see the R1.3 notes for all numbers).
-    \texttt{gbgc\_results} \llname{gbgc_results}; Discussion \texttt{disc\_gbgc}
-    \llname{disc_gbgc}
-  \item This uses the method of the comparative studies that the reviewer names
-    \citep{galtier_codon_2018}, so it covers part of the TODO below.
-  \item TODO: \citet{sauvage_single_2007} is not yet discussed in the context of codon
-    usage, and the values of $B$ in other animals \citep{galtier_codon_2018} are not yet
-    compared with ours; add to the manuscript or leave out of the reply.
-\end{itemize}}}
+\reply{We thank the reviewer for this suggestion. We agree that ENC and a correction
+for GC3s cannot identify preferred codons or separate selection from gBGC, and we
+made the two analyses that the reviewer describes.
+
+First, we identified preferred codons from gene expression \revref,
+\llname{fop_methods}. For each codon, we modeled its count against the count of its
+synonymous codons as a function of expression. A codon is preferred if its relative
+use increases with expression. To the reviewer's question: the preferred codons are
+mostly GC-ending, and A- and T-ending codons are avoided
+(Figure~\ref{fig:codon_enc}E). As the reviewer indicates, selection and gBGC both
+predict this result, so it does not separate them. Two other results do.
+
+(1) gBGC does not distinguish C from G, but the preferred codons do. C-ending codons
+are preferred more often (9 preferred, 1 avoided, 6 undetermined) than G-ending codons
+(6 preferred, 4 avoided, 3 undetermined). In the eight codon subfamilies that have
+both, the C-ending codon is preferred in five and the G-ending codon in one.
+
+(2) We measured gBGC directly, with the method of the comparative studies that the
+reviewer cites \citep{glemin_quantification_2015,galtier_codon_2018}
+\llname{gbgc_results}, \llname{gbgc_methods} (new Table~\ref{tab:sup_gbgc}). The
+fixation bias toward G and C alleles ($B = 4N_{e}b$), estimated from the site
+frequency spectrum, is 0.57 in introns and in intergenic sequence, and 2.51 at 4-fold
+degenerate sites. Thus gBGC acts in \bgla{}, but it explains only between 23\% and
+37\% of the bias at synonymous sites. The remainder is specific to coding sequence.
+We give the full results in our reply to Reviewer 1, point 3.
+
+We then calculated Fop with these preferred codons \llname{fop_results} (new
+Figure~\ref{fig:sup_fop}). Fop is above the value expected with no preference at all
+levels of expression (median 0.306, compared with 0.23), and it increases in highly
+expressed genes. Nc$'$ shows the same pattern, and ribosomal protein genes have lower
+Nc$'$ than other genes with similar expression ($p = 0.016$). The Discussion now gives
+these results as our evidence for translational selection
+\llname{disc_codon_selection}, and gives gBGC as a partial explanation of the
+synonymous GC content \llname{disc_gbgc}.
+
+The comparative studies of Galtier and colleagues are now cited in the Introduction,
+and we use their method for the analysis of gBGC. \citet{sauvage_single_2007} is cited
+in the new Discussion subsection on marine invertebrates \llname{marine_oysters}.}
 
 % Reviewer 2 point #4
 \begin{point}{} % interpreting high alpha; Galtier 2016
