@@ -991,36 +991,26 @@ between nucleotide diversity, census size and the demographic parameters
 inferred under a standard Kingman coalescent.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item New Discussion subsection, ``Barnacles among highly fecund marine invertebrates'':
-    sweepstakes reproductive success, $N_e/N \ll 1$, chaotic genetic patchiness
-    \citep{hedgecock_does_1994}, and multiple-merger genealogies
-    \citep{eldon_coalescent_2006}.
-    \texttt{\textbackslash revref} \revref
-    (same line as \texttt{marine\_sweepstakes} \llname{marine_sweepstakes})
-  \item Multiple mergers give an excess of rare variants and bias \Ne{} and demographic
-    estimates made under Kingman.
-    \texttt{disc\_mmc\_bias} \llname{disc_mmc_bias}
-  \item Negative Tajima's $D$ is consistent with growth, linked selection and
-    sweepstakes; $\pi$--recombination correlation shows linked selection acts, but six
-    individuals cannot exclude the other two. \Ne{} estimates are now explicitly framed as
-    the effective size of an equivalent Kingman population.
-    \texttt{disc\_tajima\_linked} \llname{disc_tajima_linked}
-  \item Results: \textsc{msmc2} caveat on recent \Ne{} in hyperdiverse marine
-    invertebrates. \texttt{msmc\_caveat} \llname{msmc_caveat}
-  \item Gap between \Ne{} and census size attributed to linked selection and/or
-    sweepstakes reproduction (end of subsection).
-    \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
-  \item Biology detail for the reply: \bgla{} is not a broadcast spawner, as the reviewer
-    says; it is a cross-fertilizing hermaphrodite (pseudo-copulation, also spermcasting)
-    that broods and releases planktonic larvae (Introduction). High fecundity and larval
-    mortality still make sweepstakes reproduction plausible.
-  \item Cross-reference: R2.2, which the same subsection answers.
-  \item TODO in the manuscript: the \textsc{msmc2} sentence still needs citations for
-    ``the known difficulty of calculating population sizes for hyper-diverse marine
-    invertebrates'' (left as \texttt{\textbackslash comment\{add citations\}}).
-\end{itemize}}}
+\reply{We have added a new section to the Discussion, ``Barnacles among highly fecund marine
+invertebrates'' \revref{}, that discusses sweepstakes reproductive success, $N_e/N \ll 1$,
+chaotic genetic patchiness \citep{hedgecock_does_1994}, and multiple-merger genealogies
+\citep{eldon_coalescent_2006}.
+We discuss how multiple mergers can produce an excess of rare variants, biasing estimates
+of \Ne{} and demographic history made under the Kingman coalescent \llname{disc_mmc_bias}.
+Our negative Tajima's $D$ estimates are consistent with population growth, linked
+selection, and sweepstakes reproduction, and the correlation between $\pi$ and
+recombination shows that linked selection acts in this genome \llname{disc_tajima_linked}.
+However, with our limited sample of six individuals, we cannot distinguish among these
+processes.
+We have also added a caveat to our \textsc{msmc2} results \llname{msmc_caveat}.
+Our inability to estimate \Ne{} at recent timescales, which we attribute to our small
+sample size, is consistent with the known difficulty of estimating population sizes in
+highly abundant and fecund marine species: reliable recent estimates require very large
+samples, and high variance in reproductive success violates the assumptions of the
+standard coalescent
+\citep{eldon_coalescent_2006,marandel_estimating_2019,delord_effective_2025}.
+Our \Ne{} values are therefore presented as conservative estimates, to be interpreted as
+the effective size of an equivalent Kingman population.}
 
 % Reviewer 2 point #6
 \begin{point}{} % connect to existing B. glandula popgen / latitudinal cline
@@ -1031,7 +1021,9 @@ connect the new genome-wide results to what is already known about
 population structure and demographic history in this particular species.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
+\reply{
+  
+\comment{[PLACEHOLDER -- notes for reply, not reply text]
 \begin{itemize}
   \item Status: no new manuscript text. Range-wide population structure, the latitudinal
     cline, and demographic history of \bgla{} are the subject of ongoing work for future

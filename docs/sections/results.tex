@@ -966,14 +966,18 @@ similar estimates (pooled $\theta_\text{W}$: 0.0296, \Ne{}: \num{2.46e6}).
 Overall, these results are consistent with the large \Ne{} expected in these
 barnacles populations.
 
-\llabel{msmc_caveat}Additionally, we estimated \Ne{} through time using a coalescent-based
+Additionally, we estimated \Ne{} through time using a coalescent-based
 approach with \textsc{msmc2} \citep{dutheil_msmc_2020}. This estimate also placed
 the historical effective size of the population on the order of $10^{6}$ individuals
 (between $10^{6}$ and $10^{7}$ generations ago) (Figure~\ref{fig:sup_mcmc_ne});
-however, given our small sample size, the use of only within sample pairwise
-comparisons, and the known difficulty of calculating population sizes for hyper-diverse
-marine invertebrates \comment{add citations}, we were unable to obtain accurate \Ne{} estimates at more
-recent ($<10^{5}$ generations) timescales using \textsc{msmc2}.
+however, given our small sample size of six individuals and the use of only
+within-sample pairwise comparisons, we were unable to obtain accurate \Ne{} estimates
+at more recent ($<10^{5}$ generations) timescales using \textsc{msmc2}.
+\llabel{msmc_caveat}This limitation at recent times is consistent with the known
+difficulty of estimating population sizes in highly abundant and fecund marine species,
+in which reliable recent estimates require very large samples, and high variance in
+reproductive success violates the assumptions of the standard coalescent
+\citep{eldon_coalescent_2006,marandel_estimating_2019,delord_effective_2025}.
 Nevertheless, even these conservative estimates place \bgla{} among the
 largest known effective population sizes for any eukaryote, yet orders of
 magnitude below the census sizes observed in the field --- a disparity
