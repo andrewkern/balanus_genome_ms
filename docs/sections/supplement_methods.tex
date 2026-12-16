@@ -300,6 +300,27 @@ Then, we calculated $\pi$ in 10\,kbp non-overlapping windows using \textsc{pg\_g
 analysis.
 For comparing average $\pi$ across species, windows with less than 10\% of available sites were removed.
 
+\subsubsection*{Diversity at 4-fold degenerate sites}
+
+We also compared the four species at 4-fold degenerate sites, where diversity is closest
+to neutral.
+For each of the three model species, we used the samples, genotypes and accessibility
+masks described above, and kept only the 4-fold degenerate sites.
+We identified these sites from the reference sequence and the gene annotation of each
+species: the FlyBase release 5 gene models for \textit{D. melanogaster} (UCSC dm3
+\texttt{ensGene} table), the AgamP4 annotation for \textit{An. gambiae}, and the Ensembl
+release 113 annotation of GRCh38 for \textit{H. sapiens}.
+A site was 4-fold degenerate if it was the third base of a codon in which any base at
+that position gives the same amino acid.
+We used the coding transcripts with a complete open reading frame (a start codon, a stop
+codon, and no internal stop codon), and removed the sites to which overlapping
+transcripts gave a different degeneracy.
+For \bgla{}, we used the 4-fold degenerate sites described in the main text.
+We calculated $\pi$ at these sites ($\pi_{4}$) with \textsc{pg\_gpu} in 1\,Mbp
+non-overlapping windows, as the summed pairwise diversity divided by the number of
+accessible 4-fold degenerate sites, and removed the windows with fewer than \num{1000}
+such sites.
+
 
 \subsection*{Diversity in the orthologous sequence of \textit{B. crenatus}}\label{sec:sup_crenatus_pi}
 
