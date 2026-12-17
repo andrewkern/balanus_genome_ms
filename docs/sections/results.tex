@@ -238,8 +238,9 @@ Specifically, we used polymorphism data derived from a population panel of six \
 individuals from the central Oregon coast (see \nameref{sec:results_popgen}), comparing
 those against the orthologous coding sequences in the \textit{B. crenatus} outgroup.
 After removing alignments shorter than 100\,bp and those containing premature stop
-codons and/or frameshift mutations, we calculated the MK test for \num{7374} orthologous
-sequences between \bgla{} and \textit{B. crenatus}.
+codons and/or frameshift mutations, we retained \num{8070} orthologous sequences between \bgla{} and \textit{B. crenatus}.
+We calculated the per-gene MK test for the \num{7374} of these with nonzero counts in all
+four MK classes (non-synonymous and synonymous divergence and polymorphism).
 
 Four hundred and forty-four (444, 6.02\%) of these orthologs showed a significant
 deviation from the expected proportion of non-synonymous and synonymous substitutions
@@ -263,15 +264,15 @@ biases.
 First, we calculated the Tarone-Greenland $\alpha$ estimator ($\alpha_\text{TG}$), a
 weighted estimator that corrects for the effects of averaging over a large number of
 genes \citep{stoletzki_estimation_2011}.
-Across our \num{7374} genes, we calculated an $\alpha_\text{TG}$ of 0.540 ($95\%$ CI:
+Across all \num{8070} genes, we calculated an $\alpha_\text{TG}$ of 0.540 ($95\%$ CI:
 0.534--0.550), which indicates that $\approx$ 54\% of non-synonymous substitutions in
 this \bgla{} population were fixed as a product of positive selection.
 Secondly, we calculated $\alpha$ using the asymptotic MK test ($\alpha_\text{asym}$),
 which corrects for the presence of weakly deleterious non-synonymous polymorphisms
 present at low frequency in the population \citep{messer_frequent_2013} which might
 obscure the signal of positive selection.
-\llabel{alpha_comparison_results}We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622)\comment{[Check this
-CI: the estimate is on its lower bound.]}, a
+\llabel{alpha_comparison_results}Pooling counts across all \num{8070} genes, we found an
+$\alpha_\text{asym}$ of 0.616 ($95\%$ CI: 0.610--0.622), a
 proportion similar to that observed in \textit{Drosophila} ($\alpha_\text{asym} = 0.57$)
 and larger than that in humans ($\alpha_\text{asym} = 0.13$; \citealp{haller_asymptoticmk_2017,messer_frequent_2013}).
 Regardless of the metric used, both $\alpha_\text{TG}$ and $\alpha_\text{asym}$ agree
@@ -286,9 +287,7 @@ To separate the two components, we divided \dnds{} into a rate of adaptive subst
 ($\omega_{na} = (1-\alpha) \cdot$\dnds{}), following \citet{galtier_adaptive_2016}.
 For this, we fitted a distribution of fitness effects (DFE) of non-synonymous mutations
 to the site frequency spectra and the divergence counts from the same alignments
-(see \nameref{sec:methods_dfe}).\comment{[This analysis uses the 7{,}994 genes of the
-current MK alignments, and the MK results above use 7{,}374. Reconcile when the MK numbers
-are updated.]}
+(see \nameref{sec:methods_dfe}).
 This gave $\alpha = 0.66$ (95\% CI: 0.65--0.67), $\omega_{a} = 0.143$ (0.140--0.147)
 and $\omega_{na} = 0.073$ (0.070--0.076), at a synonymous diversity ($\pi_S$) of 0.042.
 
@@ -499,7 +498,7 @@ intergenic sequence (0.89--0.91) and 2.35 at 4-fold degenerate sites (2.27--2.41
 the difference between 4-fold degenerate sites and introns was 1.50 (1.42--1.56).
 Therefore, gBGC explains between 23\% and 37\% of the bias toward G and C at synonymous
 sites, and a second process, specific to coding sequence, causes the remainder.
-The two processes also differed in their relationship with recombination.
+\llabel{gbgc_rho_results}The two processes also differed in their relationship with recombination.
 From the lowest to the highest of five classes of the population recombination rate
 (see \nameref{sec:results_pi_rho}), $B$ at 4-fold degenerate sites increased by 0.54
 (0.35--0.73), compared with 0.13 in introns (0.05--0.19) and 0.04 in intergenic sequence
@@ -696,7 +695,7 @@ of low genetic diversity, often located at the center of the chromosomes
 \revpoint{E}{10}We implemented a changepoint analysis to explore these regions further, classifying
 distinct segments of the genome as containing ``normal'' and ``low'' $\pi$.
 This analysis subdivided the 15 largest chromosomes into 93 total segments (see
-methods for the exclusion of chromosome 16 \comment{add reference}).
+\nameref{sec:methods_segments} for details on the exclusion of chromosome 16).
 Sixty-four segments, spanning 632.3\,Mbp (76.0\%) of this 15 chromosome subset of the
 assembly, were classified as having normal levels of diversity (pooled $\pi = 0.0278$,
 $1.13 \times$ the genome-wide pooled average).
@@ -714,54 +713,50 @@ and repeats.
 Genomic segments with low diversity are less gene dense, showing a mean proportion of 0.0229
 ($\pm 0.0074$) bases annotated as CDS, significantly lower than the 0.0304 ($\pm 0.0068$) mean
 observed in normal-diversity segments ($p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}B).
-\llabel{low_segments_repeats}Low diversity regions are also significantly more repeat rich, showing a mean proportion of
-0.666 ($\pm 0.073$) bases annotated as repeats (normal-segment mean repeat proportion =
-$0.577 \pm 0.054$; $p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}C).
+\llabel{low_segments_repeats}Low diversity regions are also significantly more repeat rich,
+showing a mean proportion of 0.666 ($\pm 0.073$) bases annotated as repeats (normal-segment
+mean repeat proportion = $0.577 \pm 0.054$; $p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}C).
 
-\llabel{segments_weak_selection}We proceeded to explore the possible cause of these regions of low diversity by comparing
-the patterns of divergence and polymorphism in protein-coding genes located in these
-genomic segments.
+\llabel{segments_weak_selection}We proceeded to explore the possible cause of these regions
+of low diversity by comparing the patterns of divergence and polymorphism in protein-coding
+genes located in these genomic segments.
 Genes located in low and normal diversity regions exhibit no difference in their neutral
 substitution rate (as calculated by synonymous divergence, $d_\text{S}$) when compared to
 \textit{B. crenatus} ($p = 0.6$; Figure~\ref{fig:genome_pi}B).
-\revpoint{E}{7}No difference is observed for either the rate of non-synonymous divergence ($d_\text{N}$)
-or their ratio, \dnds{} (Figure~\ref{fig:sup_chp_genes}A-C), or in the relationship between
-divergence and recombination, which we discuss below (see: \nameref{sec:results_pi_rho}).
+\llabel{segments_dnds_results}No difference is observed for either the rate of non-synonymous divergence
+($d_\text{N}$) or their ratio, \dnds{} (Figure~\ref{fig:sup_chp_genes}A-C), or in the relationship
+between divergence and recombination, which we discuss below (see: \nameref{sec:results_pi_rho}).
 These substitution rate results suggest that the difference in diversity between the two
 segment classes is not the product of differences in the mutation rate.
-\revpoint{E}{12}\llabel{crenatus_pi_main}Also, the low-diversity segments of \bgla{} did not have low heterozygosity in
-the orthologous sequence of \textit{B. crenatus}, and diversity in the two species
-was only weakly correlated along the genome (Spearman's $\rho = 0.16$ in 100\,kbp
-windows; Table~\ref{tab:sup_crenatus_pi}; see \nameref{sec:sup_crenatus_pi}).
-Exploring further, we do observe differences in the distribution of coding polymorphism
-between the two diversity classes.
-As expected, both synonymous and non-synonymous polymorphism (in the form of $\pi_4$ and
-$\pi_0$, respectively) are lower in low-diversity segments; however, the reduction in
-diversity is not the same between the two.
-Synonymous polymorphism shows a $\approx60\%$ reduction between low-diversity (pooled
-$\pi_4 = 0.019$) and normal-diversity segments (pooled $\pi_4 = 0.048$;
-Figure~\ref{fig:sup_chp_genes}E).
-In contrast, non-synonymous polymorphism in low-diversity segments (pooled $\pi_0 = 0.0039$)
-only shows a $\approx47\%$ reduction when compared to segments of normal diversity
-(pooled $\pi_0 = 0.0074$; Figure~\ref{fig:sup_chp_genes}D).
-In turn, this results in an excess of non-synonymous polymorphism relative to neutral
-variation in regions of low diversity, as seen by the significantly elevated
-$\pi_0/\pi_4$ ($p < \num{1e-4}$; Figure~\ref{fig:genome_pi}C).
-This excess in non-synonymous polymorphism is also reflected in differences between
-the McDonald-Kreitman statistics between the two segment classes.
-Both metrics of $\alpha$ and NI indicate a reduction in the proportion of adaptive
+\revpoint{E}{12}\llabel{crenatus_pi_main}Also, the low-diversity segments of \bgla{} did not
+have low heterozygosity in the orthologous sequence of \textit{B. crenatus}, and diversity in
+the two species was only weakly correlated along the genome (Spearman's $\rho = 0.16$ in
+100\,kbp windows; Table~\ref{tab:sup_crenatus_pi}; see \nameref{sec:sup_crenatus_pi}).
+In contrast, coding polymorphism differs between the two diversity classes.
+Both synonymous and non-synonymous diversity are lower in low-diversity segments, but
+synonymous diversity is reduced more ($\approx60\%$; pooled $\pi_4 = 0.019$ vs.\ 0.048;
+Figure~\ref{fig:sup_chp_genes}E) than non-synonymous diversity ($\approx47\%$; pooled
+$\pi_0 = 0.0039$ vs.\ 0.0074; Figure~\ref{fig:sup_chp_genes}D), resulting in an excess
+of non-synonymous polymorphism in low-diversity segments (elevated $\pi_0/\pi_4$;
+$p < \num{1e-4}$; Figure~\ref{fig:genome_pi}C).
+Consistent with this excess, both $\alpha$ and NI indicate a lower proportion of adaptive
 substitutions in low-diversity segments (Figure~\ref{fig:genome_pi}D;
-Figure~\ref{fig:sup_chp_genes}H-J); however, given the lack of difference in the
-adaptive substitution rate, this reduction just reflect the excess of weakly deleterious
-polymorphism \comment{(reword? I feel like I am saying the same thing twice)}.
-Overall, these patterns reflect the reduced efficacy of purifying selection in 
-low-diversity regions of the \bgla{} genome, consistent with smaller local \Ne{}
-\comment{(too abrupt?)}.
-Below we propose that this reduction in local \Ne{} is the product of linked
-selection in regions of the genome exhibiting differences in recombination.
-We test this expectation of reduced local \Ne{} against patterns of linkage
-disequilibrium and recombination in the next two sections (see \nameref{sec:results_ld}
-and \nameref{sec:results_pi_rho}).
+Figure~\ref{fig:sup_chp_genes}H-J).
+Since $d_\text{N}$ does not differ between the segment classes, this reduction reflects
+an excess of weakly deleterious polymorphism rather than fewer adaptive substitutions.
+\revpoint{E}{7}Looking at divergence and polymorphism together, \dnds{} within
+normal-diversity segments decreased weakly with synonymous diversity scaled by divergence
+($\pi_4/d_4$; per-gene Spearman's $r_s = -0.067$, 95\% CI: $-0.092$ to $-0.043$;
+Figure~\ref{fig:sup_pi4_dnds}), but showed no relationship with $\pi_4/d_4$ in
+low-diversity segments ($r_s = -0.009$, 95\% CI: $-0.065$ to $0.048$).
+Overall, these patterns reflect a reduced efficacy of purifying selection in low-diversity
+regions of the \bgla{} genome, consistent with a smaller local \Ne{}.
+However, this reduction is seen in polymorphism but not in divergence from
+\textit{B. crenatus}, suggesting that it is recent or transient rather than a long-term
+reduction in \Ne{}.
+In the next two sections, we test whether this reduction in local \Ne{} is the product
+of linked selection, using patterns of linkage disequilibrium and recombination (see
+\nameref{sec:results_ld} and \nameref{sec:results_pi_rho}).
 
 % Genome-wide pi & repeat and gene density
 \begin{figure}[htbp]
@@ -976,14 +971,18 @@ similar estimates (pooled $\theta_\text{W}$: 0.0296, \Ne{}: \num{2.46e6}).
 Overall, these results are consistent with the large \Ne{} expected in these
 barnacles populations.
 
-\llabel{msmc_caveat}Additionally, we estimated \Ne{} through time using a coalescent-based
+Additionally, we estimated \Ne{} through time using a coalescent-based
 approach with \textsc{msmc2} \citep{dutheil_msmc_2020}. This estimate also placed
 the historical effective size of the population on the order of $10^{6}$ individuals
 (between $10^{6}$ and $10^{7}$ generations ago) (Figure~\ref{fig:sup_mcmc_ne});
-however, given our small sample size, the use of only within sample pairwise
-comparisons, and the known difficulty of calculating population sizes for hyper-diverse
-marine invertebrates \comment{add citations}, we were unable to obtain accurate \Ne{} estimates at more
-recent ($<10^{5}$ generations) timescales using \textsc{msmc2}.
+however, given our small sample size of six individuals and the use of only
+within-sample pairwise comparisons, we were unable to obtain accurate \Ne{} estimates
+at more recent ($<10^{5}$ generations) timescales using \textsc{msmc2}.
+\llabel{msmc_caveat}This limitation at recent times is consistent with the known
+difficulty of estimating population sizes in highly abundant and fecund marine species,
+in which reliable recent estimates require very large samples, and high variance in
+reproductive success violates the assumptions of the standard coalescent
+\citep{eldon_coalescent_2006,marandel_estimating_2019,delord_effective_2025}.
 Nevertheless, even these conservative estimates place \bgla{} among the
 largest known effective population sizes for any eukaryote, yet orders of
 magnitude below the census sizes observed in the field --- a disparity

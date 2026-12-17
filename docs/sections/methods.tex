@@ -556,7 +556,7 @@ analysis.
 The resulting alignments were processed with \textsc{ClipKIT}, trimming the
 alignment by codons (\texttt{-{}-codon}), and trimming sites above a gap threshold
 of 25\% (\texttt{-{}-mode gappy}; \texttt{-{}-gaps 0.25}).
-Alignments smaller than 100\,bp were also discarded, retaining sequences for \num{7374}
+Alignments smaller than 100\,bp were also discarded, retaining sequences for \num{8070}
 orthologs.
 
 The MK test and associated statistics were calculated using the \textsc{MKado}
@@ -567,26 +567,27 @@ non-synonymous and synonymous changes in divergence and polymorphism
 respectively), between ingroup and outgroup sequences.
 We ran \textsc{MKado} three times, each time calculating a different variant of
 the MK test.
-First, we calculated the standard MK test \citep{mcdonald_adaptive_1991} for all
-\num{7374} orthologs using the \textsc{MKado} \texttt{batch} command, calculating the
-per-gene proportion of non-synonymous sites fixed by selection ($\alpha$;
-\citealp{smith_adaptive_2002}), Neutrality Index (NI;~\citealp{rand_excess_1996})
+First, we calculated the standard MK test \citep{mcdonald_adaptive_1991} using the
+\textsc{MKado} \texttt{batch} command for the \num{7374} orthologs with nonzero counts
+in all four MK classes, calculating the per-gene proportion of non-synonymous sites fixed
+by selection ($\alpha$; \citealp{smith_adaptive_2002}), Neutrality Index (NI;~\citealp{rand_excess_1996})
 and Direction of Selection (DoS;~\citealp{stoletzki_estimation_2011}).
 Next, we calculated the asymptotic MK test (\texttt{-{}-asymptotic};
 \citealp{messer_frequent_2013}) to correct for the biases introduced by low
-frequency polymorphism, and estimating $\alpha_\text{asym}$ aggregated across
-all genes.
+frequency polymorphism, and estimating $\alpha_\text{asym}$ from counts pooled
+across all \num{8070} genes, with no per-gene filter.
 Lastly, we calculated the Tarone-Greenland weighted estimator
 ($\alpha_\text{TG}$;~\citealp{stoletzki_estimation_2011}) using
 \textsc{MKado}'s \texttt{-{}-alpha-tg}, which provides an unbiased estimator of
-genome-wide $\alpha$ when comparing across multiple genes.
+genome-wide $\alpha$ when comparing across multiple genes, also across all \num{8070}
+genes.
 
 \subsection*{Rates of adaptive and non-adaptive substitution}\label{sec:methods_dfe}
 
 \llabel{dfe_methods}To compare \bgla{} with other animals, we estimated $\alpha$ with
 the method of \citet{galtier_adaptive_2016}.
-We used the 7{,}994 genes of the MK alignments in which the alignment codons agreed
-with the genome annotation.
+We used the \num{7994} of the \num{8070} MK alignments in which the alignment codons
+agreed with the genome annotation.
 We counted the site frequency spectrum (SFS) per nucleotide position, in codons with
 all 12 haplotypes called, and we removed positions with more than two alleles.
 We classified each SNP as synonymous or non-synonymous in the most common codon of
@@ -856,7 +857,7 @@ We processed each chromosome separately, loading each as a \textsc{pg\_gpu}
 \texttt{HaplotypeMatrix} object.
 This matrix was then filtered to include only SNPs located in accessible regions
 without any missing genotypes (\texttt{HaplotypeMatrix.get\_subset};
-see filtering methods above:~\ref{sec:methods_genotypes}).
+see \nameref{sec:methods_genotypes}).
 We then calculated these three statistics over genomic windows using \textsc{pg\_gpu}'s
 \texttt{windowed\_analysis}, specifying 10\,kbp windows (\texttt{window\_size=10000}).
 To obtain pooled statistics that account for invariant sites, we ran using the

@@ -232,23 +232,14 @@
 \begin{figure}[ht]
     \centering
     \captionsetup{width=1.0\linewidth}
-    \begin{minipage}[t]{0.495\textwidth}
-        \raggedright\textbf{A}\\
-        \includegraphics[width=\linewidth]{figures/sups_pi_comparisons.pdf}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.495\textwidth}
-        \raggedright\textbf{B}\\
-        \includegraphics[width=\linewidth]{figures/sups_pi4_comparisons.pdf}
-    \end{minipage}
+    \includegraphics[width=\textwidth]{figures/sups_pi_comparisons.pdf}
     \supfigurecaption{\textbf{Comparing nucleotide diversity ($\pi$) between
         barnacles and biological model systems.}
         (\textbf{A}) Average $\pi$ in 10\,kbp windows between the
-        Oregon Pacific acorn barnacle (\balgla{}; \texttt{BalGla}),
-        Sub-Saharan populations of the fruit fly (\textit{Drosophila melanogaster};
-            \texttt{DroMel}),
-        malaria mosquitoes from the Central African Republic (\textit{Anopheles
-            gambiae}; \texttt{AnoGam}),
-        and human populations of Yoruba ancestry (\textit{Homo sapiens}; \texttt{HomSap}).
+        Oregon Pacific acorn barnacle (\balgla{}),
+        Sub-Saharan populations of the fruit fly (\textit{Drosophila melanogaster}),
+        malaria mosquitoes from the Central African Republic (\textit{Anopheles gambiae}),
+        and human populations of Yoruba ancestry (\textit{Homo sapiens}).
         (\textbf{B}) $\pi$ at 4-fold degenerate sites ($\pi_{4}$) in the same four samples,
         in 1\,Mbp windows with at least \num{1000} 4-fold degenerate sites.
         The top axis gives the number of accessible sites (A) or of 4-fold degenerate
@@ -341,6 +332,30 @@
             Both $\alpha_\text{TG}$ and $\alpha_\text{asym}$ are weighted estimators
             and do not report per-gene values.}
     \label{fig:sup_chp_genes}
+\end{figure}
+
+% Correlation between synonymous diversity and divergence (dN/dS)
+\begin{figure}[ht]
+    \centering
+    \captionsetup{width=1.0\linewidth}
+    \includegraphics[width=0.9\textwidth]{figures/sups_pi4_dNdS.pdf}
+    \caption{\textbf{Synonymous diversity and divergence in normal- and low-diversity regions.}
+        Each panel shows \dnds{} against $\pi_4/d_4$ for the genes in normal-
+        (left; $n = \num{6217}$) and low-diversity (right; $n = \num{1378}$) regions.
+        The X-axis denotes diversity at 4-fold degenerate sites ($\pi_4$), divided by the
+        mean divergence between \bgla{} and \textit{B.~crenatus} ($d_4$) to remove
+        differences in mutation rate between genes.
+        The Y-axis shows \dnds{}, re-estimated as the net divergence ($d_\text{XY} - \pi/2$),
+        with $d_\text{XY}$ as the mean haplotype-to-outgroup distance, to account for polymorphism
+        in \bgla{}.
+        Hexagons show the number of genes in each part of the plot.
+        Diamonds show pooled \dnds{} (summed nonsynonymous over summed synonymous divergence)
+        for ten equal-sized bins of genes ordered by $\pi_4/d_4$. Error bars are 95\%
+        confidence intervals from \num{1000} bootstrap resamples of the genes in each bin.
+        Spearman's $r_s$ is given per gene and across the ten bins.
+        Since nearby genes share linked selection, 95\% confidence
+        intervals come from \num{1000} bootstrap resamples of 1\,Mbp genome blocks.}
+\label{fig:sup_pi4_dnds}
 \end{figure}
 
 % Decay of LD with distance
