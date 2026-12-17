@@ -54,7 +54,6 @@ revealed this assembly 94.96\% complete (with 19.64\% duplicates) against the
 
 \subsubsection*{Identifying contamination}
 
-% TODO: @Scott, please verify this.
 We screened the \textit{B. crenatus} contig-level assembly for contamination using
 \textsc{MMseqs2} release \texttt{15\-6f452} \citep{steinegger_mmseqs2_2017}.
 After indexing the assembly, taxonomic assignment was done for each contig.
@@ -159,6 +158,83 @@ While this is $\approx$ \num{5000} fewer protein-coding genes than those annotat
 \textit{B. glandula}, this annotation was still 82.63\% gene-complete, with 9.67\%
 duplicates, when compared to the \texttt{arthropoda\_odb10} reference ortholog set
 using \textsc{compleasm} \texttt{protein}.
+
+\subsection*{Diversity in the orthologous sequence of \textit{B. crenatus}}\label{sec:sup_crenatus_pi}
+
+\llabel{crenatus_pi_methods}To compare the diversity of \bgla{} and
+\textit{B. crenatus} along the genome, we measured both at the same aligned sites.
+We aligned the PacBio HiFi reads of the individual that gave the
+\textit{B. crenatus} assembly to that assembly with \textsc{minimap2}
+(\texttt{-x map-hifi}; mean depth 32$\times$), and called genotypes at all sites with
+\textsc{bcftools} \texttt{mpileup} and \texttt{call}.
+A site of \textit{B. crenatus} was callable if it had a quality of at least 30, a
+depth of at least 10 reads and a genotype quality of at least 30, and was not an indel,
+within 3\,bp of an indel, or in an annotated repeat.
+We took the alignment of the two species from the \textsc{cactus} alignment, as described
+for the ancestral state (see \nameref{sec:methods_gbgc}), and joined the aligned positions into
+collinear chains.
+A chain is a series of \bgla{} positions, each aligned to exactly one
+\textit{B. crenatus} base, on one \textit{B. crenatus} scaffold, in which
+consecutive aligned positions are at most 10\,kbp apart in both genomes.
+We used a site if it was in a chain that spans at least 100\,kbp of the \bgla{}
+genome, was accessible with all six genotypes in \bgla{}, and was callable in
+\textit{B. crenatus}.
+At these sites, we calculated $\pi$ of the six \bgla{} individuals, the proportion
+of heterozygous sites in the \textit{B. crenatus} individual, and the proportion of
+sites at which the two assemblies differ.
+We used 100\,kbp windows, and the 1\,Mbp windows of the recombination analysis (see
+\nameref{sec:methods_ld}), and kept the windows in which at least 5\% of the sites
+were used.
+We removed the effect of divergence with a partial Spearman correlation.
+For the low-diversity segments, we compared the values of each species with those of
+the normal-diversity segments of the same chromosomes.
+Confidence intervals came from resamples of 5\,Mbp blocks for the correlations
+(\num{2000} resamples) and of 1\,Mbp blocks for the comparison of segments
+(\num{1000} resamples).
+The results were the same when consecutive aligned positions could be up to 50\,kbp
+apart.
+
+\subsubsection*{Results}
+
+\llabel{crenatus_pi_results}If the same regions have low recombination
+in related species, linked selection is expected to reduce diversity in the same
+regions of their genomes.
+To test this, we compared $\pi$ in \bgla{} with the heterozygosity of the individual
+that gave the \textit{B. crenatus} assembly, at the same aligned sites.
+The alignment of the two genomes is sparse, but it is collinear over long distances:
+80\% of the aligned sequence was in collinear chains that span at least 100\,kbp of the
+\bgla{} genome.
+In these chains, 98.7\,Mbp were outside repeats and had genotypes in both species.
+At these sites, $\pi$ was 0.026 in \bgla{}, the heterozygosity of the
+\textit{B. crenatus} individual was 0.015, and the two assemblies differed at 19\% of
+the sites.
+Diversity in the two species was positively but weakly correlated, in 100\,kbp windows
+(Spearman's $\rho$: 0.16; 95\% CI: 0.09--0.22; \num{4675} windows) and in 1\,Mbp
+windows (0.13; 0.02--0.24; 645 windows).
+The correlation did not change when we removed the effect of the divergence between
+the two assemblies (100\,kbp: 0.15, 0.08--0.22; 1\,Mbp: 0.13, 0.02--0.23), so
+variation in the mutation rate along the genome does not explain it.
+In the 1\,Mbp windows, $4N_{e}r$ of \bgla{} was correlated with $\pi$ of \bgla{} at
+these sites (0.58; 0.48--0.66), but not with the heterozygosity of
+\textit{B. crenatus} ($-0.09$; $-0.20$--0.02).
+
+The low-diversity segments of \bgla{} did not have low diversity in
+\textit{B. crenatus} (Table~\ref{tab:sup_crenatus_pi}).
+In these segments, $\pi$ of \bgla{} was 43\% of its value in the normal-diversity
+segments of the same chromosomes (95\% CI: 40--45\%), and the heterozygosity of
+\textit{B. crenatus} at the same sites was 96\% of its value (89--102\%).
+Most of the low-diversity segments are near the center of a chromosome.
+In the segments with a midpoint in the central half of their chromosome, $\pi$ of
+\bgla{} was 41\% of the value in normal-diversity segments (39--44\%), and the
+heterozygosity of \textit{B. crenatus} was 100\% (94--106\%).
+Thus, the regions of low diversity in the center of the \bgla{} chromosomes are not
+regions of low diversity in \textit{B. crenatus}.
+Either these regions became regions of low recombination in the \bgla{} lineage, or
+the orthologous sequence is not in the same position on the chromosomes of
+\textit{B. crenatus}; the \textit{B. crenatus} assembly is not at the chromosome level,
+so we cannot separate the two.
+These comparisons use the sequence that aligns between the two species, which
+excludes most of the repeat-rich sequence in the center of the low-diversity segments.
 
 \subsection*{Processing annotations of published barnacle assemblies}\label{sec:sup_methods_barnacle_rna}
 
@@ -269,6 +345,14 @@ accessible sites in the window.
 For comparing average $\pi$ across species, we removed any window with less than 10\%
 of available sites.
 
+We also calculated $\pi$ at 4-fold degenerate sites ($\pi_{4}$), using the same samples,
+genotypes and filters.
+We identified the 4-fold degenerate sites from the FlyBase release 5 gene models (UCSC
+dm3 \texttt{ensGene} table; see \nameref{sec:sup_pi4_sites}).
+We calculated $\pi_{4}$ with \textsc{pg\_gpu} in 1\,Mbp non-overlapping windows, as the
+summed pairwise diversity divided by the number of accessible 4-fold degenerate sites,
+and removed the windows with fewer than \num{1000} accessible 4-fold degenerate sites.
+
 \subsubsection*{\textit{Anopheles gambiae}}
 
 Comparing against another highly diverse invertebrate, we obtained genotypes from phase 3 of
@@ -282,6 +366,14 @@ We then used \textsc{pg\_gpu}'s windowed statistics (\texttt{windowed\_analysis}
 $\pi$ (\texttt{statistics=["pi"]}) in non-overlapping 10\,kbp windows (\texttt{window\_size=10000},
 \texttt{step\_size=10000}), accounting for the presence of masked sites (\texttt{span\_normalize=True}).
 For comparing average $\pi$, windows with less than 10\% of available sites were removed.
+
+We also calculated $\pi$ at 4-fold degenerate sites ($\pi_{4}$), using the same samples,
+genotypes and accessibility mask, including the removal of inversions.
+We identified the 4-fold degenerate sites from the AgamP4 annotation (see
+\nameref{sec:sup_pi4_sites}).
+We calculated $\pi_{4}$ with \textsc{pg\_gpu} in 1\,Mbp non-overlapping windows, as the
+summed pairwise diversity divided by the number of accessible 4-fold degenerate sites,
+and removed the windows with fewer than \num{1000} accessible 4-fold degenerate sites.
 
 \subsubsection*{\textit{Homo sapiens}}
 
@@ -300,103 +392,26 @@ Then, we calculated $\pi$ in 10\,kbp non-overlapping windows using \textsc{pg\_g
 analysis.
 For comparing average $\pi$ across species, windows with less than 10\% of available sites were removed.
 
-\subsubsection*{Diversity at 4-fold degenerate sites}
+We also calculated $\pi$ at 4-fold degenerate sites ($\pi_{4}$), using the same YRI
+samples and GIAB accessibility mask.
+We identified the 4-fold degenerate sites from the Ensembl release 113 annotation of
+GRCh38 (see \nameref{sec:sup_pi4_sites}).
+We calculated $\pi_{4}$ with \textsc{pg\_gpu} in 1\,Mbp non-overlapping windows, as the
+summed pairwise diversity divided by the number of accessible 4-fold degenerate sites,
+and removed the windows with fewer than \num{1000} accessible 4-fold degenerate sites.
+
+\subsubsection*{Diversity at 4-fold degenerate sites}\label{sec:sup_pi4_sites}
 
 We also compared the four species at 4-fold degenerate sites, where diversity is closest
 to neutral.
-For each of the three model species, we used the samples, genotypes and accessibility
-masks described above, and kept only the 4-fold degenerate sites.
-We identified these sites from the reference sequence and the gene annotation of each
-species: the FlyBase release 5 gene models for \textit{D. melanogaster} (UCSC dm3
-\texttt{ensGene} table), the AgamP4 annotation for \textit{An. gambiae}, and the Ensembl
-release 113 annotation of GRCh38 for \textit{H. sapiens}.
+For each of the three model species, we identified these sites from the reference
+sequence and the gene annotation of the species (see above).
 A site was 4-fold degenerate if it was the third base of a codon in which any base at
 that position gives the same amino acid.
 We used the coding transcripts with a complete open reading frame (a start codon, a stop
 codon, and no internal stop codon), and removed the sites to which overlapping
 transcripts gave a different degeneracy.
-For \bgla{}, we used the 4-fold degenerate sites described in the main text.
-We calculated $\pi$ at these sites ($\pi_{4}$) with \textsc{pg\_gpu} in 1\,Mbp
-non-overlapping windows, as the summed pairwise diversity divided by the number of
-accessible 4-fold degenerate sites, and removed the windows with fewer than \num{1000}
-such sites.
-
-
-\subsection*{Diversity in the orthologous sequence of \textit{B. crenatus}}\label{sec:sup_crenatus_pi}
-
-\subsubsection*{Methods}
-
-\llabel{crenatus_pi_methods}To compare the diversity of \bgla{} and
-\textit{B. crenatus} along the genome, we measured both at the same aligned sites.
-We aligned the PacBio HiFi reads of the individual that gave the
-\textit{B. crenatus} assembly to that assembly with \textsc{minimap2}
-(\texttt{-x map-hifi}; mean depth 32$\times$), and called genotypes at all sites with
-\textsc{bcftools} \texttt{mpileup} and \texttt{call}.
-A site of \textit{B. crenatus} was callable if it had a quality of at least 30, a
-depth of at least 10 reads and a genotype quality of at least 30, and was not an indel,
-within 3\,bp of an indel, or in an annotated repeat.
-We took the alignment of the two species from the \textsc{cactus} alignment, as described
-for the ancestral state (see \nameref{sec:methods_gbgc}), and joined the aligned positions into
-collinear chains.
-A chain is a series of \bgla{} positions, each aligned to exactly one
-\textit{B. crenatus} base, on one \textit{B. crenatus} scaffold, in which
-consecutive aligned positions are at most 10\,kbp apart in both genomes.
-We used a site if it was in a chain that spans at least 100\,kbp of the \bgla{}
-genome, was accessible with all six genotypes in \bgla{}, and was callable in
-\textit{B. crenatus}.
-At these sites, we calculated $\pi$ of the six \bgla{} individuals, the proportion
-of heterozygous sites in the \textit{B. crenatus} individual, and the proportion of
-sites at which the two assemblies differ.
-We used 100\,kbp windows, and the 1\,Mbp windows of the recombination analysis (see
-\nameref{sec:methods_ld}), and kept the windows in which at least 5\% of the sites
-were used.
-We removed the effect of divergence with a partial Spearman correlation.
-For the low-diversity segments, we compared the values of each species with those of
-the normal-diversity segments of the same chromosomes.
-Confidence intervals came from resamples of 5\,Mbp blocks for the correlations
-(\num{2000} resamples) and of 1\,Mbp blocks for the comparison of segments
-(\num{1000} resamples).
-The results were the same when consecutive aligned positions could be up to 50\,kbp
-apart.
-
-\subsubsection*{Results}
-
-\llabel{crenatus_pi_results}If the same regions have low recombination
-in related species, linked selection is expected to reduce diversity in the same
-regions of their genomes.
-To test this, we compared $\pi$ in \bgla{} with the heterozygosity of the individual
-that gave the \textit{B. crenatus} assembly, at the same aligned sites.
-The alignment of the two genomes is sparse, but it is collinear over long distances:
-80\% of the aligned sequence was in collinear chains that span at least 100\,kbp of the
-\bgla{} genome.
-In these chains, 98.7\,Mbp were outside repeats and had genotypes in both species.
-At these sites, $\pi$ was 0.026 in \bgla{}, the heterozygosity of the
-\textit{B. crenatus} individual was 0.015, and the two assemblies differed at 19\% of
-the sites.
-Diversity in the two species was positively but weakly correlated, in 100\,kbp windows
-(Spearman's $\rho$: 0.16; 95\% CI: 0.09--0.22; \num{4675} windows) and in 1\,Mbp
-windows (0.13; 0.02--0.24; 645 windows).
-The correlation did not change when we removed the effect of the divergence between
-the two assemblies (100\,kbp: 0.15, 0.08--0.22; 1\,Mbp: 0.13, 0.02--0.23), so
-variation in the mutation rate along the genome does not explain it.
-In the 1\,Mbp windows, $4N_{e}r$ of \bgla{} was correlated with $\pi$ of \bgla{} at
-these sites (0.58; 0.48--0.66), but not with the heterozygosity of
-\textit{B. crenatus} ($-0.09$; $-0.20$--0.02).
-
-The low-diversity segments of \bgla{} did not have low diversity in
-\textit{B. crenatus} (Table~\ref{tab:sup_crenatus_pi}).
-In these segments, $\pi$ of \bgla{} was 43\% of its value in the normal-diversity
-segments of the same chromosomes (95\% CI: 40--45\%), and the heterozygosity of
-\textit{B. crenatus} at the same sites was 96\% of its value (89--102\%).
-Most of the low-diversity segments are near the center of a chromosome.
-In the segments with a midpoint in the central half of their chromosome, $\pi$ of
-\bgla{} was 41\% of the value in normal-diversity segments (39--44\%), and the
-heterozygosity of \textit{B. crenatus} was 100\% (94--106\%).
-Thus, the regions of low diversity in the center of the \bgla{} chromosomes are not
-regions of low diversity in \textit{B. crenatus}.
-Either these regions became regions of low recombination in the \bgla{} lineage, or
-the orthologous sequence is not in the same position on the chromosomes of
-\textit{B. crenatus}; the \textit{B. crenatus} assembly is not at the chromosome level,
-so we cannot separate the two.
-These comparisons use the sequence that aligns between the two species, which
-excludes most of the repeat-rich sequence in the center of the low-diversity segments.
+For \bgla{}, we used the 4-fold degenerate sites described in the main text, and
+calculated $\pi_{4}$ in the same way as for the other three species: in 1\,Mbp
+non-overlapping windows, removing the windows with fewer than \num{1000} accessible
+4-fold degenerate sites.
