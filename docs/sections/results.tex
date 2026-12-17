@@ -238,8 +238,9 @@ Specifically, we used polymorphism data derived from a population panel of six \
 individuals from the central Oregon coast (see \nameref{sec:results_popgen}), comparing
 those against the orthologous coding sequences in the \textit{B. crenatus} outgroup.
 After removing alignments shorter than 100\,bp and those containing premature stop
-codons and/or frameshift mutations, we calculated the MK test for \num{7374} orthologous
-sequences between \bgla{} and \textit{B. crenatus}.
+codons and/or frameshift mutations, we retained \num{8070} orthologous sequences between \bgla{} and \textit{B. crenatus}.
+We calculated the per-gene MK test for the \num{7374} of these with nonzero counts in all
+four MK classes (non-synonymous and synonymous divergence and polymorphism).
 
 Four hundred and forty-four (444, 6.02\%) of these orthologs showed a significant
 deviation from the expected proportion of non-synonymous and synonymous substitutions
@@ -270,8 +271,8 @@ Secondly, we calculated $\alpha$ using the asymptotic MK test ($\alpha_\text{asy
 which corrects for the presence of weakly deleterious non-synonymous polymorphisms
 present at low frequency in the population \citep{messer_frequent_2013} which might
 obscure the signal of positive selection.
-\llabel{alpha_comparison_results}We found a mean $\alpha_\text{asym}$ of 0.610 ($95\%$ CI: 0.610--0.622)\comment{[Check this
-CI: the estimate is on its lower bound.]}, a
+\llabel{alpha_comparison_results}Pooling counts across all \num{8070} genes, we found an
+$\alpha_\text{asym}$ of 0.616 ($95\%$ CI: 0.610--0.622), a
 proportion similar to that observed in \textit{Drosophila} ($\alpha_\text{asym} = 0.57$)
 and larger than that in humans ($\alpha_\text{asym} = 0.13$; \citealp{haller_asymptoticmk_2017,messer_frequent_2013}).
 Regardless of the metric used, both $\alpha_\text{TG}$ and $\alpha_\text{asym}$ agree
@@ -286,9 +287,7 @@ To separate the two components, we divided \dnds{} into a rate of adaptive subst
 ($\omega_{na} = (1-\alpha) \cdot$\dnds{}), following \citet{galtier_adaptive_2016}.
 For this, we fitted a distribution of fitness effects (DFE) of non-synonymous mutations
 to the site frequency spectra and the divergence counts from the same alignments
-(see \nameref{sec:methods_dfe}).\comment{[This analysis uses the 7{,}994 genes of the
-current MK alignments, and the MK results above use 7{,}374. Reconcile when the MK numbers
-are updated.]}
+(see \nameref{sec:methods_dfe}).
 This gave $\alpha = 0.66$ (95\% CI: 0.65--0.67), $\omega_{a} = 0.143$ (0.140--0.147)
 and $\omega_{na} = 0.073$ (0.070--0.076), at a synonymous diversity ($\pi_S$) of 0.042.
 
