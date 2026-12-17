@@ -702,27 +702,28 @@ of maintaining polymorphism (e.g., intertidal zonation like that of Mpi).
 I ask this simply out of curiosity.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: reply only; the reviewer asks out of curiosity and requests no analyses.
-    The Results text on this gene is unchanged since the original submission.
-    \texttt{\textbackslash revref} \revref
-  \item The gene: homolog of tubulin $\alpha$-1C chain-like, NI $= 18.54$, differentially
-    expressed under osmotic stress in barnacles \citep{chandramouli_transcriptome_2015}.
-  \item The reviewer's analogy fits our framing: the Introduction already describes the
-    balanced \textit{Mpi} polymorphism across intertidal microhabitats in
-    \textit{S. balanoides} and genome-wide spatially varying selection
-    \citep{schmidt_environmental_2000,nunez_footprints_2020,nunez_tides_2021}.
-    \texttt{intro\_mpi} \llname{intro_mpi}
-  \item Limits to state: six individuals from one site cannot test spatial or
-    tidal-height structure at this locus; a single outlier among \num{7374} genes.
-  \item Possible technical caveat to consider: tubulins form multigene families, so
-    mismapped reads from paralogs could inflate apparent polymorphism (check copy number
-    and mapping quality at this locus before speculating further).
-  \item Could note it as a candidate for future range-wide or microhabitat sampling
-    (links to R2.6, future work).
-\end{itemize}}}
-
+\reply{We thank the reviewer for this question.
+We agree that a gene linked to osmotic stress that shows a large excess of
+polymorphism (NI = 18.54) is a good candidate for balancing selection, possibly
+maintained by intertidal zonation, as for \textit{Mpi} in \textit{S. balanoides}
+\llname{intro_mpi}.
+However, our data limit how far we can interpret this locus \revref.
+In addition to our small sample size, all six individuals come from the same
+location and approximately the same tidal height, so we do not sample the range of
+intertidal environments that could maintain polymorphism at this locus.
+Moreover, tubulins form multigene families, and our genotype filters (for depth,
+mapping, and genotype quality) might not exclude all reads from collapsed paralogs,
+which could inflate the apparent polymorphism at this gene.
+Although, if we look at the kept variants for the gene they all have depths close to
+the genome-wide median:
+per-site depth $308\text{--}528\times$ (mean $407\times$) against the genome-wide
+accessible site median: $315\times$.
+For these reasons, we prefer not to speculate further about this gene or its
+relationship with intertidal zonation.
+We are, however, very interested in this question.
+As mentioned in our reply to Reviewer 2, point 6, we are working on a study of genetic
+variation in \bgla{} with broader spatial sampling, in which we can test for this
+process directly.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \reviewersection{2}
