@@ -696,7 +696,7 @@ of low genetic diversity, often located at the center of the chromosomes
 \revpoint{E}{10}We implemented a changepoint analysis to explore these regions further, classifying
 distinct segments of the genome as containing ``normal'' and ``low'' $\pi$.
 This analysis subdivided the 15 largest chromosomes into 93 total segments (see
-methods for the exclusion of chromosome 16 \comment{add reference}).
+\nameref{sec:methods_segments} for details on the exclusion of chromosome 16).
 Sixty-four segments, spanning 632.3\,Mbp (76.0\%) of this 15 chromosome subset of the
 assembly, were classified as having normal levels of diversity (pooled $\pi = 0.0278$,
 $1.13 \times$ the genome-wide pooled average).
@@ -714,25 +714,25 @@ and repeats.
 Genomic segments with low diversity are less gene dense, showing a mean proportion of 0.0229
 ($\pm 0.0074$) bases annotated as CDS, significantly lower than the 0.0304 ($\pm 0.0068$) mean
 observed in normal-diversity segments ($p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}B).
-\llabel{low_segments_repeats}Low diversity regions are also significantly more repeat rich, showing a mean proportion of
-0.666 ($\pm 0.073$) bases annotated as repeats (normal-segment mean repeat proportion =
-$0.577 \pm 0.054$; $p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}C).
+\llabel{low_segments_repeats}Low diversity regions are also significantly more repeat rich,
+showing a mean proportion of 0.666 ($\pm 0.073$) bases annotated as repeats (normal-segment
+mean repeat proportion = $0.577 \pm 0.054$; $p < \num{1e-4}$; Figure~\ref{fig:sup_chp_comp}C).
 
-\llabel{segments_weak_selection}We proceeded to explore the possible cause of these regions of low diversity by comparing
-the patterns of divergence and polymorphism in protein-coding genes located in these
-genomic segments.
+\llabel{segments_weak_selection}We proceeded to explore the possible cause of these regions
+of low diversity by comparing the patterns of divergence and polymorphism in protein-coding
+genes located in these genomic segments.
 Genes located in low and normal diversity regions exhibit no difference in their neutral
 substitution rate (as calculated by synonymous divergence, $d_\text{S}$) when compared to
 \textit{B. crenatus} ($p = 0.6$; Figure~\ref{fig:genome_pi}B).
-\revpoint{E}{7}No difference is observed for either the rate of non-synonymous divergence ($d_\text{N}$)
-or their ratio, \dnds{} (Figure~\ref{fig:sup_chp_genes}A-C), or in the relationship between
-divergence and recombination, which we discuss below (see: \nameref{sec:results_pi_rho}).
+\llabel{segments_dnds_results}No difference is observed for either the rate of non-synonymous divergence
+($d_\text{N}$) or their ratio, \dnds{} (Figure~\ref{fig:sup_chp_genes}A-C), or in the relationship
+between divergence and recombination, which we discuss below (see: \nameref{sec:results_pi_rho}).
 These substitution rate results suggest that the difference in diversity between the two
 segment classes is not the product of differences in the mutation rate.
-\revpoint{E}{12}\llabel{crenatus_pi_main}Also, the low-diversity segments of \bgla{} did not have low heterozygosity in
-the orthologous sequence of \textit{B. crenatus}, and diversity in the two species
-was only weakly correlated along the genome (Spearman's $\rho = 0.16$ in 100\,kbp
-windows; Table~\ref{tab:sup_crenatus_pi}; see \nameref{sec:sup_crenatus_pi}).
+\revpoint{E}{12}\llabel{crenatus_pi_main}Also, the low-diversity segments of \bgla{} did not
+have low heterozygosity in the orthologous sequence of \textit{B. crenatus}, and diversity in
+the two species was only weakly correlated along the genome (Spearman's $\rho = 0.16$ in
+100\,kbp windows; Table~\ref{tab:sup_crenatus_pi}; see \nameref{sec:sup_crenatus_pi}).
 Exploring further, we do observe differences in the distribution of coding polymorphism
 between the two diversity classes.
 As expected, both synonymous and non-synonymous polymorphism (in the form of $\pi_4$ and
@@ -754,9 +754,18 @@ substitutions in low-diversity segments (Figure~\ref{fig:genome_pi}D;
 Figure~\ref{fig:sup_chp_genes}H-J); however, given the lack of difference in the
 adaptive substitution rate, this reduction just reflect the excess of weakly deleterious
 polymorphism \comment{(reword? I feel like I am saying the same thing twice)}.
-Overall, these patterns reflect the reduced efficacy of purifying selection in 
-low-diversity regions of the \bgla{} genome, consistent with smaller local \Ne{}
-\comment{(too abrupt?)}.
+\revpoint{E}{7}Looking at divergence and polymorphism together, \dnds{} within normal-diversity
+segments decreased weakly with synonymous diversity scaled by divergence ($\pi_4/d_4$; per-gene
+Spearman's $r_s = -0.067$, 95\% CI: $-0.092\text{--}0.043$; Figure~\ref{fig:sup_pi4_dnds}).
+In contrast, \dnds{} showed no relationship with $\pi_4/d_4$ in low-diversity segments
+(per-gene $r_s = -0.009$, 95\% CI: $-0.065\text{--}0.048$), and despite having less than half the
+synonymous diversity, genes in these segments had the same $d_\text{N}$ as genes in normal-diversity
+segments and no higher \dnds{}.
+Overall, these patterns reflect a reduced efficacy of purifying selection in low-diversity
+regions of the \bgla{} genome, consistent with a smaller local \Ne{}.
+However, this reduction is seen in polymorphism but not in divergence from
+\textit{B. crenatus}, suggesting that it is recent or transient rather than a long-term
+reduction in \Ne{}.
 Below we propose that this reduction in local \Ne{} is the product of linked
 selection in regions of the genome exhibiting differences in recombination.
 We test this expectation of reduced local \Ne{} against patterns of linkage

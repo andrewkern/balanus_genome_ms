@@ -856,7 +856,7 @@ We processed each chromosome separately, loading each as a \textsc{pg\_gpu}
 \texttt{HaplotypeMatrix} object.
 This matrix was then filtered to include only SNPs located in accessible regions
 without any missing genotypes (\texttt{HaplotypeMatrix.get\_subset};
-see filtering methods above:~\ref{sec:methods_genotypes}).
+see \nameref{sec:methods_genotypes}).
 We then calculated these three statistics over genomic windows using \textsc{pg\_gpu}'s
 \texttt{windowed\_analysis}, specifying 10\,kbp windows (\texttt{window\_size=10000}).
 To obtain pooled statistics that account for invariant sites, we ran using the
