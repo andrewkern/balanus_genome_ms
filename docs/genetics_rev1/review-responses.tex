@@ -58,7 +58,9 @@ TODO
         invariant sites with QUAL $<30$; inflated $\approx2\times$
       \item all recomputed with \textsc{pg\_gpu}, incl.\ derived \Ne{}
       \item genome-wide $\pi$ 0.0245 (was $>5\%$); neutral $\pi_4 = 0.0431$
-      \item $\pi_4$ now the headline measure \revreffull{E}{4}
+      \item $\pi_4$ now the headline measure \revreffull{E}{4}; also compared
+        with \textit{Drosophila}, \textit{Anopheles} and humans (new panel B of
+        Figure~\ref{fig:sup_pi_comp})
       \item conclusion of extreme diversity unchanged
     \end{itemize}
   \item Literature context: Introduction on marine invertebrates and comparative studies
@@ -84,6 +86,19 @@ TODO
     low-recombination segments \llname{rec_te_disc}; Discussion rewritten, adaptive role
     one of three speculative scenarios \revreffull{E}{3}, \revreffull{1}{2}
   \item Hill--Robertson interference framing in the Introduction \revreffull{E}{8}
+  \item New per-gene \dnds{} vs.\ $\pi_4/d_4$: weak negative in normal-diversity
+    segments, none in low-diversity segments; reduced efficacy seen in polymorphism, not
+    divergence (new Figure~\ref{fig:sup_pi4_dnds}) \revreffull{E}{7}
+  \item New \textit{B. crenatus} diversity at aligned sites: weakly correlated with
+    \bgla{}; low-diversity segments of \bgla{} not low in \textit{B. crenatus} (new
+    Table~\ref{tab:sup_crenatus_pi}, new supplementary section) \revreffull{E}{12}
+  \item \textsc{msmc2} caveat now cited (sample size; fecund marine species, Kingman
+    assumptions) \llname{msmc_caveat}, \revreffull{2}{5}
+  \item MK gene sets stated explicitly: \num{8070} genes for the pooled
+    $\alpha_\text{asym}$ and $\alpha_\text{TG}$, \num{7374} with nonzero counts in all
+    four MK classes for per-gene tests, NI and GO; $\alpha_\text{asym}$ corrected to
+    0.616 (was given as 0.610; CI 0.610--0.622 unchanged)
+    \llname{alpha_comparison_results}
   \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
     $\mu$ \revreffull{E}{11}
   \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
@@ -135,11 +150,14 @@ additional analyses and a major revision to the text.
     directly (LD decay \llname{ld_decay_results}; $\pi$ rises with $4N_er$, divergence
     does not \llname{pi_rho_results}); low-diversity segments with weaker selection
     \revreffull{E}{10}; purifying vs.\ background selection terminology \revreffull{E}{2};
-    sweepstakes reproduction and \Ne{} \revreffull{2}{5}.
+    sweepstakes reproduction and \Ne{} \revreffull{2}{5}; \dnds{} vs.\ synonymous
+    diversity \revreffull{E}{7}; $\alpha$ rises with $4N_er$ (Table~\ref{tab:sup_dfe_rho}).
   \item (3) Additional analyses: LD and $4N_er$; diversity segmentation; $\pi_0$ vs.\
     $\pi_4$; comparative figure; Nc$'$ and GC3s vs.\ intron GC \revreffull{1}{3};
-    expression-based preferred codons and Fop \revreffull{2}{3}; TE divergence landscape
-    \revreffull{E}{3}.
+    expression-based preferred codons and Fop \revreffull{2}{3}; gBGC from the SFS
+    \llname{gbgc_results}; TE divergence landscape and TE length \revreffull{E}{3};
+    DFE-based $\omega_a$/$\omega_{na}$ \revreffull{E}{1}; \textit{B. crenatus}
+    diversity \revreffull{E}{12}; \dnds{} vs.\ $\pi_4/d_4$ \revreffull{E}{7}.
   \item Also disclose here or in E.4: $\pi$ and $\theta_\text{W}$ recomputed (original
     genome-wide $\pi > 5\%$ was inflated by \textsc{pixy}; now 0.0245, $\pi_4 = 0.0431$)
     \revreffull{E}{4}.
@@ -303,7 +321,10 @@ and MK tests.
     or $\approx1.2\times10^{6}$ from 4-fold sites with the sea star $\mu$.
     \texttt{\textbackslash revreffull\{E\}\{11\}} \revreffull{E}{11};
     \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
-  \item 4-fold $\pi$ as the headline diversity: see E.4.
+  \item 4-fold $\pi$ as the headline diversity: see E.4. $\pi_4$ also compared with
+    \textit{Drosophila} (0.0159), \textit{An. gambiae} (0.0223) and humans (0.00107) in
+    1\,Mbp windows; \bgla{} 0.0431 (new panel B of Figure~\ref{fig:sup_pi_comp}).
+    \texttt{pi4\_species\_results} \llname{pi4_species_results}
   \item DFE panels now described in the Results: $\alpha = 0.66$ close to the value its
     $\pi_S$ predicts (0.74; PI 0.37--1); with Galtier's ratio of sites, $\omega_a$ (0.118)
     and $\omega_{na}$ (0.060) inside their intervals, \dnds{} (0.178) just above;
@@ -412,12 +433,17 @@ divergence indicative of weaker selection in such regions?
     \texttt{disc\_linked\_selection} \llname{disc_linked_selection}
   \item Not shown: whether these are centromeres. No centromere annotation; say so, and
     note that the reduced recombination is at least consistent with it.
+  \item Polymorphism vs.\ divergence: the reduced efficacy is seen in polymorphism but
+    not in divergence (same $d_N$, \dnds{}; no \dnds{}--$\pi_4/d_4$ relationship), so the
+    reduction in local \Ne{} is recent or transient (Figure~\ref{fig:sup_pi4_dnds}).
+    Cross-reference E.7 \revreffull{E}{7}.
+  \item Not shared with \textit{B. crenatus}: the central low-diversity segments are not
+    low in \textit{B. crenatus} (100\% of normal), so either low recombination arose in
+    the \bgla{} lineage or the sequence is elsewhere in \textit{B. crenatus}.
+    Cross-reference E.12 \revreffull{E}{12}.
   \item Check: the mean or median length of a single low-diversity segment is not given
     ($199.2/29 \approx 6.9$\,Mbp on average); that is the most direct answer to
-    ``physical scale''. Also, results.tex still has \texttt{\textbackslash comment\{add
-    reference\}} for the chromosome 16 exclusion (could be
-    \texttt{\textbackslash nameref\{sec:methods\_segments\}}), and two open
-    \texttt{\textbackslash comment}s on wording in the selection paragraph.
+    ``physical scale''.
 \end{itemize}}}
 
 % Editor point #11
@@ -802,9 +828,7 @@ interesting non-model species.
     the abstract (lines 7--11) still says empirical knowledge ``has been limited to
     species with small-to-moderate historical population sizes'';
     the Introduction sentence after \texttt{intro\_scope\_gap} (``Instead, empirical work
-    on this subject has mainly focused on\ldots'') repeats it; and the
-    \texttt{\textbackslash comment} near the end of the Introduction (census vs.\
-    \Ne{} in marine invertebrates) is unresolved.
+    on this subject has mainly focused on\ldots'') repeats it.
 \end{itemize}}}
 
 % Reviewer 2 point #2
