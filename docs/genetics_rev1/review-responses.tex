@@ -322,28 +322,28 @@ synonymous $\pi$. If directional selection dominates, then the correlation
 might be negative.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: no dedicated per-gene correlation of \dnds{} with synonymous $\pi$ in
-    \bgla{} yet. Two pieces of related evidence exist.
-  \item Within the genome: genes in low-diversity segments have $\approx60\%$ lower
-    $\pi_4$ but the same $d_N$, $d_S$ and \dnds{} as genes in normal-diversity segments
-    (Figure~\ref{fig:sup_chp_genes}A--C). So across the two diversity classes, \dnds{}
-    does not track synonymous diversity, i.e., no sign of the negative relationship
-    expected if directional selection dominated.
-    \texttt{\textbackslash revref} \revref;
-    context \texttt{segments\_weak\_selection} \llname{segments_weak_selection}
-  \item Across species: Figure~\ref{fig:sup_comparative} plots \dnds{} against $\pi_S$
-    for 44 animals (13 marine invertebrates) with \bgla{} added. The Results now describe
-    it: \dnds{} of \bgla{} is at the upper limit of its prediction interval (6th highest
-    of 45), and inside the interval of the marine invertebrates.
-    \texttt{dfe\_comparative\_results} \llname{dfe_comparative_results}
-  \item Option: a per-gene Spearman correlation of \dnds{} (vs.\ \textit{B. crenatus})
-    with gene-level $\pi_4$ would answer the editor directly; both quantities are already
-    computed per gene. Note that $\pi_4$ and $d_S$ share mutation-rate variation, so
-    $\pi_4/d_4$ or $\pi_4$ with $d_S$ as a covariate would be cleaner.
-  \item Cross-reference: E.6 and R2.4 (same comparative figure).
-\end{itemize}}}
+\reply{Great suggestion.
+We have explored this relationship as a new analysis shown in the new
+supplemental Figure~\ref{fig:sup_pi4_dnds}.
+We compared per-gene \dnds{} against synonymous diversity scaled by divergence
+($\pi_4/d_4$), to remove the mutation-rate variation shared between $\pi_4$ and $d_S$.
+Using the diversity segments from our new segmentation analysis \llname{segments_methods}
+(Figure~\ref{fig:genome_pi}), we made this comparison separately for genes in normal- and
+low-diversity segments of the genome \revref.
+In normal-diversity segments, we observe a weak negative correlation between \dnds{} and
+$\pi_4/d_4$ (per-gene $r_s = -0.067$; 95\% CI $-0.092$ to $-0.043$), as the editor
+predicted.
+In the figure, we also show the correlation in 10 $\pi_4/d_4$ bins.
+This negative relationship is also expected if purifying selection is more efficient
+where \Ne{} is larger, so it does not necessarily show that directional selection
+dominates.
+We observe no relationship in low-diversity segments (per-gene $r_s = -0.009$,
+$-0.065$ to $0.048$).
+Despite $\approx60\%$ lower $\pi_4$, these genes have the same $d_N$ and \dnds{}
+as genes in normal-diversity segments \llname{segments_dnds_results}.
+Overall, the reduced efficacy of selection in low-diversity segments is seen in
+polymorphism but not in divergence, suggesting a recent or transient reduction in \Ne{},
+not a long-term one.}
 
 % Editor point #8
 \begin{point}{} % line 47: Hill-Robertson effects
