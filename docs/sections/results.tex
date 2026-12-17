@@ -733,44 +733,31 @@ segment classes is not the product of differences in the mutation rate.
 have low heterozygosity in the orthologous sequence of \textit{B. crenatus}, and diversity in
 the two species was only weakly correlated along the genome (Spearman's $\rho = 0.16$ in
 100\,kbp windows; Table~\ref{tab:sup_crenatus_pi}; see \nameref{sec:sup_crenatus_pi}).
-Exploring further, we do observe differences in the distribution of coding polymorphism
-between the two diversity classes.
-As expected, both synonymous and non-synonymous polymorphism (in the form of $\pi_4$ and
-$\pi_0$, respectively) are lower in low-diversity segments; however, the reduction in
-diversity is not the same between the two.
-Synonymous polymorphism shows a $\approx60\%$ reduction between low-diversity (pooled
-$\pi_4 = 0.019$) and normal-diversity segments (pooled $\pi_4 = 0.048$;
-Figure~\ref{fig:sup_chp_genes}E).
-In contrast, non-synonymous polymorphism in low-diversity segments (pooled $\pi_0 = 0.0039$)
-only shows a $\approx47\%$ reduction when compared to segments of normal diversity
-(pooled $\pi_0 = 0.0074$; Figure~\ref{fig:sup_chp_genes}D).
-In turn, this results in an excess of non-synonymous polymorphism relative to neutral
-variation in regions of low diversity, as seen by the significantly elevated
-$\pi_0/\pi_4$ ($p < \num{1e-4}$; Figure~\ref{fig:genome_pi}C).
-This excess in non-synonymous polymorphism is also reflected in differences between
-the McDonald-Kreitman statistics between the two segment classes.
-Both metrics of $\alpha$ and NI indicate a reduction in the proportion of adaptive
+In contrast, coding polymorphism differs between the two diversity classes.
+Both synonymous and non-synonymous diversity are lower in low-diversity segments, but
+synonymous diversity is reduced more ($\approx60\%$; pooled $\pi_4 = 0.019$ vs.\ 0.048;
+Figure~\ref{fig:sup_chp_genes}E) than non-synonymous diversity ($\approx47\%$; pooled
+$\pi_0 = 0.0039$ vs.\ 0.0074; Figure~\ref{fig:sup_chp_genes}D), resulting in an excess
+of non-synonymous polymorphism in low-diversity segments (elevated $\pi_0/\pi_4$;
+$p < \num{1e-4}$; Figure~\ref{fig:genome_pi}C).
+Consistent with this excess, both $\alpha$ and NI indicate a lower proportion of adaptive
 substitutions in low-diversity segments (Figure~\ref{fig:genome_pi}D;
-Figure~\ref{fig:sup_chp_genes}H-J); however, given the lack of difference in the
-adaptive substitution rate, this reduction just reflect the excess of weakly deleterious
-polymorphism \comment{(reword? I feel like I am saying the same thing twice)}.
-\revpoint{E}{7}Looking at divergence and polymorphism together, \dnds{} within normal-diversity
-segments decreased weakly with synonymous diversity scaled by divergence ($\pi_4/d_4$; per-gene
-Spearman's $r_s = -0.067$, 95\% CI: $-0.092\text{--}0.043$; Figure~\ref{fig:sup_pi4_dnds}).
-In contrast, \dnds{} showed no relationship with $\pi_4/d_4$ in low-diversity segments
-(per-gene $r_s = -0.009$, 95\% CI: $-0.065\text{--}0.048$), and despite having less than half the
-synonymous diversity, genes in these segments had the same $d_\text{N}$ as genes in normal-diversity
-segments and no higher \dnds{}.
+Figure~\ref{fig:sup_chp_genes}H-J).
+Since $d_\text{N}$ does not differ between the segment classes, this reduction reflects
+an excess of weakly deleterious polymorphism rather than fewer adaptive substitutions.
+\revpoint{E}{7}Looking at divergence and polymorphism together, \dnds{} within
+normal-diversity segments decreased weakly with synonymous diversity scaled by divergence
+($\pi_4/d_4$; per-gene Spearman's $r_s = -0.067$, 95\% CI: $-0.092$ to $-0.043$;
+Figure~\ref{fig:sup_pi4_dnds}), but showed no relationship with $\pi_4/d_4$ in
+low-diversity segments ($r_s = -0.009$, 95\% CI: $-0.065$ to $0.048$).
 Overall, these patterns reflect a reduced efficacy of purifying selection in low-diversity
 regions of the \bgla{} genome, consistent with a smaller local \Ne{}.
 However, this reduction is seen in polymorphism but not in divergence from
 \textit{B. crenatus}, suggesting that it is recent or transient rather than a long-term
 reduction in \Ne{}.
-Below we propose that this reduction in local \Ne{} is the product of linked
-selection in regions of the genome exhibiting differences in recombination.
-We test this expectation of reduced local \Ne{} against patterns of linkage
-disequilibrium and recombination in the next two sections (see \nameref{sec:results_ld}
-and \nameref{sec:results_pi_rho}).
+In the next two sections, we test whether this reduction in local \Ne{} is the product
+of linked selection, using patterns of linkage disequilibrium and recombination (see
+\nameref{sec:results_ld} and \nameref{sec:results_pi_rho}).
 
 % Genome-wide pi & repeat and gene density
 \begin{figure}[htbp]
