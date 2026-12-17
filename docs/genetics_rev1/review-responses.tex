@@ -99,6 +99,9 @@ TODO
     four MK classes for per-gene tests, NI and GO; $\alpha_\text{asym}$ corrected to
     0.616 (was given as 0.610; CI 0.610--0.622 unchanged)
     \llname{alpha_comparison_results}
+  \item Sampling placed relative to the California cline: our estimates describe a single
+    central Oregon population, north of the cline \llname{disc_or_cline},
+    \revreffull{2}{6}
   \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
     $\mu$ \revreffull{E}{11}
   \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
@@ -145,7 +148,8 @@ additional analyses and a major revision to the text.
   \item (1) Broader context: Introduction on marine invertebrates and comparative studies
     \revreffull{2}{2}, \revreffull{2}{1}; new Discussion subsection on highly fecund
     marine invertebrates \llname{marine_sweepstakes}; quantitative placement on the
-    Romiguier/Galtier datasets (Figure~\ref{fig:sup_comparative}) \revreffull{E}{6}.
+    Romiguier/Galtier datasets (Figure~\ref{fig:sup_comparative}) \revreffull{E}{6};
+    our central Oregon sample placed relative to the California cline \revreffull{2}{6}.
   \item (2) Population size and population genetic mechanisms: linked selection shown
     directly (LD decay \llname{ld_decay_results}; $\pi$ rises with $4N_er$, divergence
     does not \llname{pi_rho_results}); low-diversity segments with weaker selection
@@ -382,22 +386,18 @@ It may be interesting to look for shared ortholog MK results, if there
 are such comparative resources.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item We were unsure what the editor meant by ``shared ortholog MK results''; say so
-    in the reply and ask for clarification if needed.
-  \item State that the MK test is already computed on shared orthologs: the
-    \num{8070} single-copy orthologs between \bgla{} and \textit{B. crenatus} (pooled
-    asymptotic test and $\alpha_\text{TG}$; \num{7374} with nonzero counts in all four MK classes for the per-gene
-    test, NI and GO enrichment), with
-    \bgla{} polymorphism from the six central Oregon individuals and \textit{B. crenatus}
-    as the outgroup for divergence.
-    \texttt{\textbackslash revref} \revref
-  \item If the editor meant comparing our MK candidates with MK results for orthologs in
-    other species (e.g., \textit{Drosophila}), that would be a separate comparison;
-    address it only if you want to cover that reading (and check what per-gene MK
-    resources exist for other crustaceans).
-\end{itemize}}}
+\reply{We are unsure what the editor meant by ``shared ortholog MK results'' here.
+Our MK analysis was already performed on \num{8070} orthologs shared between \bgla{}
+and \textit{B. crenatus} \revref.
+The orthologs from the outgroup species are used for calculating divergence.
+We also compare our $\alpha$ result in \bgla{} to the values calculated in
+the literature for \textit{Drosophila} and humans \llname{alpha_comparison_results},
+and other marine invertebrates as reported by \citet{galtier_adaptive_2016}
+(Figure~\ref{fig:sup_comparative}E, J).
+However, these comparisons are between the genome-wide rates of adaptive
+substitution and not between one-to-one orthologs.
+To our knowledge, no per-gene MK results are available for orthologs in other
+crustaceans; the comparative datasets above provide only genome-wide estimates.}
 
 % Editor point #10
 \begin{point}{} % Fig 5d: low pi regions / centromeres, physical scale
@@ -758,6 +758,8 @@ literature.
     the correction to $\pi = 0.0245$ and neutral $\pi_4 = 0.0431$ \revreffull{E}{4}.
   \item The summary also highlights the high contribution of positive selection; the
     $\alpha$ interpretation is revised in 2.4.
+  \item Minor points: sweepstakes and \Ne{} caveats (2.5); sample placed north of the
+    California cline, range-wide work ongoing (2.6).
 \end{itemize}}}
 
 
@@ -774,7 +776,7 @@ polymorphic species have already been included in broad comparative
 studies of genetic diversity and molecular evolution, including species
 with nucleotide diversity in the same general range. The manuscript
 itself cites some of this work, including Cutter's work on highly
-polymorphic Caenorhabditis, but the comparative context is narrower than
+polymorphic \textit{Caenorhabditis}, but the comparative context is narrower than
 it should be. Other classical examples include \textit{Ciona savignyi},
 \textit{Caenorhabditis remanei} and \textit{C. brenneri}, and 
 \textit{Schizophyllum commune}. Large
