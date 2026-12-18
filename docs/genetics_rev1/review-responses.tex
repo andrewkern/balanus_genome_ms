@@ -50,67 +50,103 @@ TODO
 % Summary of major changes, ahead of the point-by-point responses.
 \section*{Summary of major changes\hypertarget{summary}{}}
 
-\comment{[PLACEHOLDER -- notes for summary, not summary text]
-\begin{itemize}
-  \item Corrected diversity estimates (disclose):
-    \begin{itemize}
-      \item original $\pi$ and $\theta_\text{W}$ from \textsc{pixy}, which dropped
-        invariant sites with QUAL $<30$; inflated $\approx2\times$
-      \item all recomputed with \textsc{pg\_gpu}, incl.\ derived \Ne{}
-      \item genome-wide $\pi$ 0.0245 (was $>5\%$); neutral $\pi_4 = 0.0431$
-      \item $\pi_4$ now the headline measure \revreffull{E}{4}; also compared
-        with \textit{Drosophila}, \textit{Anopheles} and humans (new panel B of
-        Figure~\ref{fig:sup_pi_comp})
-      \item conclusion of extreme diversity unchanged
-    \end{itemize}
-  \item Literature context: Introduction on marine invertebrates and comparative studies
-    \revreffull{2}{2}, \revreffull{2}{1}; new Discussion subsection ``Barnacles among
-    highly fecund marine invertebrates'' \llname{marine_sweepstakes}
-  \item Comparative placement on Romiguier/Galtier datasets, new
-    Figure~\ref{fig:sup_comparative} \revreffull{E}{6}
-  \item Purifying vs.\ background/linked selection terminology \revreffull{E}{2}
-  \item New LD and recombination analyses; diversity rises with $4N_er$, divergence does
-    not (new Figures~\ref{fig:sup_ld_decay}, \ref{fig:sup_div_rho}) \revreffull{1}{1}
-  \item New changepoint segmentation: low-diversity regions (24\% of chromosomes),
-    lower recombination, weaker purifying selection (new Figures~\ref{fig:sup_hmm_pelt},
-    \ref{fig:sup_chp_comp}, \ref{fig:sup_chp_genes}) \revreffull{E}{10}
-  \item Codon usage reworked: ENC regression removed; Nc$'$ and GC3s vs.\ intron GC
-    \revreffull{1}{3}; expression-based preferred codons and Fop \revreffull{2}{3}
-    (new Figures~\ref{fig:sup_enc_metazoa}, \ref{fig:sup_gc3s_intron}, \ref{fig:sup_fop})
-  \item gBGC measured directly from the SFS ($B = 4N_{e}b$): acts genome-wide but explains
-    only 23--37\% of the synonymous GC bias (new Table~\ref{tab:sup_gbgc})
-    \llname{gbgc_results}, \revreffull{1}{3}
-  \item TEs: divergence landscape (new Figure~\ref{fig:sup_te_div}) and new TE length
-    analysis (new Figure~\ref{fig:sup_te_len}): most copies old and truncated, young copies
-    enriched in full-length elements \llname{te_length_results}; repeat density higher in
-    low-recombination segments \llname{rec_te_disc}; Discussion rewritten, adaptive role
-    one of three speculative scenarios \revreffull{E}{3}, \revreffull{1}{2}
-  \item Hill--Robertson interference framing in the Introduction \revreffull{E}{8}
-  \item New per-gene \dnds{} vs.\ $\pi_4/d_4$: weak negative in normal-diversity
-    segments, none in low-diversity segments; reduced efficacy seen in polymorphism, not
-    divergence (new Figure~\ref{fig:sup_pi4_dnds}) \revreffull{E}{7}
-  \item New \textit{B. crenatus} diversity at aligned sites: weakly correlated with
-    \bgla{}; low-diversity segments of \bgla{} not low in \textit{B. crenatus} (new
-    Table~\ref{tab:sup_crenatus_pi}, new supplementary section) \revreffull{E}{12}
-  \item \textsc{msmc2} caveat now cited (sample size; fecund marine species, Kingman
-    assumptions) \llname{msmc_caveat}, \revreffull{2}{5}
-  \item MK gene sets stated explicitly: \num{8070} genes for the pooled
-    $\alpha_\text{asym}$ and $\alpha_\text{TG}$, \num{7374} with nonzero counts in all
-    four MK classes for per-gene tests, NI and GO; $\alpha_\text{asym}$ corrected to
-    0.616 (was given as 0.610; CI 0.610--0.622 unchanged)
-    \llname{alpha_comparison_results}
-  \item Sampling placed relative to the California cline: our estimates describe a single
-    central Oregon population, north of the cline \llname{disc_or_cline},
-    \revreffull{2}{6}
-  \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
-    $\mu$ \revreffull{E}{11}
-  \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
-    subsection \revreffull{E}{1}
-  \item $\alpha$ reinterpreted with the method of \citet{galtier_adaptive_2016}: \dnds{}
-    divided into $\omega_{a}$ and $\omega_{na}$; the $\alpha$ of \bgla{} is the value
-    its diversity predicts \revreffull{2}{4}; new analysis of $\alpha$ against
-    $4N_{e}r$ (new Table~\ref{tab:sup_dfe_rho})
-\end{itemize}}
+\textbf{Corrected diversity estimates}.
+In the original submission, we estimated genetic diversity ($\pi$, Watterson's
+$\theta$, and Tajima's $D$) with \textsc{pixy}, which requires invariant sites in the
+input VCF to accurately estimate these statistics.
+While performing the new analyses described below, we discovered an error in our
+processing of the data that impacted our downstream estimates.
+A quality filter (QUAL $<30$) was mistakenly applied to invariant sites, which removed
+a disproportionate number of them from the input VCF.
+This reduced the denominator of the ratio-of-sums estimators in \textsc{pixy} and
+inflated our estimates of diversity by about twofold.
+We generated a new accessibility mask that handles invariant sites correctly, and
+recalculated all statistics with \textsc{pg\_gpu}.
+Our corrected genome-wide $\pi$ is 0.0245, compared with the 0.0506 originally reported.
+All the other statistics were similarly affected.
+The revised manuscript and this response use the corrected estimates throughout, and
+refer to the original estimates only where needed.
+While this is a substantial reduction in the diversity we report, our conclusions
+remain largely unchanged.
+The \bgla{} population we sampled in central Oregon still has extreme levels of genetic
+diversity, higher than in \textit{Drosophila}, \textit{Anopheles}, and humans.
+Our \Ne{} estimates are still in the magnitude of $10^6$, and our measures of selection
+agree with those expected in a species with a very large effective population size.
+
+\textbf{Scope and the marine population genetics literature}.
+We have revised the framing of the study.
+We no longer claim that work on selection in large populations has been limited to
+species with small-to-moderate population sizes.
+Instead, we describe the gap as the lack of chromosome-level assemblies and population
+data needed to study linked selection in hyperdiverse species (\pointref{2}{1}).
+The Introduction now places \bgla{} within the comparative studies of diversity and
+selection across species and within the literature on highly fecund marine
+invertebrates.
+Similarly, the Discussion has a new section on barnacles among highly fecund marine
+invertebrates, which covers sweepstakes reproduction and its effects on estimates of
+\Ne{} (\pointref{2}{2} and \pointref{2}{5}).
+
+\textbf{Quantitative comparison with other species}.
+We placed \bgla{} on the comparative datasets of \citet{romiguier_comparative_2014} and
+\citet{galtier_adaptive_2016}, comparing its diversity, \dnds{}, and the rates of
+adaptive and non-adaptive substitution with those of other animals (new
+Figure~\ref{fig:sup_comparative}; \pointref{E}{6}).
+Our estimates in \bgla{} largely follow their observed trends and fit the expectations
+for a species with its level of diversity.
+
+\textbf{Linkage disequilibrium and recombination}.
+We added new estimates of linkage disequilibrium decay, which we use to fit an estimate
+of the population recombination rate ($4N_{e}r$) along the genome (new
+Figures~\ref{fig:sup_ld_decay} and \ref{fig:sup_div_rho}).
+Diversity, but not divergence, increases with recombination, showing that selection at
+linked sites reduces diversity in the \bgla{} genome.
+We now present this characterization of linked selection as one of the main results of
+our study (\pointref{1}{1}).
+
+\textbf{Low-diversity segments of the genome}.
+With a new changepoint segmentation of diversity, we identified segments of reduced
+diversity on each chromosome, which together make up about a quarter of the assembly.
+These segments have lower recombination and weaker purifying selection (new
+Figures~\ref{fig:sup_hmm_pelt}, \ref{fig:sup_chp_comp}, and \ref{fig:sup_chp_genes};
+\pointref{E}{10}).
+The reduced efficacy of selection is seen in polymorphism but not in divergence (new
+Figure~\ref{fig:sup_pi4_dnds}; \pointref{E}{7}).
+These segments do not have reduced diversity in \textit{B. crenatus} (new
+Table~\ref{tab:sup_crenatus_pi}; \pointref{E}{12}), suggesting a recent reduction in
+local \Ne{}.
+
+\textbf{Codon usage and GC-biased gene conversion}.
+We revised our analysis of codon usage biases.
+We removed the regression of observed vs.\ expected ENC, which cannot separate selection from
+base composition.
+Instead, we added the Nc$'$ statistic, compared GC3s with intron GC, and identified preferred
+codons using gene expression data (new Figures~\ref{fig:sup_enc_metazoa},
+\ref{fig:sup_gc3s_intron}, and \ref{fig:sup_fop}; \pointref{1}{3} and \pointref{2}{3}).
+GC-biased gene conversion (gBGC) could also explain several of these patterns.
+Therefore, we measured gBGC directly from the site frequency spectrum (new Table~\ref{tab:sup_gbgc}).
+While it acts across the \bgla{} genome, gBGC explains less than half the bias toward GC-ending
+codons.
+The remainder is consistent with---but does not prove---selection on codon usage.
+
+\textbf{Adaptive substitutions}.
+The discussion of a ``tension'' between \dnds{} and the McDonald--Kreitman test was
+removed (\pointref{E}{1}).
+Instead, we divided \dnds{} into adaptive and non-adaptive rates of substitution, using
+the method of \citet{galtier_adaptive_2016}.
+The proportion of adaptive substitutions in \bgla{} is the value expected for its diversity,
+and the manuscript no longer presents it as evidence of unusually strong adaptive evolution
+(\pointref{2}{4}).
+Within the genome, this proportion also increases with $4N_{e}r$ (new Table~\ref{tab:sup_dfe_rho}).
+
+\textbf{Transposable elements}.
+We explored the distribution of repeats in the \bgla{} genome in more detail.
+This included adding a new landscape of repeat divergence and an analysis of repeat divergence
+vs.\ length (new Figures~\ref{fig:sup_te_div} and \ref{fig:sup_te_len}).
+Most repeat copies are old and truncated, and repeat density is higher in segments of low
+recombination.
+The Discussion of the repeat content was revised accordingly.
+We now present an adaptive role for the recent expansion of repeats as one of several
+speculative scenarios (\pointref{E}{3} and \pointref{1}{2}).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Editors' comments. Set up by hand rather than with \reviewersection so
