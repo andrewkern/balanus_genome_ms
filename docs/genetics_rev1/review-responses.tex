@@ -58,7 +58,9 @@ TODO
         invariant sites with QUAL $<30$; inflated $\approx2\times$
       \item all recomputed with \textsc{pg\_gpu}, incl.\ derived \Ne{}
       \item genome-wide $\pi$ 0.0245 (was $>5\%$); neutral $\pi_4 = 0.0431$
-      \item $\pi_4$ now the headline measure \revreffull{E}{4}
+      \item $\pi_4$ now the headline measure \revreffull{E}{4}; also compared
+        with \textit{Drosophila}, \textit{Anopheles} and humans (new panel B of
+        Figure~\ref{fig:sup_pi_comp})
       \item conclusion of extreme diversity unchanged
     \end{itemize}
   \item Literature context: Introduction on marine invertebrates and comparative studies
@@ -84,6 +86,22 @@ TODO
     low-recombination segments \llname{rec_te_disc}; Discussion rewritten, adaptive role
     one of three speculative scenarios \revreffull{E}{3}, \revreffull{1}{2}
   \item Hill--Robertson interference framing in the Introduction \revreffull{E}{8}
+  \item New per-gene \dnds{} vs.\ $\pi_4/d_4$: weak negative in normal-diversity
+    segments, none in low-diversity segments; reduced efficacy seen in polymorphism, not
+    divergence (new Figure~\ref{fig:sup_pi4_dnds}) \revreffull{E}{7}
+  \item New \textit{B. crenatus} diversity at aligned sites: weakly correlated with
+    \bgla{}; low-diversity segments of \bgla{} not low in \textit{B. crenatus} (new
+    Table~\ref{tab:sup_crenatus_pi}, new supplementary section) \revreffull{E}{12}
+  \item \textsc{msmc2} caveat now cited (sample size; fecund marine species, Kingman
+    assumptions) \llname{msmc_caveat}, \revreffull{2}{5}
+  \item MK gene sets stated explicitly: \num{8070} genes for the pooled
+    $\alpha_\text{asym}$ and $\alpha_\text{TG}$, \num{7374} with nonzero counts in all
+    four MK classes for per-gene tests, NI and GO; $\alpha_\text{asym}$ corrected to
+    0.616 (was given as 0.610; CI 0.610--0.622 unchanged)
+    \llname{alpha_comparison_results}
+  \item Sampling placed relative to the California cline: our estimates describe a single
+    central Oregon population, north of the cline \llname{disc_or_cline},
+    \revreffull{2}{6}
   \item Methods clarified: repeat exclusion in SNP calling \revreffull{E}{5}; source of
     $\mu$ \revreffull{E}{11}
   \item \dnds{} vs.\ MK: removed the ``tension'' framing and the reconciling Discussion
@@ -130,16 +148,20 @@ additional analyses and a major revision to the text.
   \item (1) Broader context: Introduction on marine invertebrates and comparative studies
     \revreffull{2}{2}, \revreffull{2}{1}; new Discussion subsection on highly fecund
     marine invertebrates \llname{marine_sweepstakes}; quantitative placement on the
-    Romiguier/Galtier datasets (Figure~\ref{fig:sup_comparative}) \revreffull{E}{6}.
+    Romiguier/Galtier datasets (Figure~\ref{fig:sup_comparative}) \revreffull{E}{6};
+    our central Oregon sample placed relative to the California cline \revreffull{2}{6}.
   \item (2) Population size and population genetic mechanisms: linked selection shown
     directly (LD decay \llname{ld_decay_results}; $\pi$ rises with $4N_er$, divergence
     does not \llname{pi_rho_results}); low-diversity segments with weaker selection
     \revreffull{E}{10}; purifying vs.\ background selection terminology \revreffull{E}{2};
-    sweepstakes reproduction and \Ne{} \revreffull{2}{5}.
+    sweepstakes reproduction and \Ne{} \revreffull{2}{5}; \dnds{} vs.\ synonymous
+    diversity \revreffull{E}{7}; $\alpha$ rises with $4N_er$ (Table~\ref{tab:sup_dfe_rho}).
   \item (3) Additional analyses: LD and $4N_er$; diversity segmentation; $\pi_0$ vs.\
     $\pi_4$; comparative figure; Nc$'$ and GC3s vs.\ intron GC \revreffull{1}{3};
-    expression-based preferred codons and Fop \revreffull{2}{3}; TE divergence landscape
-    \revreffull{E}{3}.
+    expression-based preferred codons and Fop \revreffull{2}{3}; gBGC from the SFS
+    \llname{gbgc_results}; TE divergence landscape and TE length \revreffull{E}{3};
+    DFE-based $\omega_a$/$\omega_{na}$ \revreffull{E}{1}; \textit{B. crenatus}
+    diversity \revreffull{E}{12}; \dnds{} vs.\ $\pi_4/d_4$ \revreffull{E}{7}.
   \item Also disclose here or in E.4: $\pi$ and $\theta_\text{W}$ recomputed (original
     genome-wide $\pi > 5\%$ was inflated by \textsc{pixy}; now 0.0245, $\pi_4 = 0.0431$)
     \revreffull{E}{4}.
@@ -179,7 +201,7 @@ state that the lower diversity of whole features can come from either effect
 \llname{feature_pi_linked}, and that the comparison of 0-fold and 4-fold sites in the
 same codons isolates the direct effect \llname{pi0_pi4_direct}, which the Discussion now
 gives as our clearest evidence of purifying selection \llname{disc_direct_purifying}.
-New analyses oflinkage disequilibrium and recombination now support our statements about
+New analyses of linkage disequilibrium and recombination now support our statements about
 linked selection; we describe them in our reply to Reviewer 1, point 1.}
 
 % Editor point #3
@@ -282,36 +304,46 @@ literature addressing the relationship between 4 fold degenerate $\pi$, $N_e$,
 and MK tests.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item New Figure~\ref{fig:sup_comparative}: \bgla{} placed on the 86-species
-    (44 for divergence-based panels) datasets of \citet{romiguier_comparative_2014} and
-    \citet{galtier_adaptive_2016}, all species and marine invertebrates only.
-    Panels vs.\ $\pi_S$: $\pi_N/\pi_S$, \dnds{}, $\omega_{na}$, $\omega_a$, $\alpha$.
-    \bgla{} values computed the same way as Galtier (2016) (gamma-exponential DFE on the
-    unfolded SFS), so they are directly comparable.
-  \item Discussion: $\pi_N/\pi_S = 0.11$ at $\pi_S = 0.042$ is inside the range predicted
-    from $\pi_S$, for all animals and for the 33 marine invertebrates.
-    \texttt{\textbackslash revref} \revref
-  \item Related oyster comparison (same subsection).
-    \texttt{marine\_oysters} \llname{marine_oysters}
-  \item MK context in text: $\alpha_\text{asym} = 0.616$ (0.610--0.622) vs.\ \textit{Drosophila} (0.57)
-    and humans (0.13). Results \texttt{alpha\_comparison\_results}
-    \llname{alpha_comparison_results}; Discussion \texttt{disc\_alpha}
-    \llname{disc_alpha}
-  \item \Ne{} context: long-term \Ne{} $\approx2.5\times10^{6}$ ($\mu=3\times10^{-9}$),
-    or $\approx1.2\times10^{6}$ from 4-fold sites with the sea star $\mu$.
-    \texttt{\textbackslash revreffull\{E\}\{11\}} \revreffull{E}{11};
-    \texttt{marine\_mutation\_rate} \llname{marine_mutation_rate}
-  \item 4-fold $\pi$ as the headline diversity: see E.4.
-  \item DFE panels now described in the Results: $\alpha = 0.66$ close to the value its
-    $\pi_S$ predicts (0.74; PI 0.37--1); with Galtier's ratio of sites, $\omega_a$ (0.118)
-    and $\omega_{na}$ (0.060) inside their intervals, \dnds{} (0.178) just above;
-    \dnds{} and $\omega_a$ 6th highest of 45; all inside the intervals of the 13 marine
-    invertebrates. \texttt{\textbackslash revreffull\{2\}\{4\}} \revreffull{2}{4};
-    \texttt{dfe\_comparative\_results} \llname{dfe_comparative_results}.
-    The reply to R2.4 already gives these in full; cross-reference it.
-\end{itemize}}}
+\reply{We thank the editor and reviewer for this comment and we agree that
+our findings needed more quantitative context.
+We have done substantial work to quantitatively place our findings in the context
+of the broader literature in several ways.
+
+First, we now report diversity at 4-fold degenerate sites as our main measure of
+neutral diversity ($\pi_4 = 0.0431$; see our reply to point 4 \revreffull{E}{4}).
+We calculated $\pi_4$ in the same way for \textit{D. melanogaster}, \textit{An. gambiae},
+and humans. In \bgla{}, $\pi_4$ is $\approx1.9\times$ higher than in
+\textit{An. gambiae}, $\approx2.7\times$ higher than in \textit{D. melanogaster},
+and $\approx40\times$ higher than in humans ($\pi_4 = 0.0011$) \llname{pi4_species_results}
+(new panel B of Figure~\ref{fig:sup_pi_comp}).
+
+Second, we placed \bgla{} on the comparative datasets of \citet{romiguier_comparative_2014} and
+\citet{galtier_adaptive_2016} (new Figure~\ref{fig:sup_comparative}). The
+$\pi_N/\pi_S$ of \bgla{} (0.11, at $\pi_S = 0.042$) is inside the range predicted from
+the synonymous diversity of 86 metazoan species, and within the range of 33 marine
+invertebrates \revref. We also contrast this value with the high load of amino-acid polymorphism reported in
+the European flat oyster by \citet{harrang_high_2013} (0.38, at $\pi_S = 0.006$)
+\llname{marine_oysters}.
+Thus, purifying selection on amino-acid variation in \bgla{} is as efficient as
+its synonymous diversity predicts.
+
+Third, our long-term \Ne{} estimate is $\approx\num{2.5e6}$, assuming the arthropod-averaged
+mutation rate used by \citet{nunez_footprints_2020} for \textit{S. balanoides} (see our
+reply to point 11 \revreffull{E}{11}). The Discussion now also gives the \Ne{} implied
+by the direct estimate of the mutation rate in a highly fecund marine invertebrate, the
+crown-of-thorns sea star \citep{popovic_high_2024}: about \num{6.6e5} from genome-wide
+diversity, or \num{1.2e6} from 4-fold degenerate sites \llname{marine_mutation_rate}.
+
+Lastly, our estimate of $\alpha_\text{asym}$ (0.616) is similar to that of
+\textit{Drosophila} (0.57) and larger than that of humans (0.13)
+\citep{haller_asymptoticmk_2017,messer_frequent_2013}
+\llname{alpha_comparison_results}, \llname{disc_alpha}. We also estimated $\alpha$,
+$\omega_{a}$, and $\omega_{na}$ with the method of \citet{galtier_adaptive_2016},
+directly comparing them with the published results for 44 species
+(Figure~\ref{fig:sup_comparative}). The $\alpha$ of \bgla{} (0.66) is close to the
+value predicted from its synonymous diversity alone (0.74), and \dnds{} and $\omega_{a}$
+are the 6th highest of 45 species \llname{dfe_comparative_results}. We describe these
+results in full in our reply to Reviewer 2, point 4 \revreffull{2}{4}.}
 
 % Editor point #7
 \begin{point}{} % correlation between dN/dS and synonymous pi
@@ -361,22 +393,18 @@ It may be interesting to look for shared ortholog MK results, if there
 are such comparative resources.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item We were unsure what the editor meant by ``shared ortholog MK results''; say so
-    in the reply and ask for clarification if needed.
-  \item State that the MK test is already computed on shared orthologs: the
-    \num{8070} single-copy orthologs between \bgla{} and \textit{B. crenatus} (pooled
-    asymptotic test and $\alpha_\text{TG}$; \num{7374} with nonzero counts in all four MK classes for the per-gene
-    test, NI and GO enrichment), with
-    \bgla{} polymorphism from the six central Oregon individuals and \textit{B. crenatus}
-    as the outgroup for divergence.
-    \texttt{\textbackslash revref} \revref
-  \item If the editor meant comparing our MK candidates with MK results for orthologs in
-    other species (e.g., \textit{Drosophila}), that would be a separate comparison;
-    address it only if you want to cover that reading (and check what per-gene MK
-    resources exist for other crustaceans).
-\end{itemize}}}
+\reply{We are unsure what the editor meant by ``shared ortholog MK results'' here.
+Our MK analysis was already performed on \num{8070} orthologs shared between \bgla{}
+and \textit{B. crenatus} \revref.
+The orthologs from the outgroup species are used for calculating divergence.
+We also compare our $\alpha$ result in \bgla{} to the values calculated in
+the literature for \textit{Drosophila} and humans \llname{alpha_comparison_results},
+and other marine invertebrates as reported by \citet{galtier_adaptive_2016}
+(Figure~\ref{fig:sup_comparative}E, J).
+However, these comparisons are between the genome-wide rates of adaptive
+substitution and not between one-to-one orthologs.
+To our knowledge, no per-gene MK results are available for orthologs in other
+crustaceans; the comparative datasets above provide only genome-wide estimates.}
 
 % Editor point #10
 \begin{point}{} % Fig 5d: low pi regions / centromeres, physical scale
@@ -386,39 +414,46 @@ hard to tell from the figure. Are there properties of the variation or
 divergence indicative of weaker selection in such regions?
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item New changepoint (PELT) segmentation of $\pi$ along chromosomes 1--15 gives the
-    physical scale: 29 low-diversity segments, 199.2\,Mbp (24\% of the segmented length),
-    pooled $\pi = 0.0115$ ($0.47\times$ genome-wide); every chromosome has at least one,
-    covering 23.8\% of it on average. Often near chromosome centers
-    (Figure~\ref{fig:genome_pi}A). Cross-checked with an HMM (Figure~\ref{fig:sup_hmm_pelt}).
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{segments\_methods} \llname{segments_methods}
-  \item Composition: low-diversity segments are slightly lower in GC, gene-poor
-    (CDS 0.023 vs.\ 0.030) and repeat-rich (0.67 vs.\ 0.58) (Figure~\ref{fig:sup_chp_comp}).
-  \item Divergence: no difference in $d_S$, $d_N$ or \dnds{} vs.\ \textit{B. crenatus},
-    so not a mutation-rate effect.
-  \item Weaker selection, as the editor asks: $\pi_0/\pi_4$ significantly higher
-    ($\pi_4$ down $\approx60\%$, $\pi_0$ down only $\approx47\%$), and lower $\alpha$ and
-    higher NI, i.e., an excess of weakly deleterious polymorphism, consistent with a
-    smaller local \Ne{} (Figure~\ref{fig:genome_pi}C--D, Figure~\ref{fig:sup_chp_genes}).
-    \texttt{segments\_weak\_selection} \llname{segments_weak_selection}
-  \item Reduced crossing-over, as the editor suggests: LD decays more slowly in
-    low-diversity segments (half-decay 373 vs.\ 150\,bp), $4N_er$ is lower (0.036 vs.\
-    0.15 per bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains.
-    \texttt{ld\_low\_segments} \llname{ld_low_segments}
-  \item Discussion summary (low-diversity regions cover 24\% of chromosomes).
-    \texttt{disc\_linked\_selection} \llname{disc_linked_selection}
-  \item Not shown: whether these are centromeres. No centromere annotation; say so, and
-    note that the reduced recombination is at least consistent with it.
-  \item Check: the mean or median length of a single low-diversity segment is not given
-    ($199.2/29 \approx 6.9$\,Mbp on average); that is the most direct answer to
-    ``physical scale''. Also, results.tex still has \texttt{\textbackslash comment\{add
-    reference\}} for the chromosome 16 exclusion (could be
-    \texttt{\textbackslash nameref\{sec:methods\_segments\}}), and two open
-    \texttt{\textbackslash comment}s on wording in the selection paragraph.
-\end{itemize}}}
+\reply{We thank the editor for the question. This point resulted in a large
+reanalysis of the data, leading to interesting results.
+First, we attempted to annotate centromeres. The resulting annotations overlapped
+the low-diversity segments in a handful of chromosomes (results not shown); however,
+the annotations were largely of poor quality and required substantial validation, so
+we decided not to include them in the revised text.
+Instead, we took an independent approach that did not require knowledge about the
+centromere positions.
+We implemented a changepoint analysis that segmented the genome based on regions of
+similar genetic diversity \llname{segments_methods}.
+This resulted in 29 segments containing low genetic diversity ($\pi=0.0115;~0.47\times$
+the genome-wide average), spanning 199.2\,Mbp (24\% of the assembly).
+Individual segments were 6.9\,Mbp in length, on average \revref.
+Every segmented chromosome contained at least one low-diversity segment, often near
+its center.
+These low-diversity segments were also more repetitive and less gene-dense than the
+rest of the genome (Figure~\ref{fig:sup_chp_comp}).
+These features are consistent with centromeric regions, but without a reliable
+annotation we do not call them as such.
+
+As the editor asked, we look at signatures of weaker selection in these regions.
+We find significantly higher $\pi_0/\pi_4$, lower $\alpha$, and higher NI, all
+consistent with smaller local \Ne{} (Figure~\ref{fig:genome_pi};
+Figure~\ref{fig:sup_chp_genes}) \llname{segments_weak_selection}.
+We do not observe any differences in divergence, in $d_N$, $d_S$, or \dnds{},
+suggesting that these differences are not the product of mutation-rate effects.
+Similarly, and as described in our reply to point 7 \revreffull{E}{7}, the reduced
+efficacy of selection is seen in polymorphism but not in divergence
+(Figure~S\ref{fig:sup_pi4_dnds}),
+indicating that the reduction in local \Ne{} in these low-diversity segments is
+recent or transient.
+
+Lastly, as the editor suggested, we also looked at differences in crossing-over.
+Linkage disequilibrium decays more slowly in low-diversity segments than in
+normal-diversity segments (Figure~\ref{fig:sup_ld_decay}), $4N_er$ is lower (0.036 vs.\ 0.15 per
+bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains
+\llname{ld_low_segments}.
+As we describe in our reply to Reviewer 1, point 1 \revreffull{1}{1}, these findings are consistent with the effects
+of linked selection, which we now describe as having a large effect on the landscapes
+of genetic diversity in the genome of \bgla{}.}
 
 % Editor point #11
 \begin{point}{} % lines 908-909: source of mutation rate
@@ -563,6 +598,9 @@ LD falls to half of its short-distance value within 162\,bp \llname{ld_decay_res
 Nucleotide diversity increases with the fitted population recombination rate (Spearman's
 $\rho = 0.53$ in normal-diversity windows) \llname{pi_rho_results}, but divergence from
 \textit{B. crenatus} does not \llname{div_rho_results}.
+The low-diversity segments along each chromosome also show slower LD decay and a lower
+population recombination rate than normal-diversity segments (see our reply to the
+editor, point 10 \revreffull{E}{10}) \llname{ld_low_segments}.
 Thus, the correlation comes from variation in \Ne{} along the
 genome, not from variation in the mutation rate, which is the signature of linked
 selection. Background selection and recurrent selective sweeps both produce this
@@ -676,27 +714,28 @@ of maintaining polymorphism (e.g., intertidal zonation like that of Mpi).
 I ask this simply out of curiosity.
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: reply only; the reviewer asks out of curiosity and requests no analyses.
-    The Results text on this gene is unchanged since the original submission.
-    \texttt{\textbackslash revref} \revref
-  \item The gene: homolog of tubulin $\alpha$-1C chain-like, NI $= 18.54$, differentially
-    expressed under osmotic stress in barnacles \citep{chandramouli_transcriptome_2015}.
-  \item The reviewer's analogy fits our framing: the Introduction already describes the
-    balanced \textit{Mpi} polymorphism across intertidal microhabitats in
-    \textit{S. balanoides} and genome-wide spatially varying selection
-    \citep{schmidt_environmental_2000,nunez_footprints_2020,nunez_tides_2021}.
-    \texttt{intro\_mpi} \llname{intro_mpi}
-  \item Limits to state: six individuals from one site cannot test spatial or
-    tidal-height structure at this locus; a single outlier among \num{7374} genes.
-  \item Possible technical caveat to consider: tubulins form multigene families, so
-    mismapped reads from paralogs could inflate apparent polymorphism (check copy number
-    and mapping quality at this locus before speculating further).
-  \item Could note it as a candidate for future range-wide or microhabitat sampling
-    (links to R2.6, future work).
-\end{itemize}}}
-
+\reply{We thank the reviewer for this question.
+We agree that a gene linked to osmotic stress that shows a large excess of
+polymorphism (NI = 18.54) is a good candidate for balancing selection, possibly
+maintained by intertidal zonation, as for \textit{Mpi} in \textit{S. balanoides}
+\llname{intro_mpi}.
+However, our data limit how far we can interpret this locus \revref.
+In addition to our small sample size, all six individuals come from the same
+location and approximately the same tidal height, so we do not sample the range of
+intertidal environments that could maintain polymorphism at this locus.
+Moreover, tubulins form multigene families, and our genotype filters (for depth,
+mapping, and genotype quality) might not exclude all reads from collapsed paralogs,
+which could inflate the apparent polymorphism at this gene.
+Although, if we look at the kept variants for the gene they all have depths close to
+the genome-wide median:
+per-site depth $308\text{--}528\times$ (mean $407\times$) against the genome-wide
+accessible site median: $315\times$.
+For these reasons, we prefer not to speculate further about this gene or its
+relationship with intertidal zonation.
+We are, however, very interested in this question.
+As mentioned in our reply to Reviewer 2, point 6, we are working on a study of genetic
+variation in \bgla{} with broader spatial sampling, in which we can test for this
+process directly.}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \reviewersection{2}
@@ -731,6 +770,8 @@ literature.
     the correction to $\pi = 0.0245$ and neutral $\pi_4 = 0.0431$ \revreffull{E}{4}.
   \item The summary also highlights the high contribution of positive selection; the
     $\alpha$ interpretation is revised in 2.4.
+  \item Minor points: sweepstakes and \Ne{} caveats (2.5); sample placed north of the
+    California cline, range-wide work ongoing (2.6).
 \end{itemize}}}
 
 
@@ -747,7 +788,7 @@ polymorphic species have already been included in broad comparative
 studies of genetic diversity and molecular evolution, including species
 with nucleotide diversity in the same general range. The manuscript
 itself cites some of this work, including Cutter's work on highly
-polymorphic Caenorhabditis, but the comparative context is narrower than
+polymorphic \textit{Caenorhabditis}, but the comparative context is narrower than
 it should be. Other classical examples include \textit{Ciona savignyi},
 \textit{Caenorhabditis remanei} and \textit{C. brenneri}, and 
 \textit{Schizophyllum commune}. Large
@@ -802,9 +843,7 @@ interesting non-model species.
     the abstract (lines 7--11) still says empirical knowledge ``has been limited to
     species with small-to-moderate historical population sizes'';
     the Introduction sentence after \texttt{intro\_scope\_gap} (``Instead, empirical work
-    on this subject has mainly focused on\ldots'') repeats it; and the
-    \texttt{\textbackslash comment} near the end of the Introduction (census vs.\
-    \Ne{} in marine invertebrates) is unresolved.
+    on this subject has mainly focused on\ldots'') repeats it.
 \end{itemize}}}
 
 % Reviewer 2 point #2
@@ -1043,26 +1082,22 @@ connect the new genome-wide results to what is already known about
 population structure and demographic history in this particular species.
 \end{point}
 
-\reply{
-  
-\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item Status: no new manuscript text. Range-wide population structure, the latitudinal
-    cline, and demographic history of \bgla{} are the subject of ongoing work for future
-    publications; say so in the reply.
-  \item Existing Introduction text already summarizes the cline and phylogeographic
-    literature \citep{sotka_strong_2004,wares_diversification_2005,
-    wares_maintenance_2019,wares_diversity_2021}; it predates the revision.
-    \texttt{\textbackslash revref} \revref
-  \item Discussion already notes that diversity is likely higher across the full range
-    and calls for range-wide sampling.
-    \texttt{disc\_future\_range} \llname{disc_future_range}
-  \item Possible short addition (optional): one or two sentences placing our single
-    central Oregon sample relative to the cline (which side it falls on) and noting that
-    our \Ne{} and diversity estimates describe that population only.
-  \item Cross-reference: R2.5 (chaotic genetic patchiness, also a spatial-structure
-    process).
-\end{itemize}}}
+\reply{This is a good point. In the original submission, the Introduction summarized
+previous research on the cline and phylogeography of \bgla{} \revref, citing work by
+\citet{sotka_strong_2004,wares_diversification_2005,wares_maintenance_2019,
+wares_diversity_2021}.
+The Discussion similarly stated that measures of diversity were likely to increase once
+the full range of the species was studied, and called the need for range-wide sampling
+\llname{disc_future_range}.
+We have added new text to the Discussion to specifically mention that our samples only
+come from a single site in central Oregon, placing them north of the California cline.
+Our results on genetic diversity, selection, and demographic history are representative
+of this population only and do not encompass the diversity expected for the whole range
+of the species \llname{disc_or_cline}.
+As we also note in our reply to Reviewer 1, point 4, we have ongoing work studying
+genetic diversity and differentiation in \bgla{} across its range along the Pacific
+coast of North America, including a genome-wide characterization of the California
+cline, which we hope to submit for publication in the near future.}
 
 % Reviewer 2 point #7
 \begin{point}{Overall assessment}
