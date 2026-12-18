@@ -559,16 +559,38 @@ Overall, I am excited about this paper. I only have a few comments for
 the authors to consider:
 \end{itquote}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item General thanks to Reviewer 1; no tag.
-  \item One-line summary of what changed for each point: terminology plus new LD and
-    recombination analyses (1.1); non-adaptive TE explanations, supported by the TE
-    divergence landscape, the new TE length analysis and the link between repeat density
-    and recombination (1.2); gBGC tested with GC3s vs.\ intron GC and measured from the SFS;
-    it explains 23--37\% of the synonymous GC bias (1.3); thoughts on the balancing
-    selection outlier (1.4).
-\end{itemize}}}
+\reply{We thank the reviewer for their positive assessment.
+We have changed several parts of the manuscript to address these comments.
+
+(1) The language regarding purifying vs.\ background selection has been changed
+accordingly (\pointref{1}{1}). We have also included new measures of linkage
+disequilibrium and recombination, which allowed us to measure the effects of
+selection on linked diversity more directly. The text now refers to these
+effects as linked selection, and names background selection only as one of its forms.
+
+(2) Regarding the adaptive TE explanations, we added new analyses of the repeat
+landscape and of the relationship between repeat length and divergence, and measured
+the relationship between repeat density and recombination (\pointref{1}{2}).
+These results suggest that most of the repeat content comes from the accumulation of
+old, inactive copies under weak selection.
+We propose several hypotheses---some of them adaptive---for the recent burst
+of repeat activity observed in the repeat landscape, but explicitly state that
+without additional data these are all speculative.
+
+(3) We have revamped our codon usage analysis to include metrics that better
+account for neutral compositional biases (\pointref{1}{3}; see also \pointref{2}{3}).
+We also explicitly test for GC-biased gene conversion (gBGC), by comparing GC3s
+against intron GC and by estimating the strength of the fixation bias toward G
+and C alleles from the site frequency spectrum.
+While present in the \bgla{} genome, gBGC explains less than half of the
+synonymous GC bias.
+
+(4) Lastly, we look at the balancing selection outlier in more detail
+(\pointref{1}{4}).
+We do not find obvious evidence that the pattern is caused by collapsed paralogs
+(the variant sites do not show extremely high depths expected for these).
+However, given that our sampling does not encompass the range of tidal heights,
+we have avoided speculating further on intertidal zonation and similar mechanisms.}
 
 % Reviewer 1 point #1
 \begin{point}{Purifying vs.\ Background selection}
@@ -600,8 +622,8 @@ Nucleotide diversity increases with the fitted population recombination rate (Sp
 $\rho = 0.53$ in normal-diversity windows) \llname{pi_rho_results}, but divergence from
 \textit{B. crenatus} does not \llname{div_rho_results}.
 The low-diversity segments along each chromosome also show slower LD decay and a lower
-population recombination rate than normal-diversity segments (see our reply to the
-editor, point 10 \revreffull{E}{10}) \llname{ld_low_segments}.
+population recombination rate than normal-diversity segments (see our reply to
+\pointref{E}{10} \revreffull{E}{10}) \llname{ld_low_segments}.
 Thus, the correlation comes from variation in \Ne{} along the
 genome, not from variation in the mutation rate, which is the signature of linked
 selection. Background selection and recurrent selective sweeps both produce this
@@ -727,10 +749,9 @@ intertidal environments that could maintain polymorphism at this locus.
 Moreover, tubulins form multigene families, and our genotype filters (for depth,
 mapping, and genotype quality) might not exclude all reads from collapsed paralogs,
 which could inflate the apparent polymorphism at this gene.
-Although, none of coverages for the variant sites kept for the gene display the extremely
-high depths expected for collapsed paralogs:
-per-site depth $308\text{--}528\times$ (mean $407\times$) against the genome-wide
-accessible site median: $315\times$.
+However, none of the variant sites kept for this gene show the extremely high depths
+expected for collapsed paralogs: per-site depth was $308\text{--}528\times$ (mean
+$407\times$), compared with a median of $315\times$ across all accessible sites.
 For these reasons, we prefer not to speculate further about this gene or its
 relationship with intertidal zonation.
 We are, however, very interested in this question.
