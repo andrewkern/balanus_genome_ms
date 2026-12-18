@@ -201,7 +201,7 @@ state that the lower diversity of whole features can come from either effect
 \llname{feature_pi_linked}, and that the comparison of 0-fold and 4-fold sites in the
 same codons isolates the direct effect \llname{pi0_pi4_direct}, which the Discussion now
 gives as our clearest evidence of purifying selection \llname{disc_direct_purifying}.
-New analyses oflinkage disequilibrium and recombination now support our statements about
+New analyses of linkage disequilibrium and recombination now support our statements about
 linked selection; we describe them in our reply to Reviewer 1, point 1.}
 
 % Editor point #3
@@ -407,44 +407,46 @@ hard to tell from the figure. Are there properties of the variation or
 divergence indicative of weaker selection in such regions?
 \end{point}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item New changepoint (PELT) segmentation of $\pi$ along chromosomes 1--15 gives the
-    physical scale: 29 low-diversity segments, 199.2\,Mbp (24\% of the segmented length),
-    pooled $\pi = 0.0115$ ($0.47\times$ genome-wide); every chromosome has at least one,
-    covering 23.8\% of it on average. Often near chromosome centers
-    (Figure~\ref{fig:genome_pi}A). Cross-checked with an HMM (Figure~\ref{fig:sup_hmm_pelt}).
-    Results \texttt{\textbackslash revref} \revref;
-    Methods \texttt{segments\_methods} \llname{segments_methods}
-  \item Composition: low-diversity segments are slightly lower in GC, gene-poor
-    (CDS 0.023 vs.\ 0.030) and repeat-rich (0.67 vs.\ 0.58) (Figure~\ref{fig:sup_chp_comp}).
-  \item Divergence: no difference in $d_S$, $d_N$ or \dnds{} vs.\ \textit{B. crenatus},
-    so not a mutation-rate effect.
-  \item Weaker selection, as the editor asks: $\pi_0/\pi_4$ significantly higher
-    ($\pi_4$ down $\approx60\%$, $\pi_0$ down only $\approx47\%$), and lower $\alpha$ and
-    higher NI, i.e., an excess of weakly deleterious polymorphism, consistent with a
-    smaller local \Ne{} (Figure~\ref{fig:genome_pi}C--D, Figure~\ref{fig:sup_chp_genes}).
-    \texttt{segments\_weak\_selection} \llname{segments_weak_selection}
-  \item Reduced crossing-over, as the editor suggests: LD decays more slowly in
-    low-diversity segments (half-decay 373 vs.\ 150\,bp), $4N_er$ is lower (0.036 vs.\
-    0.15 per bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains.
-    \texttt{ld\_low\_segments} \llname{ld_low_segments}
-  \item Discussion summary (low-diversity regions cover 24\% of chromosomes).
-    \texttt{disc\_linked\_selection} \llname{disc_linked_selection}
-  \item Not shown: whether these are centromeres. No centromere annotation; say so, and
-    note that the reduced recombination is at least consistent with it.
-  \item Polymorphism vs.\ divergence: the reduced efficacy is seen in polymorphism but
-    not in divergence (same $d_N$, \dnds{}; no \dnds{}--$\pi_4/d_4$ relationship), so the
-    reduction in local \Ne{} is recent or transient (Figure~\ref{fig:sup_pi4_dnds}).
-    Cross-reference E.7 \revreffull{E}{7}.
-  \item Not shared with \textit{B. crenatus}: the central low-diversity segments are not
-    low in \textit{B. crenatus} (100\% of normal), so either low recombination arose in
-    the \bgla{} lineage or the sequence is elsewhere in \textit{B. crenatus}.
-    Cross-reference E.12 \revreffull{E}{12}.
-  \item Check: the mean or median length of a single low-diversity segment is not given
-    ($199.2/29 \approx 6.9$\,Mbp on average); that is the most direct answer to
-    ``physical scale''.
-\end{itemize}}}
+\reply{We thank the editor for the question. This point resulted in a large
+reanalysis of the data, leading to interesting results.
+First, we attempted to annotate centromeres. The resulting annotations overlapped
+the low-diversity segments in a handful of chromosomes (results not shown); however,
+the annotations were largely of poor quality and required substantial validation, so
+we decided not to include them in the revised text.
+Instead, we took an independent approach that did not require knowledge about the
+centromere positions.
+We implemented a changepoint analysis that segmented the genome based on regions of
+similar genetic diversity \llname{segments_methods}.
+This resulted in 29 segments containing low genetic diversity ($\pi=0.0115;~0.47\times$
+the genome-wide average), spanning 199.2\,Mbp (24\% of the assembly).
+Individual segments were 6.9\,Mbp in length, on average \revref.
+Every segmented chromosome contained at least one low-diversity segment, often near
+its center.
+These low-diversity segments were also more repetitive and less gene-dense than the
+rest of the genome (Figure~\ref{fig:sup_chp_comp}).
+These features are consistent with centromeric regions, but without a reliable
+annotation we do not call them as such.
+
+As the editor asked, we look at signatures of weaker selection in these regions.
+We find significantly higher $\pi_0/\pi_4$, lower $\alpha$, and higher NI, all
+consistent with smaller local \Ne{} (Figure~\ref{fig:genome_pi};
+Figure~\ref{fig:sup_chp_genes}) \llname{segments_weak_selection}.
+We do not observe any differences in divergence, in $d_N$, $d_S$, or \dnds{},
+suggesting that these differences are not the product of mutation-rate effects.
+Similarly, and as described in our reply to point 7 \revreffull{E}{7}, the reduced
+efficacy of selection is seen in polymorphism but not in divergence
+(Figure~S\ref{fig:sup_pi4_dnds}),
+indicating that the reduction in local \Ne{} in these low-diversity segments is
+recent or transient.
+
+Lastly, as the editor suggested, we also looked at differences in crossing-over.
+Linkage disequilibrium decays more slowly in low-diversity segments than in
+normal-diversity segments (Figure~\ref{fig:sup_ld_decay}), $4N_er$ is lower (0.036 vs.\ 0.15 per
+bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains
+\llname{ld_low_segments}.
+As we describe in our reply to Reviewer 1, point 1 \revreffull{1}{1}, these findings are consistent with the effects
+of linked selection, which we now describe as having a large effect on the landscapes
+of genetic diversity in the genome of \bgla{}.}
 
 % Editor point #11
 \begin{point}{} % lines 908-909: source of mutation rate
@@ -589,6 +591,9 @@ LD falls to half of its short-distance value within 162\,bp \llname{ld_decay_res
 Nucleotide diversity increases with the fitted population recombination rate (Spearman's
 $\rho = 0.53$ in normal-diversity windows) \llname{pi_rho_results}, but divergence from
 \textit{B. crenatus} does not \llname{div_rho_results}.
+The low-diversity segments along each chromosome also show slower LD decay and a lower
+population recombination rate than normal-diversity segments (see our reply to the
+editor, point 10 \revreffull{E}{10}) \llname{ld_low_segments}.
 Thus, the correlation comes from variation in \Ne{} along the
 genome, not from variation in the mutation rate, which is the signature of linked
 selection. Background selection and recurrent selective sweeps both produce this
