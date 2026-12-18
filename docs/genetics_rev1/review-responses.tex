@@ -48,7 +48,7 @@ TODO
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Summary of major changes, ahead of the point-by-point responses.
-\section*{Summary of major changes}
+\section*{Summary of major changes\hypertarget{summary}{}}
 
 \comment{[PLACEHOLDER -- notes for summary, not summary text]
 \begin{itemize}
@@ -783,19 +783,51 @@ study and the other its positioning with respect to the existing
 literature.
 \end{itquote}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item General thanks to Reviewer 2; no tag.
-  \item Acknowledge the two major concerns (scope, 2.1; marine literature, 2.2) and
-    point to the replies below.
-  \item The summary quotes genome-wide $\pi > 5\%$, the original (inflated) value; note
-    the correction to $\pi = 0.0245$ and neutral $\pi_4 = 0.0431$ \revreffull{E}{4}.
-  \item The summary also highlights the high contribution of positive selection; the
-    $\alpha$ interpretation is revised in 2.4.
-  \item Minor points: sweepstakes and \Ne{} caveats (2.5); sample placed north of the
-    California cline, range-wide work ongoing (2.6).
-\end{itemize}}}
+\reply{We thank the reviewer for their positive assessment of our work and
+for their detailed comments.
+We have revised the manuscript substantially to address the two major
+concerns and the other comments.
 
+(1) We have changed the language around scope and novelty
+(\pointref{2}{1}, \pointref{2}{2}, and \pointref{2}{7}).
+We no longer claim that empirical work on selection in large populations has
+been limited to systems with small-to-moderate population sizes.
+Instead, we describe the gap as the lack of chromosome-level assemblies and
+population data needed to study linked selection in hyperdiverse species.
+This assessment of linked selection is now presented as one of our main findings.
+We also cite the comparative studies and the marine population genetics literature
+raised by the reviewer, including a dedicated section in the Discussion placing
+\bgla{} among highly fecund marine invertebrates.
+Our results are also quantitatively placed within the comparative datasets of
+\citet{romiguier_comparative_2014} and \citet{galtier_adaptive_2016}.
+
+(2) We revamped our codon usage analyses (\pointref{2}{3}).
+We identified preferred codons from gene expression, calculated Fop and Nc$'$, and
+measured gBGC directly (see also \pointref{1}{3}).
+gBGC acts in the \bgla{} genome, but explains less than half of the bias toward
+GC-ending codons.
+The remainder is consistent with selection on codon usage.
+
+(3) We re-estimated adaptive substitution rates using the method of
+\citet{galtier_adaptive_2016} (\pointref{2}{4}).
+The high $\alpha$ of \bgla{} is the value expected for its diversity.
+The text no longer presents it as evidence of unusually strong adaptive evolution.
+We also added a test within the genome, showing that $\alpha$ increases with $4N_{e}r$.
+
+(4) We discuss how sweepstakes reproduction and multiple-merger genealogies can
+bias estimates of \Ne{} and demographic history (\pointref{2}{5}).
+We present the caveats of our \textsc{msmc2} results and describe them as conservative.
+We also present our results in the context of the known California cline
+(\pointref{2}{6}). All our samples are from central Oregon, and are only representative
+of populations north of the clinal transition.
+Further characterization of this cline is part of our ongoing work.
+
+Lastly, the reviewer's summary quotes a genome-wide diversity above 5\%.
+As described in the \hyperlink{summary}{Summary of major changes}, this was our original
+estimate, which was inflated about twofold by an error in the processing of invariant
+sites.
+Our revised estimates are $\pi = 0.0245$ genome-wide and $\pi_4 = 0.0431$ at 4-fold
+degenerate sites.}
 
 % --- Major concerns ---
 
@@ -1125,10 +1157,10 @@ population structure and demographic history in this particular species.
 
 \reply{This is a good point. In the original submission, the Introduction summarized
 previous research on the cline and phylogeography of \bgla{} \revref, citing work by
-\citet{sotka_strong_2004,wares_diversification_2005,wares_maintenance_2019,
-wares_diversity_2021}.
+\citet{sotka_strong_2004}, \citet{wares_diversification_2005},
+\citet{wares_maintenance_2019}, and \citet{wares_diversity_2021}.
 The Discussion similarly stated that measures of diversity were likely to increase once
-the full range of the species was studied, and called the need for range-wide sampling
+the full range of the species was studied, and called for range-wide sampling
 \llname{disc_future_range}.
 We have added new text to the Discussion to specifically mention that our samples only
 come from a single site in central Oregon, placing them north of the California cline.
