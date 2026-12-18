@@ -283,10 +283,10 @@ Genome-wide $\pi$ (0.0245) is still reported in the manuscript \llname{gwide_pi_
 and it is used for comparison against other genomic elements, e.g., coding
 sequences \llname{cds_pi_results}.
 As reported in our reply to \pointref{E}{5} \revreffull{E}{5}, repetitive sites were
-excluded from the accessible sites, so genome-wide $\pi$ estimates reflect non-repetitive sequence.
-Also note that, as stated earlier [ADD SUMMARY TAG], our original diversity calculations
-contained an error in the processing of invariant sites that resulted in a $\approx2$-fold
-inflation in diversity.
+excluded from the accessible sites, so genome-wide $\pi$ estimates reflect non-repetitive
+sequence. Also note that, as stated earlier in the \hyperlink{summary}{Summary of major changes},
+our original diversity calculations contained an error in the processing of invariant sites
+that resulted in a $\approx2$-fold inflation in diversity.
 Any diversity values mentioned in this response, as well as in the revised manuscript, reflect
 the re-estimated values without this invariant-site error.}
 
@@ -306,6 +306,9 @@ calculations using an accessibility mask.
 In the original submission, this was done using \textsc{pixy}'s \texttt{-{}-mask-file}
 option.
 The accessibility mask was provided directly to \textsc{pg\_gpu} in our revised analysis.
+This change also corrected an error in the processing of invariant sites in the original
+analysis, which had inflated our diversity estimates about twofold (see the
+\hyperlink{summary}{Summary of major changes}).
 We have modified the text to emphasize the removal of any inaccessible site (including
 repeats) in both the methods \llname{ref_geno_mask} and results \llname{ref_mask_results}.}
 
@@ -342,9 +345,11 @@ its synonymous diversity predicts.
 
 (3) Our long-term \Ne{} estimate is $\approx\num{2.5e6}$, assuming the arthropod-averaged
 mutation rate used by \citet{nunez_footprints_2020} for \textit{S. balanoides} (see our
-reply to \pointref{E}{11} \revreffull{E}{11}). The Discussion now also gives the \Ne{} implied
-by the direct estimate of the mutation rate in a highly fecund marine invertebrate, the
-crown-of-thorns sea star \citep{popovic_high_2024}: about \num{6.6e5} from genome-wide
+reply to \pointref{E}{11} \revreffull{E}{11}). This estimate, like all values derived
+from diversity, was recalculated after correcting the error described in the
+\hyperlink{summary}{Summary of major changes}. The Discussion now also gives the \Ne{}
+implied by the direct estimate of the mutation rate in a highly fecund marine invertebrate,
+the crown-of-thorns sea star \citep{popovic_high_2024}: about \num{6.6e5} from genome-wide
 diversity, or \num{1.2e6} from 4-fold degenerate sites \llname{marine_mutation_rate}.
 
 (4) Our estimate of $\alpha_\text{asym}$ (0.616) is similar to that of
