@@ -141,31 +141,44 @@ population genetic mechanisms. The revised manuscript should include
 additional analyses and a major revision to the text.
 \end{itquote}
 
-\reply{\comment{[PLACEHOLDER -- notes for reply, not reply text]
-\begin{itemize}
-  \item General editor reply; no tag. Summarize the revision under the editor's three
-    requests.
-  \item (1) Broader context: Introduction on marine invertebrates and comparative studies
-    \revreffull{2}{2}, \revreffull{2}{1}; new Discussion subsection on highly fecund
-    marine invertebrates \llname{marine_sweepstakes}; quantitative placement on the
-    Romiguier/Galtier datasets (Figure~\ref{fig:sup_comparative}) \revreffull{E}{6};
-    our central Oregon sample placed relative to the California cline \revreffull{2}{6}.
-  \item (2) Population size and population genetic mechanisms: linked selection shown
-    directly (LD decay \llname{ld_decay_results}; $\pi$ rises with $4N_er$, divergence
-    does not \llname{pi_rho_results}); low-diversity segments with weaker selection
-    \revreffull{E}{10}; purifying vs.\ background selection terminology \revreffull{E}{2};
-    sweepstakes reproduction and \Ne{} \revreffull{2}{5}; \dnds{} vs.\ synonymous
-    diversity \revreffull{E}{7}; $\alpha$ rises with $4N_er$ (Table~\ref{tab:sup_dfe_rho}).
-  \item (3) Additional analyses: LD and $4N_er$; diversity segmentation; $\pi_0$ vs.\
-    $\pi_4$; comparative figure; Nc$'$ and GC3s vs.\ intron GC \revreffull{1}{3};
-    expression-based preferred codons and Fop \revreffull{2}{3}; gBGC from the SFS
-    \llname{gbgc_results}; TE divergence landscape and TE length \revreffull{E}{3};
-    DFE-based $\omega_a$/$\omega_{na}$ \revreffull{E}{1}; \textit{B. crenatus}
-    diversity \revreffull{E}{12}; \dnds{} vs.\ $\pi_4/d_4$ \revreffull{E}{7}.
-  \item Also disclose here or in E.4: $\pi$ and $\theta_\text{W}$ recomputed (original
-    genome-wide $\pi > 5\%$ was inflated by \textsc{pixy}; now 0.0245, $\pi_4 = 0.0431$)
-    \revreffull{E}{4}.
-\end{itemize}}}
+\reply{We thank the editors for their detailed assessment of our manuscript.
+Following the editors' guidance, we have made substantial edits to the text and
+added several new analyses.
+
+(1) We have revised the Introduction to place \bgla{} in the context of comparative
+studies of diversity and selection across species and within the literature on highly
+fecund marine invertebrates.
+We have removed our claim that work on selection in large populations has been limited
+to species with small-to-moderate population sizes (\pointref{2}{1} and \pointref{2}{2}).
+The Discussion has a new section on barnacles among highly fecund marine invertebrates,
+covering sweepstakes reproduction and its effects on estimates of \Ne{} (\pointref{2}{5}).
+We also placed our results quantitatively within the comparative datasets of
+\citet{romiguier_comparative_2014} and \citet{galtier_adaptive_2016}.
+Neutral diversity in \bgla{} is now directly compared with that of \textit{Drosophila},
+\textit{Anopheles}, and humans (\pointref{E}{4} and \pointref{E}{6}).
+
+(2) We now present linked selection as a central result of the study.
+New measures of LD and of the population recombination rate show that diversity,
+but not divergence, increases with recombination, as expected under linked selection
+(\pointref{1}{1}).
+We identified low-diversity segments of the genome, which show reduced recombination
+and weaker selection (\pointref{E}{7} and \pointref{E}{10}).
+This reduction is seen in polymorphism but not divergence.
+We also show that the proportion of adaptive substitutions is that expected for
+the levels of neutral diversity of \bgla{}, and that within the genome it increases
+with recombination (\pointref{2}{4}).
+
+(3) In addition to those above, we divided \dnds{} into adaptive and non-adaptive rates
+using the distribution of fitness effects (\pointref{E}{1}), analyzed the age and length
+of repeats (\pointref{E}{3}), identified preferred codons from gene expression and measured
+GC-biased gene conversion directly (\pointref{1}{3} and \pointref{2}{3}), and estimated
+diversity in \textit{B. crenatus} (\pointref{E}{12}).
+
+(4) We have also addressed the editors' more specific comments: we clarified our filtering
+of repetitive sites for SNP calling (\pointref{E}{5}), revised our terminology for background
+selection and Hill--Robertson interference (\pointref{E}{2} and \pointref{E}{8}), clarified
+the source of the mutation rate (\pointref{E}{11}), and stated the evidence for codon usage
+bias explicitly (\pointref{E}{13}).}
 
 % Editor point #1
 \begin{point}{} % dN/dS vs MK tension
@@ -224,12 +237,12 @@ repeat copies among these young divergence bins (19.4\% of copies $<5\%$ diverge
 vs.\ 4.9\% of older copies; Figure~\ref{fig:sup_te_len}) \revref.
 We also find that most (79.7\%) repeat copies in the genome are old and fragmented,
 likely representing inactive copies evolving nearly neutrally \llname{te_length_results}.
-Moreover, the updated discussion section reframes the interpretation of these results.
+Moreover, the updated Discussion section reframes the interpretation of these results.
 Specifically, given the abundance of old truncated copies, most of the repeat
 content of the genome is likely the product of the accumulation of nearly neutral copies,
-so high repeat content is not in disagreement with the high efficacy of selection
+so the high repeat content is not in disagreement with the high efficacy of selection
 observed genome-wide \llname{repeat_disc}.
-For the young, full-length copies, the discussion now frames
+For the young, full-length copies, the Discussion now frames
 several hypothetical scenarios (neutral, slightly deleterious being purged, or beneficial)
 behind their recent burst of activity \llname{disc_te_speculative}.
 As discussed in more detail in our reply to \pointref{1}{2} \revreffull{1}{2},
@@ -271,7 +284,7 @@ and it is used for comparison against other genomic elements, e.g., coding
 sequences \llname{cds_pi_results}.
 As reported in our reply to \pointref{E}{5} \revreffull{E}{5}, repetitive sites were
 excluded from the accessible sites, so genome-wide $\pi$ estimates reflect non-repetitive sequence.
-Also note that, as stated earlier in the response, our original diversity calculations
+Also note that, as stated earlier [ADD SUMMARY TAG], our original diversity calculations
 contained an error in the processing of invariant sites that resulted in a $\approx2$-fold
 inflation in diversity.
 Any diversity values mentioned in this response, as well as in the revised manuscript, reflect
@@ -442,18 +455,17 @@ We do not observe any differences in divergence, in $d_N$, $d_S$, or \dnds{},
 suggesting that these differences are not the product of mutation-rate effects.
 Similarly, and as described in our reply to \pointref{E}{7} \revreffull{E}{7},
 the reduced efficacy of selection is seen in polymorphism but not in divergence
-(Figure~S\ref{fig:sup_pi4_dnds}),
-indicating that the reduction in local \Ne{} in these low-diversity segments is
-recent or transient.
+(Figure~S\ref{fig:sup_pi4_dnds}), indicating that the reduction in local \Ne{} in
+these low-diversity segments is recent or transient.
 
 Lastly, as the editor suggested, we also looked at differences in crossing-over.
 Linkage disequilibrium decays more slowly in low-diversity segments than in
-normal-diversity segments (Figure~\ref{fig:sup_ld_decay}), $4N_er$ is lower (0.036 vs.\ 0.15 per
-bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains
+normal-diversity segments (Figure~\ref{fig:sup_ld_decay}), $4N_{e}r$ is lower (0.036
+vs.\ 0.15 per bp), and $r/\mu$ is about half (2.7 vs.\ 5.4), more than \Ne{} alone explains
 \llname{ld_low_segments}.
-As we describe in our reply to \pointref{1}{1} \revreffull{1}{1}, these findings are consistent
-with the effects of linked selection, which we now describe as having a large effect on the landscapes
-of genetic diversity in the genome of \bgla{}.}
+As we describe in our reply to \pointref{1}{1} \revreffull{1}{1}, these findings are
+consistent with the effects of linked selection, which we now describe as having a large
+effect on the landscapes of genetic diversity in the genome of \bgla{}.}
 
 % Editor point #11
 \begin{point}{} % lines 908-909: source of mutation rate
@@ -471,9 +483,9 @@ The changes have been made in both the Methods \llname{ne_mu_methods} and Result
 
 % Editor point #12
 \begin{point}{} % B. crenatus window pi from assembly heterozygosity
-Regarding the B. crenatus assembly. Could one estimate a window pi from
+Regarding the \textit{B. crenatus} assembly. Could one estimate a window $\pi$ from
 heterozygosity in the individual used for the assembly and then
-investigate whether the orthologous window pi is correlated in the two
+investigate whether the orthologous window $\pi$ is correlated in the two
 barnacle species?
 \end{point}
 
@@ -521,10 +533,12 @@ regression and its supplementary figure, and the Results now explain this limita
 \llname{enc_deviation_results}. The Discussion now states the evidence explicitly
 \revref, \llname{disc_gbgc}, \llname{disc_codon_selection}. It comes from four new
 analyses.
+
 (1) Nc$'$, which corrects the effective number of codons for the background
 composition, is still low in all four barnacles (mean 36.2--40.3), and GC3s is well
 above the GC content of the introns of the same gene \revreffull{1}{3},
 \llname{gc3s_isochore}.
+
 (2) We measured the fixation bias toward G and C alleles ($B = 4N_{e}b$) from the site
 frequency spectrum. This bias is a property of fixation, so mutation bias cannot
 produce it. $B$ is 0.57 in introns and in intergenic sequence, and 2.51 at 4-fold
@@ -532,11 +546,14 @@ degenerate sites. Thus, a process that acts on all sites, such as GC-biased gene
 conversion, explains between 23\% and 37\% of the bias at synonymous sites, and the
 remainder is specific to coding sequence (new Table~\ref{tab:sup_gbgc})
 \llname{gbgc_results}.
+
 (3) Codons that become more frequent with gene expression are not the ones that base
 composition alone predicts: C-ending codons are preferred more often than G-ending
 codons \revreffull{2}{3}.
+
 (4) Codon bias increases in highly expressed genes, for both Nc$'$ and Fop
 \llname{fop_results}.
+
 These results are consistent with translational selection, but they do not prove it,
 and the Discussion says that the size of its effect is not known. We give more detail
 in our replies to \pointref{1}{3} \revreffull{1}{3}, and \pointref{2}{3} \revreffull{2}{3}.}
