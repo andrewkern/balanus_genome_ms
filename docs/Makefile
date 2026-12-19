@@ -79,6 +79,10 @@ submission:
 # distinct jobname, then split the resulting PDF at the page where the
 # response document begins (recorded into review-responses-pagenum.txt by
 # the response block in main.tex).
+# TODO (revisit): pdfjam drops all hyperlinks when splitting, so the \pointref links
+# between replies do not work in review-responses.pdf (they do in main_revision.pdf).
+# Consider splitting with qpdf (qpdf main_revision.pdf --pages . A-B -- out.pdf), which
+# keeps links whose targets are inside the extracted pages. Test before switching.
 revision:
 	$(REVISION_LATEX)
 	biber $(REVISION_JOB)

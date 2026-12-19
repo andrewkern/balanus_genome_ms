@@ -1,5 +1,28 @@
 \section*{Supplemental Figures}
 
+% PELT vs HMM segment comparison
+\begin{figure}[ht]
+    \centering
+    \captionsetup{width=1.0\linewidth}
+    \includegraphics[width=1.0\textwidth]{figures/sups_segment_methods.pdf}
+    \supfigurecaption{\textbf{Comparison of the diversity classification methods.}
+    \textbf{A-B.} Nucleotide diversity ($\pi$) along the 16 chromosome-scale scaffolds.
+    The line is $\pi$ in 10\,kbp windows, smoothed with a Gaussian kernel. Dashed line
+    is the genome-wide pooled average ($\pi = 0.0247$). Red and blue bars show the span
+    of low vs normal diversity windows, respectively. Chromosome 16 was excluded from
+    the analysis.
+    \textbf{A.} Pruned Exact Linear Time (PELT) segmentation of the 10\,kbp windows.
+    Segments with $\pi$ under $0.75\times$ the genome-wide pooled average were classified
+    as low diversity (29 segments, 199.2\,Mbp, 24\% of the segmented length).
+    \textbf{B.} A two-state Gaussian hidden Markov model (HMM) fitted to $\pi$ pooled in
+    1\,Mbp bins. Each bin is assigned to the state with the higher smoothed posterior
+    probability. 61 segments total, 25 of them low (229.9\,Mbp).
+    \textbf{C.} Agreement between the two classification methods for each 10\,kbp window.
+    Both methods agree on \num{59398} (93.0\%) windows. Low in both: 19.8\%, normal in
+    both: 73.2\%, low only in HMM: 5.6\%, low only in PELT: 1.4\%.}
+    \label{fig:sup_hmm_pelt}
+\end{figure}
+
 % k-mer distribution of the raw hi-fi reads
 \begin{figure}[ht]
     \centering
@@ -77,7 +100,6 @@
     \label{fig:sup_te_len}
 \end{figure}
 
-
 % dN/dS
 \begin{figure}[ht]
     \centering
@@ -113,13 +135,47 @@
     \label{fig:sup_dos}
 \end{figure}
 
+% B. glandula against published comparative data (Romiguier 2014, Galtier 2016)
+\begin{figure}[ht]
+    \centering
+    \captionsetup{width=1.0\linewidth}
+    \includegraphics[width=1.0\textwidth]{figures/sups_comparative.pdf}
+    \supfigurecaption{\textbf{\bgla{} in the context of published animal data.}
+        Synonymous diversity ($\pi_S$) against (\textbf{A}, \textbf{F}) the ratio of
+        non-synonymous to synonymous diversity ($\pi_N/\pi_S$), (\textbf{B}, \textbf{G})
+        \dnds{}, (\textbf{C}, \textbf{H}) the rate of non-adaptive amino-acid substitution
+        ($\omega_{na}$), (\textbf{D}, \textbf{I}) the rate of adaptive amino-acid
+        substitution ($\omega_{a}$), and (\textbf{E}, \textbf{J}) the proportion of
+        adaptive amino-acid substitutions ($\alpha$).
+        Top row (\textbf{A}--\textbf{E}): all species; bottom row (\textbf{F}--\textbf{J}):
+        marine invertebrates only. Points are species from
+        \citet{romiguier_comparative_2014} and \citet{galtier_adaptive_2016} (86 species
+        for $\pi_N/\pi_S$, 44 for the other panels; 33 and 13 marine invertebrates).
+        For ten primates present only in \citet{galtier_adaptive_2016}, $\pi_N/\pi_S$ was
+        rescaled to the site convention of \citet{romiguier_comparative_2014} (open
+        circles). $\omega_{a}$ and $\omega_{na}$ were computed per site as
+        $\alpha \cdot$\dnds{} and $(1-\alpha) \cdot$\dnds{}. Dashed lines are
+        least-squares fits of each variable on $\log_{10}\pi_S$; $r$ is the Pearson
+        correlation. The filled star shows \bgla{} (all genes; $\pi_S$, $\pi_N/\pi_S$ and \dnds{}
+        from the McDonald--Kreitman alignments; $\alpha$, $\omega_{a}$ and $\omega_{na}$
+        from a gamma-exponential distribution of fitness effects fitted to the unfolded
+        site frequency spectrum, as in \citet{galtier_adaptive_2016}; bars show 95\%
+        intervals from parametric bootstraps of the fit, and most are smaller than the
+        symbol). The open star shows \dnds{}, $\omega_{a}$ and
+        $\omega_{na}$ of \bgla{} with counts of sites similar to those of
+        \citet{galtier_adaptive_2016}: the values multiplied by the ratio of our number
+        of non-synonymous sites per synonymous site to his median
+        (see \nameref{sec:methods_dfe}).}
+    \label{fig:sup_comparative}
+\end{figure}
+
 % Extended GO terms.
 \begin{figure}[ht]
     \centering
     \captionsetup{width=1.0\linewidth}
     \includegraphics[width=0.925\textwidth]{figures/sups_go_extended.pdf}
     \supfigurecaption{\textbf{Significant GO term enrichment among the candidates
-        under positive selection in the McDonald-Kreitman test.}
+        under positive selection in the McDonald--Kreitman test.}
         Enrichment for the 367 candidates under selection with annotated GO terms.
         $p_\text{elim}$ denotes the $p$-value calculated from \textsc{topGO}'s
         \texttt{elim} algorithm.
@@ -257,29 +313,6 @@
     \label{fig:sup_pi_comp}
 \end{figure}
 
-% PELT vs HMM segment comparison
-\begin{figure}[ht]
-    \centering
-    \captionsetup{width=1.0\linewidth}
-    \includegraphics[width=1.0\textwidth]{figures/sups_segment_methods.pdf}
-    \supfigurecaption{\textbf{Comparison of the diversity classification methods.}
-    \textbf{A-B.} Nucleotide diversity ($\pi$) along the 16 chromosome-scale scaffolds.
-    The line is $\pi$ in 10\,kbp windows, smoothed with a Gaussian kernel. Dashed line
-    is the genome-wide pooled average ($\pi = 0.0247$). Red and blue bars show the span
-    of low vs normal diversity windows, respectively. Chromosome 16 was excluded from
-    the analysis.
-    \textbf{A.} Pruned Exact Linear Time (PELT) segmentation of the 10\,kbp windows.
-    Segments with $\pi$ under $0.75\times$ the genome-wide pooled average were classified
-    as low diversity (29 segments, 199.2\,Mbp, 24\% of the segmented length).
-    \textbf{B.} A two-state Gaussian hidden Markov model (HMM) fitted to $\pi$ pooled in
-    1\,Mbp bins. Each bin is assigned to the state with the higher smoothed posterior
-    probability. 61 segments total, 25 of them low (229.9\,Mbp).
-    \textbf{C.} Agreement between the two classification methods for each 10\,kbp window.
-    Both methods agree on \num{59398} (93.0\%) windows. Low in both: 19.8\%, normal in
-    both: 73.2\%, low only in HMM: 5.6\%, low only in PELT: 1.4\%.}
-    \label{fig:sup_hmm_pelt}
-\end{figure}
-
 % Composition of the changepoint segments
 \begin{figure}[ht]
     \centering
@@ -323,7 +356,7 @@
             (F) their ratio ($\pi_0/\pi_4$).
             Per-gene values are shown for for genes with $\geq20$ sites of each class.
         \textbf{G.} Per-gene Tajima's $D$ for genes with $\geq3$ segregating sites.
-        \textbf{H-L.} Per-gene McDonald-Kreitman statistics:
+        \textbf{H-L.} Per-gene McDonald--Kreitman statistics:
             (H) Direction of Selection, DoS;
             (I) $-\log_{10}$ of the Neutrality Index, NI;
             (J) proportion of non-synonymous substitutions fixed by selection, $\alpha$;
@@ -339,7 +372,7 @@
     \centering
     \captionsetup{width=1.0\linewidth}
     \includegraphics[width=0.9\textwidth]{figures/sups_pi4_dNdS.pdf}
-    \caption{\textbf{Synonymous diversity and divergence in normal- and low-diversity regions.}
+    \supfigurecaption{\textbf{Synonymous diversity and divergence in normal- and low-diversity regions.}
         Each panel shows \dnds{} against $\pi_4/d_4$ for the genes in normal-
         (left; $n = \num{6217}$) and low-diversity (right; $n = \num{1378}$) regions.
         The X-axis denotes diversity at 4-fold degenerate sites ($\pi_4$), divided by the
@@ -356,32 +389,6 @@
         Since nearby genes share linked selection, 95\% confidence
         intervals come from \num{1000} bootstrap resamples of 1\,Mbp genome blocks.}
 \label{fig:sup_pi4_dnds}
-\end{figure}
-
-% Decay of LD with distance
-\begin{figure}[ht]
-    \centering
-    \captionsetup{width=1.0\linewidth}
-    \includegraphics[width=1.0\textwidth]{figures/sups_ld_decay.pdf}
-    \supfigurecaption{\textbf{Decay of linkage disequilibrium in Oregon \balgla{}.}
-        \sdsq{} is the sum of $D^{2}$ divided by the sum of $\pi_{2}$ over all
-        pairs of SNPs in a distance class, calculated with the unbiased genotype
-        estimators of \citet{ragsdale_unbiased_2020}. Points are at the geometric
-        midpoint of each distance class. Shaded bands show 95\% confidence intervals
-        from resampling segments within each class.
-        \textbf{A.} All 93 segments of chromosomes 1--15. The dashed line shows the
-        fitted expectation of \citet{ohta_linkage_1971} ($4N_{e}r$ = 0.14 per bp). Vertical
-        lines show the distances at which \sdsq{} falls to one half and to one
-        quarter of its value for SNPs 10--20\,bp apart.
-        \textbf{B.} Normal-diversity (64) and low-diversity (29) segments. As in panel A,
-        vertical lines show the distance at \sdsq{} falls to one half and to one
-        quarter for each class.
-        \textbf{C.} Ratio of \sdsq{} in low-diversity segments to \sdsq{}
-        in normal-diversity segments, at the same distance (gray) and with the normal-diversity
-        distances scaled by the ratio of median segment $\pi$ (0.46; orange). A ratio
-        above 1 after scaling shows LD that the lower \Ne{} of the low-diversity
-        segments does not explain. The first and last distance classes are not shown.}
-    \label{fig:sup_ld_decay}
 \end{figure}
 
 % Diversity, divergence, and recombination
@@ -412,6 +419,32 @@
         \textbf{G.} $d_4$ against $4N_{e}r$ in 1\,Mbp windows.
         \textbf{H.} $\pi_4/d_4$ against $N_{e}r$ in 1\,Mbp windows.}
     \label{fig:sup_div_rho}
+\end{figure}
+
+% Decay of LD with distance
+\begin{figure}[ht]
+    \centering
+    \captionsetup{width=1.0\linewidth}
+    \includegraphics[width=1.0\textwidth]{figures/sups_ld_decay.pdf}
+    \supfigurecaption{\textbf{Decay of linkage disequilibrium in Oregon \balgla{}.}
+        \sdsq{} is the sum of $D^{2}$ divided by the sum of $\pi_{2}$ over all
+        pairs of SNPs in a distance class, calculated with the unbiased genotype
+        estimators of \citet{ragsdale_unbiased_2020}. Points are at the geometric
+        midpoint of each distance class. Shaded bands show 95\% confidence intervals
+        from resampling segments within each class.
+        \textbf{A.} All 93 segments of chromosomes 1--15. The dashed line shows the
+        fitted expectation of \citet{ohta_linkage_1971} ($4N_{e}r$ = 0.14 per bp). Vertical
+        lines show the distances at which \sdsq{} falls to one half and to one
+        quarter of its value for SNPs 10--20\,bp apart.
+        \textbf{B.} Normal-diversity (64) and low-diversity (29) segments. As in panel A,
+        vertical lines show the distance at \sdsq{} falls to one half and to one
+        quarter for each class.
+        \textbf{C.} Ratio of \sdsq{} in low-diversity segments to \sdsq{}
+        in normal-diversity segments, at the same distance (gray) and with the normal-diversity
+        distances scaled by the ratio of median segment $\pi$ (0.46; orange). A ratio
+        above 1 after scaling shows LD that the lower \Ne{} of the low-diversity
+        segments does not explain. The first and last distance classes are not shown.}
+    \label{fig:sup_ld_decay}
 \end{figure}
 
 % Theta_W Ne
@@ -451,38 +484,3 @@
         \Ne{} at recent ($<10^{5}$) time intervals.}
     \label{fig:sup_mcmc_ne}
 \end{figure}
-
-% B. glandula against published comparative data (Romiguier 2014, Galtier 2016)
-\begin{figure}[ht]
-    \centering
-    \captionsetup{width=1.0\linewidth}
-    \includegraphics[width=1.0\textwidth]{figures/sups_comparative.pdf}
-    \supfigurecaption{\textbf{\bgla{} in the context of published animal data.}
-        Synonymous diversity ($\pi_S$) against (\textbf{A}, \textbf{F}) the ratio of
-        non-synonymous to synonymous diversity ($\pi_N/\pi_S$), (\textbf{B}, \textbf{G})
-        \dnds{}, (\textbf{C}, \textbf{H}) the rate of non-adaptive amino-acid substitution
-        ($\omega_{na}$), (\textbf{D}, \textbf{I}) the rate of adaptive amino-acid
-        substitution ($\omega_{a}$), and (\textbf{E}, \textbf{J}) the proportion of
-        adaptive amino-acid substitutions ($\alpha$).
-        Top row (\textbf{A}--\textbf{E}): all species; bottom row (\textbf{F}--\textbf{J}):
-        marine invertebrates only. Points are species from
-        \citet{romiguier_comparative_2014} and \citet{galtier_adaptive_2016} (86 species
-        for $\pi_N/\pi_S$, 44 for the other panels; 33 and 13 marine invertebrates).
-        For ten primates present only in \citet{galtier_adaptive_2016}, $\pi_N/\pi_S$ was
-        rescaled to the site convention of \citet{romiguier_comparative_2014} (open
-        circles). $\omega_{a}$ and $\omega_{na}$ were computed per site as
-        $\alpha \cdot$\dnds{} and $(1-\alpha) \cdot$\dnds{}. Dashed lines are
-        least-squares fits of each variable on $\log_{10}\pi_S$; $r$ is the Pearson
-        correlation. The filled star shows \bgla{} (all genes; $\pi_S$, $\pi_N/\pi_S$ and \dnds{}
-        from the McDonald-Kreitman alignments; $\alpha$, $\omega_{a}$ and $\omega_{na}$
-        from a gamma-exponential distribution of fitness effects fitted to the unfolded
-        site frequency spectrum, as in \citet{galtier_adaptive_2016}; bars show 95\%
-        intervals from parametric bootstraps of the fit, and most are smaller than the
-        symbol). The open star shows \dnds{}, $\omega_{a}$ and
-        $\omega_{na}$ of \bgla{} with counts of sites similar to those of
-        \citet{galtier_adaptive_2016}: the values multiplied by the ratio of our number
-        of non-synonymous sites per synonymous site to his median
-        (see \nameref{sec:methods_dfe}).}
-    \label{fig:sup_comparative}
-\end{figure}
-

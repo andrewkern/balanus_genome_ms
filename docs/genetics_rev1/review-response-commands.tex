@@ -23,7 +23,8 @@
 % Pattern from
 % http://tex.stackexchange.com/questions/2317/latex-style-or-macro-for-detailed-response-to-referee-report
 \newenvironment{point}[1]
-  {\color{gray}\refstepcounter{point}\bigskip\hrule\medskip\noindent
+  {\color{gray}\refstepcounter{point}\hypertarget{pt:\thereviewer:\thepoint}{}%
+   \bigskip\hrule\medskip\noindent
    \slshape{\fontseries{b}\selectfont (\thereviewer.\thepoint) #1}}
   {}
 
@@ -45,6 +46,13 @@
 % from anywhere with \llname{name}.
 \newcommand{\llabel}[1]{\hypertarget{ll:#1}{\linelabel{#1}}}
 \newcommand{\llname}[1]{{(p.\ \hyperlink{ll:#1}{\pageref{#1}, l.\ \lineref{#1}})}}
+
+% \pointref{R}{P} prints ``the Editor, point P'' (R = E) or ``Reviewer R, point P'',
+% linked to that point's heading in the response document. No page number.
+% Use it together with \revreffull{R}{P} for the manuscript location.
+% NOTE: these links work in main_revision.pdf; the pdfjam split that makes
+% review-responses.pdf drops all links (see the TODO in the Makefile).
+\newcommand{\pointref}[2]{\hyperlink{pt:#1:#2}{\ifx E#1the Editor\else Reviewer #1\fi, point #2}}
 
 % Italics-quoted block (used to set off the verbatim reviewer text).
 \newenvironment{itquote}
